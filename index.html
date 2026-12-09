@@ -77,16 +77,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 @keyframes waveRise{to{transform:translateY(0)}}
 @keyframes waveRun{to{transform:translateX(16px)}}
 @keyframes letIn{to{opacity:1;transform:none;filter:none}}
-.nav ul{position:relative;display:flex;gap:4px;list-style:none;margin:0;padding:5px;background:rgba(252,251,249,.78);border:1px solid rgba(28,27,25,.08);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background-color .5s var(--ease-soft),border-color .5s var(--ease-soft)}
 .nav.solid ul{background:transparent;border-color:transparent}
-.nav ul a{display:block;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);transition:background-color .3s var(--ease-out)}
-.nav ul a{position:relative;z-index:1;color:var(--ink-2);transition:color .4s var(--ease-out)}
-.nav ul a:hover,.nav ul a.on{color:var(--ink)}
-.lime{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(28,27,25,.08),0 6px 18px -8px rgba(28,27,25,.25);opacity:0;transition:transform .6s var(--ease-out),width .6s var(--ease-out),opacity .4s var(--ease-soft);pointer-events:none}
-.lime::before{content:"";position:absolute;left:50%;top:-6px;width:22px;height:2px;margin-left:-11px;border-radius:2px;background:var(--ink)}
-.lime::after{content:"";position:absolute;left:50%;top:-4px;width:58px;height:30px;margin-left:-29px;background:linear-gradient(180deg,rgba(28,27,25,.10),rgba(28,27,25,0));clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);filter:blur(2px)}
-.lime.show{opacity:1}
-.nav.solid .lime{background:rgba(28,27,25,.05);box-shadow:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 15px/1 var(--f-body);text-decoration:none;border-radius:999px;padding:15px 26px;border:1px solid var(--accent);background:var(--accent);color:var(--panel-2);cursor:pointer;transition:background-color .35s var(--ease-out),color .35s var(--ease-out),transform .35s var(--ease-out),border-color .35s var(--ease-out);text-shadow:none}
 .btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px)}
 .btn.ghost{background:rgba(252,251,249,.6);color:var(--ink);border-color:var(--line-strong)}
@@ -104,9 +95,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .btn svg{width:16px;height:16px;transition:transform .35s var(--ease-out)}
 .btn:hover svg{transform:translateX(3px)}
 @media (pointer:coarse){.btn{min-height:44px}}
-@media (max-width:860px){.nav ul{display:none}}
 .nav-r{display:flex;align-items:center;gap:8px}
-.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(28,27,25,.18);background:rgba(252,251,249,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;cursor:pointer;padding:0}
+.burger{display:block;width:42px;height:42px;border-radius:50%;border:1px solid rgba(28,27,25,.18);background:rgba(252,251,249,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;cursor:pointer;padding:0}
 .burger i{position:absolute;left:13px;right:13px;height:1.5px;background:var(--ink);transition:transform .45s var(--ease-out)}
 .burger i:first-child{top:17px}.burger i:last-child{top:23px}
 .burger[aria-expanded="true"] i:first-child{transform:translateY(3px) rotate(45deg)}
@@ -122,93 +112,88 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .menu-foot a{font:400 22px/1.2 var(--f-display);color:var(--ink);text-decoration:none}
 .menu.open .menu-foot{opacity:1;transition-delay:.45s}
 @media (max-width:860px){
-  .burger{display:block}
   .nav{padding:12px 16px}
   .nav .btn.sm{padding:10px 15px;font-size:13px}
   .logo{gap:10px;font-size:15px}
   .logo .mark{width:24px;height:24px}
 }
 
-/* ---------- intro: the plain first screen ---------- */
-.intro{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center;padding:112px clamp(20px,5vw,72px) 64px;max-width:1340px;margin:0 auto}
-.intro-h{font:300 clamp(44px,5.4vw,82px)/1.02 var(--f-display);letter-spacing:-.025em;margin:0}
-.intro .lede{max-width:44ch;margin-top:24px}
-.intro .cta-row{margin-top:34px}
-.facts{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,auto);border-top:1px solid var(--line)}
-.facts li{padding:16px 18px 0 0;display:flex;flex-direction:column;gap:3px}
-.facts li+li{padding-left:18px;border-left:1px solid var(--line)}
-.facts b{font:400 18px/1.2 var(--f-display)}
-.facts span{font-size:13px;line-height:1.35;color:var(--ink-2)}
-.intro-media{position:relative;margin:0;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#d9d0c2;box-shadow:0 50px 100px -60px rgba(50,40,25,.6)}
-.intro-media video{width:100%;height:100%;object-fit:cover}
-.intro-media figcaption{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;background:rgba(252,251,249,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.intro-media .bar{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
-.intro-media .bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--t,0))}
-.js .intro-text>*,.js .intro-media{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
-.lifted .intro-text>*,.lifted .intro-media{opacity:1;transform:none}
-.lifted .intro-text>:nth-child(2){transition-delay:.08s}.lifted .intro-text>:nth-child(3){transition-delay:.16s}.lifted .intro-text>:nth-child(4){transition-delay:.24s}.lifted .intro-text>:nth-child(5){transition-delay:.32s}.lifted .intro-media{transition-delay:.2s}
+/* ---------- tour: fly into the cabin, then pick a zone ---------- */
+.tour{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#ECE9E4}
+.t-stage{position:absolute;inset:0}
+.t-stage video,.t-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s linear}
+.t-stage .on{opacity:1}
+.t-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(247,246,243,.9) 0%,rgba(247,246,243,.62) 30%,rgba(247,246,243,0) 52%),linear-gradient(0deg,rgba(247,246,243,.55) 0%,rgba(247,246,243,0) 26%)}
+.t-dots{position:absolute;inset:0;pointer-events:none}
+.hot{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:transparent;cursor:pointer;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .5s var(--ease-soft),transform .5s var(--ease-out)}
+.at-hub .hot{pointer-events:auto;opacity:1;transform:none}
+.at-hub .hot:nth-child(2){transition-delay:.08s}.at-hub .hot:nth-child(3){transition-delay:.16s}.at-hub .hot:nth-child(4){transition-delay:.24s}
+.hot i{position:absolute;inset:13px;border-radius:50%;background:var(--panel-2);box-shadow:0 0 0 1px rgba(28,27,25,.25),0 6px 18px rgba(28,27,25,.25)}
+.hot::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(252,251,249,.9);animation:hotPulse 2.4s var(--ease-soft) infinite}
+.hot b{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font:500 12px/1 var(--f-body);color:var(--ink);background:rgba(252,251,249,.9);padding:7px 10px;border-radius:999px;opacity:0;transition:opacity .3s var(--ease-out)}
+.hot:hover b,.hot:focus-visible b{opacity:1}
+@keyframes hotPulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.t-copy{position:absolute;left:clamp(20px,5vw,72px);top:clamp(96px,14vh,150px);max-width:min(520px,40vw)}
+.t-copy h1{font:300 clamp(42px,5vw,76px)/1.02 var(--f-display);letter-spacing:-.025em;margin:0}
+.t-copy .lede{margin-top:20px;max-width:40ch}
+.t-copy .cta-row{margin-top:30px}
+.t-panel{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(20px,4vh,40px);width:min(420px,calc(100% - 40px));display:flex;flex-direction:column;gap:10px}
+.t-zones{padding:14px;border-radius:18px;background:rgba(252,251,249,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(28,27,25,.08)}
+.t-zones .mono{display:flex;justify-content:space-between;margin:2px 4px 12px;font-size:11px}
+.t-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.t-btns button{font:500 13px/1.1 var(--f-body);border:1px solid var(--line);background:var(--panel-2);color:var(--ink);padding:11px 6px;border-radius:12px;cursor:pointer;transition:background-color .3s var(--ease-out),color .3s var(--ease-out),border-color .3s var(--ease-out),opacity .3s}
+.t-btns button:hover{border-color:var(--ink)}
+.t-btns button[aria-pressed="true"]{background:var(--ink);color:var(--panel-2);border-color:var(--ink)}
+.tour.busy .t-btns button,.tour.busy .t-back{opacity:.5;pointer-events:none}
+.t-card{padding:20px 20px 18px;border-radius:18px;background:rgba(252,251,249,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(28,27,25,.08);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .45s var(--ease-out),transform .55s var(--ease-out)}
+.t-card.show{opacity:1;transform:none;pointer-events:auto}
+.t-card h2{font:400 28px/1.1 var(--f-display);margin:8px 0 8px;letter-spacing:-.01em}
+.t-card p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.5}
+.t-meta{display:flex;gap:18px;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.t-meta b{font:400 22px/1 var(--f-display)}
+.t-meta span{color:var(--ink-2);font-size:14px}
+.t-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.t-back{all:unset;cursor:pointer;font:500 14px/1 var(--f-body);color:var(--ink);padding:8px 2px;border-bottom:1px solid currentColor}
+.t-back:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.t-skip{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.03em;color:var(--ink-2);background:rgba(252,251,249,.8);border:0;padding:9px 14px;border-radius:999px;cursor:pointer;transition:opacity .4s}
+.at-hub .t-skip,.t-skip[hidden]{opacity:0;pointer-events:none}
+.js .t-copy>*{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.lifted .t-copy>*{opacity:1;transform:none}
+.lifted .t-copy>:nth-child(2){transition-delay:.08s}.lifted .t-copy>:nth-child(3){transition-delay:.16s}.lifted .t-copy>:nth-child(4){transition-delay:.24s}
 @media (max-width:900px){
-  .intro{grid-template-columns:1fr;gap:28px;padding-top:92px;padding-bottom:40px;min-height:0}
-  .intro-h{font-size:clamp(38px,11vw,52px)}
-  .intro .lede{font-size:16px;margin-top:16px}
-  .intro .cta-row{margin-top:24px}
-  .facts{grid-template-columns:1fr 1fr;margin-top:32px}
-  .facts li,.facts li+li{padding:14px 12px 14px 0;border-left:0;border-bottom:1px solid var(--line)}
-  .facts li:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
-  .intro-media{border-radius:20px}
+  .tour{height:auto;min-height:0;display:flex;flex-direction:column;padding:84px 16px 28px;gap:16px;background:transparent}
+  .t-copy{position:static;max-width:none;order:0;padding:0 4px}
+  .t-copy h1{font-size:clamp(36px,10vw,50px)}
+  .t-copy .lede{font-size:15px;margin-top:12px}
+  .t-copy .cta-row{margin-top:18px}
+  .t-stage{position:relative;order:1;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#ECE9E4}
+  .t-scrim{display:none}
+  .t-panel{position:static;order:2;width:auto}
+  .t-btns{grid-template-columns:repeat(2,1fr)}
+  .t-card{display:none}
+  .t-card.show{display:block}
+  .t-skip{bottom:12px}
 }
 
-/* ---------- hero ---------- */
-.hero{position:relative;height:520vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#d9d0c2}
-.poster,.poster-end{position:absolute;inset:0;background-size:cover;background-position:center}
-.poster-end{opacity:var(--pe,0)}
-#hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease-soft);transform:translateZ(0);will-change:transform}
-.stage.video-ready #hero-video{opacity:1}
-.stage.video-failed #hero-video{display:none}
-.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(247,246,243,.86) 0%,rgba(247,246,243,.7) 26%,rgba(247,246,243,.28) 44%,rgba(247,246,243,0) 60%),linear-gradient(180deg,rgba(247,246,243,.45) 0%,rgba(247,246,243,0) 16%)}
-.band{position:absolute;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-54%);max-width:min(560px,42vw);opacity:0}
-.band .mono{display:block;margin-bottom:18px}
-.band h1,.band h2{font:300 clamp(36px,4.4vw,68px)/1.07 var(--f-display);margin:0;letter-spacing:-.01em}
-.band p{font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:#3A3732;margin:20px 0 0;max-width:36ch}
-.band .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.w{display:inline-block;white-space:nowrap}.c{display:inline-block}
-.e-scatter .c{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.6,1);opacity:var(--kc);transform:translate(calc((1 - var(--kc))*var(--jx,0px)),calc((1 - var(--kc))*var(--jy,0px))) rotate(calc((1 - var(--kc))*var(--jr,0deg)))}
-.e-drift .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.8,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*-30px))}
-.e-blur h2{position:relative}
-.e-blur .soft,.e-blur .sharp{display:block}
-.e-blur .soft{position:absolute;inset:0;filter:blur(10px);opacity:calc(1 - var(--k,0))}
-.e-blur .sharp{opacity:var(--k,0)}
-.e-rise .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*26px))}
-.band .sub{opacity:var(--ks,1);transform:translateY(calc((1 - var(--ks,1))*12px))}
-.band .row{opacity:var(--kb,1);transform:translateY(calc((1 - var(--kb,1))*12px))}
-.band[data-staged]{--ks:clamp(0,(var(--k,0) - .55)*4,1);--kb:clamp(0,(var(--k,0) - .72)*4,1)}
-.band:not([data-staged]) .sub{--ks:clamp(0,(var(--k,0) - .45)*3,1)}
-
-
-/* instruments */
-.hud{position:absolute;left:clamp(20px,6vw,96px);bottom:30px;display:flex;gap:10px;opacity:var(--hud,1)}
-.chip{min-width:132px;padding:10px 14px;background:rgba(252,251,249,.72);border:1px solid rgba(28,27,25,.12);border-radius:10px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.chip .mono{font-size:10px;display:block;margin-bottom:4px}
-.chip b{font:300 22px/1 var(--f-display);font-variant-numeric:tabular-nums}
-.chip small{font:400 12px var(--f-mono);color:var(--ink-2);margin-left:3px}
-.ring{position:absolute;right:clamp(20px,4vw,56px);bottom:28px;width:40px;height:40px;color:var(--ink);opacity:.7;transition:opacity .6s var(--ease-soft)}
-.ring .bg{stroke:rgba(28,27,25,.15)}
-.stage.video-ready .ring{opacity:0}
-@media (max-height:700px){.hud{display:none}}
-@media (max-height:560px){.ring{display:none}}
-.stage.static .poster-end{opacity:1}
-.stage.static #hero-video,.stage.static .ring,.stage.static .hud{display:none}
-
-@media (max-width:720px),(orientation:portrait) and (max-width:1024px){
-  .hero{height:440vh}
-  .scrim{background:linear-gradient(180deg,rgba(247,246,243,.94) 0%,rgba(247,246,243,.8) 34%,rgba(247,246,243,.3) 50%,rgba(247,246,243,0) 62%)}
-  .band{left:22px;right:22px;top:calc(env(safe-area-inset-top,0px) + 88px);transform:none;max-width:none}
-  .band h1,.band h2{font-size:clamp(31px,8.6vw,44px)}
-  .band p{font-size:16px}
-  .hud{display:none}
-  .ring{bottom:64px}
-}
+/* ---------- cases: real jobs, hover to see the before ---------- */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px}
+.case-c{margin:0;border-radius:18px;overflow:hidden;background:var(--panel-2);border:1px solid var(--line);cursor:pointer;outline:0;transition:box-shadow .5s var(--ease-out),transform .5s var(--ease-out)}
+.case-c:hover,.case-c:focus-visible{box-shadow:0 30px 60px -40px rgba(50,40,25,.55);transform:translateY(-3px)}
+.case-c:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cc-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#d7cfc2}
+.cc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cc-ph .a{clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease-out)}
+@media (hover:hover){.case-c:hover .a{clip-path:inset(0 0 0 0)}.case-c:hover .cc-tag .t1{display:none}.case-c:hover .cc-tag .t2{display:inline}}
+.case-c.on .a{clip-path:inset(0 0 0 0)}
+.cc-tag{position:absolute;left:12px;top:12px;padding:7px 10px;border-radius:999px;background:rgba(252,251,249,.9);color:var(--ink);font-size:11px}
+.cc-tag .t2{display:none}
+.case-c.on .cc-tag .t1{display:none}
+.case-c.on .cc-tag .t2{display:inline}
+.cc-body{padding:20px 20px 22px}
+.cc-body h3{font:400 22px/1.2 var(--f-display);margin:8px 0 14px}
+.cc-body ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink-2)}
+.cc-body ul b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.cases{grid-template-columns:1fr}}
 
 /* ---------- shared section bits ---------- */
 main{position:relative}
@@ -307,24 +292,10 @@ section.s{padding:clamp(96px,12vw,168px) clamp(20px,5vw,72px);position:relative}
 .kt{margin-top:28px;width:max-content;max-width:100%}
 .kt button{padding:10px 16px}
 
-/* ---------- before / after ---------- */
-.ba-sec{background:rgba(239,237,232,.55)}
-.ba-top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+/* ---------- tabs (body type) ---------- */
 .tabs{display:flex;gap:6px;background:var(--panel-2);padding:5px;border-radius:999px;border:1px solid var(--line)}
 .tabs button{font:500 14px/1 var(--f-body);border:0;background:transparent;color:var(--ink-2);padding:12px 18px;border-radius:999px;cursor:pointer;transition:background-color .35s var(--ease-out),color .35s var(--ease-out)}
 .tabs button[aria-selected="true"],.tabs button[aria-checked="true"]{background:var(--accent);color:var(--panel-2)}
-.ba{position:relative;margin-top:44px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#d7cfc2;--pos:50%;box-shadow:0 30px 80px -40px rgba(50,40,25,.45);user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s var(--ease-soft)}
-.ba .after{clip-path:inset(0 0 0 var(--pos))}
-.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:0;pointer-events:none}
-.ba .handle::before{content:"";position:absolute;top:0;bottom:0;left:-.5px;width:1px;background:var(--panel-2);box-shadow:0 0 12px rgba(0,0,0,.25)}
-.ba .knob{position:absolute;top:50%;left:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--panel-2);display:grid;place-items:center;box-shadow:0 8px 24px rgba(40,30,15,.28);transition:transform .35s var(--ease-out)}
-.ba.drag .knob{transform:scale(1.08)}
-.ba .knob svg{width:26px;height:26px;color:var(--ink)}
-.ba .tag{position:absolute;bottom:18px;padding:8px 12px;border-radius:8px;background:rgba(252,251,249,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink)}
-.ba .tag.l{left:18px}.ba .tag.r{right:18px}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba-note{margin-top:18px;color:var(--ink-2);font-size:15px}
 
 /* ---------- curtain: intro and section transitions ---------- */
 .cur{display:none}
@@ -492,20 +463,12 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
 
 <nav class="nav" id="nav" aria-label="Главное меню">
   <a class="logo" href="#top" aria-label="BEAGLE, наверх"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="mc1"><circle cx="16" cy="16" r="12.4"/></clipPath></defs><circle class="ring" cx="16" cy="16" r="14.6"/><g clip-path="url(#mc1)"><g class="hov"><g class="rise"><path class="wave" d="M-32 17 q4 -2.6 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 V40 H-32Z"/></g></g></g></svg><span class="word">BEAGLE</span></a>
-  <ul>
-    <li><a href="#journal">Как работаем</a></li>
-    <li><a href="#before-after">До и после</a></li>
-    <li><a href="#prices">Цены</a></li>
-    <li><a href="#reviews">Отзывы</a></li>
-    <li><a href="#faq">Вопросы</a></li>
-    <span class="lime" aria-hidden="true"></span>
-  </ul>
   <div class="nav-r"><a class="btn sm" href="#book">Записаться</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i></button></div>
 </nav>
 <div class="menu" id="menu" inert>
   <ol>
     <li style="--i:0"><a href="#journal"><small>01</small>Как работаем</a></li>
-    <li style="--i:1"><a href="#before-after"><small>02</small>До и после</a></li>
+    <li style="--i:1"><a href="#cases"><small>02</small>Работы</a></li>
     <li style="--i:2"><a href="#prices"><small>03</small>Цены</a></li>
     <li style="--i:3"><a href="#reviews"><small>04</small>Отзывы</a></li>
     <li style="--i:4"><a href="#faq"><small>05</small>Вопросы</a></li>
@@ -514,71 +477,33 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   <div class="menu-foot"><a href="tel:+74951284763">+7 495 128-47-63</a><span>Москва, Новопесчаная ул., 14 · 5 минут от метро Сокол</span><span>Ежедневно, с 9:00 до 21:00</span></div>
 </div>
 
-<section class="intro" id="top" aria-labelledby="intro-title">
-  <div class="intro-text">
+<section class="tour busy" id="top" aria-labelledby="tour-title">
+  <div class="t-stage" id="tStage">
+    <img class="t-still on" id="tStill" src="assets/tour/ext.jpg" alt="Седан с открытой задней дверью в светлой студии BEAGLE" width="1600" height="900">
+    <div class="t-scrim" aria-hidden="true"></div>
+    <div class="t-dots" id="tDots"><button class="hot" type="button" data-z="seat" data-x="0.72" data-y="0.56" aria-label="Сиденья"><i></i><b>Сиденья</b></button><button class="hot" type="button" data-z="ceiling" data-x="0.78" data-y="0.14" aria-label="Потолок"><i></i><b>Потолок</b></button><button class="hot" type="button" data-z="floor" data-x="0.33" data-y="0.84" aria-label="Пол"><i></i><b>Пол</b></button><button class="hot" type="button" data-z="doors" data-x="0.07" data-y="0.6" aria-label="Двери"><i></i><b>Двери</b></button></div>
+    <button class="t-skip" id="tSkip" type="button">Сразу в салон</button>
+  </div>
+  <div class="t-copy">
     <span class="mono kicker">Химчистка салона · Москва, Сокол</span>
-    <h1 class="intro-h" id="intro-title">Химчистка салона за&nbsp;один день.</h1>
-    <p class="lede">Утром забираем машину, вечером отдаём сухой и чистой. Пар 150&nbsp;°C вместо вёдер воды, влажность 6% по прибору и фотоотчёт по каждой стадии.</p>
+    <h1 id="tour-title">Химчистка салона за&nbsp;один день.</h1>
+    <p class="lede">Загляните внутрь и выберите зону. Покажем, что с ней делаем, сколько это стоит и сколько займёт.</p>
     <div class="cta-row">
       <a class="btn cta" href="#book"><span>Записаться на осмотр</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
       <a class="tlink" href="#prices">Цены <small>от 7 000 ₽</small></a>
     </div>
-    <ul class="facts">
-      <li><b>1 день</b><span>от осмотра до ключей</span></li>
-      <li><b>от 7 000 ₽</b><span>цена до начала работ</span></li>
-      <li><b>Гарантия</b><span>пятно из описи уйдёт</span></li>
-      <li><b>Трансфер</b><span>заберём от дома</span></li>
-    </ul>
   </div>
-  <figure class="intro-media">
-    <video id="introVid" src="assets/intro-loop.mp4" poster="assets/intro-loop.jpg" autoplay muted loop playsinline preload="auto" aria-label="Грязное кожаное сиденье становится чистым после пара"></video>
-    <figcaption><span class="mono">До</span><span class="bar" aria-hidden="true"><i id="introBar"></i></span><span class="mono">После</span></figcaption>
-  </figure>
+  <div class="t-panel">
+    <article class="t-card" id="tCard" aria-live="polite">
+      <span class="mono" id="tcK">Зона</span>
+      <h2 id="tcH">Сиденья</h2>
+      <p id="tcP"></p>
+      <div class="t-meta"><b id="tcPrice"></b><span id="tcTime"></span></div>
+      <div class="t-actions"><a class="btn sm" href="#book">Записаться</a><button class="t-back" id="tBack" type="button">Назад в салон</button></div>
+    </article>
+    <div class="t-zones" role="group" aria-label="Тур по салону"><span class="mono"><span>Тур по салону</span><span id="tState">летим внутрь</span></span><div class="t-btns"><button type="button" data-z="seat" aria-pressed="false">Сиденья</button><button type="button" data-z="ceiling" aria-pressed="false">Потолок</button><button type="button" data-z="floor" aria-pressed="false">Пол</button><button type="button" data-z="doors" aria-pressed="false">Двери</button></div></div>
+  </div>
 </section>
-
-<header class="hero" id="film" aria-label="Процесс химчистки на видео">
-  <div class="stage" id="stage">
-    <div class="poster" id="poster" aria-hidden="true"></div>
-    <div class="poster-end" id="posterEnd" aria-hidden="true"></div>
-    <video id="hero-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-    <div class="scrim" aria-hidden="true"></div>
-
-    <div class="band e-scatter" data-a="0" data-b="0.22" data-ramp="0.03">
-      <span class="mono">Стадия 01 · осмотр</span>
-      <h2 class="split">У каждого пятна есть история.</h2>
-      <p class="sub">Мы описываем их, как натуралист описывает находки. А потом убираем.</p>
-    </div>
-    <div class="band e-drift" data-a="0.25" data-b="0.5">
-      <span class="mono">Стадия 02 · пар</span>
-      <h2 class="split">150 °C и меньше стакана воды.</h2>
-      <p class="sub">Пар поднимает грязь из пор кожи. Тряпка её только размазывает по сиденью.</p>
-    </div>
-    <div class="band e-blur" data-a="0.53" data-b="0.77">
-      <span class="mono">Стадия 03 · сушка</span>
-      <h2><span class="soft" aria-hidden="true">Влажность 6%. Проверяем прибором.</span><span class="sharp">Влажность 6%. Проверяем прибором.</span></h2>
-      <p class="sub">Цифра выше, значит машина остаётся у нас ещё на час. Сырой салон мы не отдаём.</p>
-    </div>
-    <div class="band e-rise" data-a="0.8" data-b="1" data-staged data-ramp="0.06">
-      <span class="mono">Стадия 04 · результат</span>
-      <h2 class="split">Салон как в первый день.</h2>
-      <p class="sub">За один день, с гарантией и фотоотчётом по каждой стадии.</p>
-      <div class="row">
-        <a class="btn cta" href="#book"><span>Записаться на осмотр</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-        <a class="tlink" href="#prices">Цены <small>от 7 000 ₽</small></a>
-      </div>
-    </div>
-
-    <div class="hud" id="hud" aria-hidden="true">
-      <div class="chip"><span class="mono">Пар</span><b id="hT">··</b><small>°C</small></div>
-      <div class="chip"><span class="mono">Влажность обивки</span><b id="hH">9</b><small>%</small></div>
-      <div class="chip"><span class="mono">Время работы</span><b id="hC">0:00</b></div>
-    </div>
-    <svg class="ring" id="ring" viewBox="0 0 48 48" aria-hidden="true">
-      <circle class="bg" cx="24" cy="24" r="20" fill="none" stroke-width="2"/>
-      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126);transform:rotate(-90deg);transform-origin:center"/>
-    </svg>
-  </div>
-</header>
 
 <main id="main" tabindex="-1">
 
@@ -606,28 +531,27 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     <p class="fill" id="fill">Мы не полируем грязь до блеска. Мы возвращаем салон в тот день, когда вы впервые сели в эту машину.</p>
   </section>
 
-  <section class="s ba-sec" id="before-after" aria-labelledby="ba-title">
+  <section class="s cases-sec" id="cases" aria-labelledby="cases-title">
     <div class="wrap">
-      <div class="ba-top rv">
-        <div>
-          <span class="mono kicker">Полевые записи</span>
-          <h2 class="h2 mask" id="ba-title"><span>Двигайте. Это одна и та же машина.</span></h2>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Что показать">
-          <button role="tab" aria-selected="true" data-pair="seat">Сиденья</button>
-          <button role="tab" aria-selected="false" data-pair="ceiling">Потолок</button>
-          <button role="tab" aria-selected="false" data-pair="floor">Пол</button>
-        </div>
+      <div class="rv">
+        <span class="mono kicker">Из журнала работ</span>
+        <h2 class="h2 mask" id="cases-title"><span>Три машины с прошлой недели.</span></h2>
+        <p class="lede">Наведите на фото или нажмите на него: так машина выглядела, когда уезжала от нас.</p>
       </div>
-      <div class="ba" id="ba">
-        <img class="before" id="baBefore" src="assets/pair-seat-before.jpg" alt="Сиденье до чистки: пятна, крошки, грязь в швах" width="1920" height="1080" loading="lazy">
-        <img class="after" id="baAfter" src="assets/pair-seat-after.jpg" alt="То же сиденье после чистки" width="1920" height="1080" loading="lazy">
-        <div class="handle" aria-hidden="true"><div class="knob"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
-        <span class="tag l mono" aria-hidden="true">До</span>
-        <span class="tag r mono" aria-hidden="true">После</span>
-        <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Сравнить до и после">
+      <div class="cases rv">
+        <article class="case-c" tabindex="0" aria-label="Сок, печенье и след от детского кресла: наведите или нажмите, чтобы увидеть результат">
+          <div class="cc-ph"><img class="b" src="assets/cases/kids-before.jpg" alt="Сок, печенье и след от детского кресла, до чистки" width="1200" height="900" loading="lazy"><img class="a" src="assets/cases/kids-after.jpg" alt="Сок, печенье и след от детского кресла, после чистки" width="1200" height="900" loading="lazy"><span class="cc-tag mono"><span class="t1">До · наведите</span><span class="t2">После</span></span></div>
+          <div class="cc-body"><span class="mono">Семейный кроссовер</span><h3>Сок, печенье и след от детского кресла</h3><ul><li><b>5 часов</b></li><li><b>14 900 ₽</b></li><li>сиденья и пол</li></ul></div>
+        </article>
+        <article class="case-c" tabindex="0" aria-label="Десять лет курения в салоне: наведите или нажмите, чтобы увидеть результат">
+          <div class="cc-ph"><img class="b" src="assets/cases/smoke-before.jpg" alt="Десять лет курения в салоне, до чистки" width="1200" height="900" loading="lazy"><img class="a" src="assets/cases/smoke-after.jpg" alt="Десять лет курения в салоне, после чистки" width="1200" height="900" loading="lazy"><span class="cc-tag mono"><span class="t1">До · наведите</span><span class="t2">После</span></span></div>
+          <div class="cc-body"><span class="mono">Седан бизнес-класса</span><h3>Десять лет курения в салоне</h3><ul><li><b>6 часов</b></li><li><b>16 400 ₽</b></li><li>потолок, сиденья, озон</li></ul></div>
+        </article>
+        <article class="case-c" tabindex="0" aria-label="Дачный сезон и две собаки: наведите или нажмите, чтобы увидеть результат">
+          <div class="cc-ph"><img class="b" src="assets/cases/dogs-before.jpg" alt="Дачный сезон и две собаки, до чистки" width="1200" height="900" loading="lazy"><img class="a" src="assets/cases/dogs-after.jpg" alt="Дачный сезон и две собаки, после чистки" width="1200" height="900" loading="lazy"><span class="cc-tag mono"><span class="t1">До · наведите</span><span class="t2">После</span></span></div>
+          <div class="cc-body"><span class="mono">Внедорожник</span><h3>Дачный сезон и две собаки</h3><ul><li><b>4 часа</b></li><li><b>11 300 ₽</b></li><li>пол, ковры, озон</li></ul></div>
+        </article>
       </div>
-      <p class="ba-note">Один ракурс, один свет. Между снимками один рабочий день.</p>
     </div>
   </section>
 
@@ -827,135 +751,6 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     });
   });
 
-  /* ---------- hero ---------- */
-  const hero = $('#film'), stage = $('#stage'), video = $('#hero-video');
-  const poster = $('#poster'), posterEnd = $('#posterEnd'), ring = $('#ring');
-  const bands = $$('.band').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, ramp: +el.dataset.ramp || 0, op: -1, k: -1 }));
-  const hT = $('#hT'), hH = $('#hH'), hC = $('#hC');
-  let target = 0, shown = 0, rafId = null, lastTick = 0, heroOn = true, scrubOn = false;
-  let loadK = 0, loadStart = performance.now(), lastPe = -1, hudAt = 0, hudStr = '';
-  const cache = {};
-  const setVar = (el, key, name, v, eps = 0.004) => { if (Math.abs((cache[key] ?? -9) - v) > eps || (v === 1 && cache[key] !== 1) || (v === 0 && cache[key] !== 0)) { cache[key] = v; el.style.setProperty(name, +v.toFixed(3)); } };
-
-  function heroProgress() {
-    const range = hero.offsetHeight - innerHeight;
-    return range > 0 ? clamp(-hero.getBoundingClientRect().top / range, 0, 1) : 0;
-  }
-
-  function updateHero(p) {
-    bands.forEach((b, i) => {
-      const len = b.b - b.a, f = Math.min(0.02, len / 3);
-      const op = (i === 0 ? 1 : smooth(p, b.a, b.a + f)) * (i === bands.length - 1 ? 1 : 1 - smooth(p, b.b - f, b.b));
-      let k = clamp((p - b.a) / (b.ramp || Math.min(0.025, len * 0.35)), 0, 1);
-      if (i === 0) k = Math.max(k, loadK);
-      if (Math.abs(op - b.op) > 0.004 || (op === 0 && b.op !== 0) || (op === 1 && b.op !== 1)) { b.op = op; b.el.style.opacity = op.toFixed(3); b.el.style.visibility = op < 0.01 ? 'hidden' : 'visible'; }
-      if (Math.abs(k - b.k) > 0.008 || (k === 1 && b.k !== 1) || (k === 0 && b.k !== 0)) { b.k = k; b.el.style.setProperty('--k', k.toFixed(3)); }
-    });
-    const pe = smooth(p, 0.4, 0.62);
-    if (Math.abs(pe - lastPe) > 0.005 || (pe === 1 && lastPe !== 1) || (pe === 0 && lastPe !== 0)) { lastPe = pe; stage.style.setProperty('--pe', pe.toFixed(3)); }
-    // instruments, about 10 times a second, only when the text changes
-    const now = performance.now();
-    if (now - hudAt > 100) {
-      hudAt = now;
-      const temp = Math.round(150 * smooth(p, 0.22, 0.34) * (1 - smooth(p, 0.5, 0.64)) + 22 * smooth(p, 0.5, 0.64));
-      const hum = Math.round(p < 0.45 ? lerp(9, 31, smooth(p, 0.24, 0.45)) : lerp(31, 6, smooth(p, 0.5, 0.78)));
-      const mins = Math.round(p * 400), clock = Math.floor(mins / 60) + ':' + String(mins % 60).padStart(2, '0');
-      const tStr = p < 0.22 ? '··' : String(temp);
-      const str = tStr + '|' + hum + '|' + clock;
-      if (str !== hudStr) { hudStr = str; hT.textContent = tStr; hH.textContent = hum; hC.textContent = clock; }
-    }
-  }
-
-  let seekBusy = false, pendingTime = null;
-  function requestSeek(t) {
-    if (!video.duration || !stage.classList.contains('video-ready')) return;
-    t = clamp(t, 0, video.duration - 0.03);
-    if (seekBusy) { pendingTime = t; return; }
-    if (Math.abs(video.currentTime - t) < 0.01) return;
-    seekBusy = true; video.currentTime = t;
-  }
-  video.addEventListener('seeked', () => { seekBusy = false; if (pendingTime !== null) { const t = pendingTime; pendingTime = null; requestSeek(t); } });
-  video.addEventListener('error', () => { seekBusy = false; pendingTime = null; failVideo(); });
-
-  function tick(now) {
-    const dt = Math.min(100, now - (lastTick || now)); lastTick = now;
-    if (loadK < 1) loadK = clamp((now - loadStart) / 1800, 0, 1);
-    // a gentle glide: the film keeps moving a moment after the wheel stops, like real footage
-    shown += (target - shown) * (1 - Math.pow(1 - 0.075, dt / 16.667));
-    const settled = Math.abs(target - shown) < 0.0003 && loadK >= 1;
-    if (settled) { shown = target; rafId = null; lastTick = 0; } else rafId = requestAnimationFrame(tick);
-    if (video.duration) requestSeek(shown * video.duration);
-    updateHero(shown);
-  }
-  const kick = () => { if (rafId === null && heroOn) rafId = requestAnimationFrame(tick); };
-  function onScroll() { target = heroProgress(); kick(); }
-  new IntersectionObserver(es => { heroOn = es[0].isIntersecting; if (heroOn && scrubOn) kick(); }).observe(hero);
-
-  let started = false, loadedFor = null;
-  const srcSet = () => PORTRAIT.matches
-    ? { v: 'assets/hero-scrub-m.mp4', p: 'assets/hero-poster-m.jpg', e: 'assets/hero-ending-m.jpg', bytes: 4628805 }
-    : { v: 'assets/hero-scrub.mp4', p: 'assets/hero-poster.jpg', e: 'assets/hero-ending.jpg', bytes: 13718502 };
-  function paintPosters() { const s = srcSet(); poster.style.backgroundImage = `url('${s.p}')`; posterEnd.style.backgroundImage = `url('${s.e}')`; return s; }
-  function initHero() {
-    const s = paintPosters();
-    if (loadedFor === s.v) return;
-    loadedFor = s.v; started = false;
-    stage.classList.remove('video-ready', 'video-failed'); ring.style.display = '';
-    const img = new Image();
-    const go = () => { if (started) return; started = true; loadBlob(s).catch(failVideo); };
-    img.onload = go; img.onerror = go; img.src = s.p; setTimeout(go, 4000);
-  }
-  async function loadBlob(s) {
-    const ctrl = new AbortController();
-    let wd = setTimeout(() => ctrl.abort(), 20000);
-    const res = await fetch(s.v, { priority: 'low', signal: ctrl.signal });
-    if (!res.ok) throw new Error('video ' + res.status);
-    const total = Number(res.headers.get('Content-Length')) || s.bytes;
-    const reader = res.body.getReader(); const chunks = []; let got = 0, last = 0;
-    for (;;) {
-      const { done, value } = await reader.read(); if (done) break;
-      clearTimeout(wd); wd = setTimeout(() => ctrl.abort(), 20000);
-      chunks.push(value); got += value.length;
-      const fr = Math.min(1, got / total), now = performance.now();
-      if (now - last > 100 || fr === 1) { last = now; ring.style.setProperty('--ld', Math.round(126 * (1 - fr))); }
-    }
-    clearTimeout(wd); ring.style.setProperty('--ld', 0);
-    if (loadedFor !== s.v) return;
-    if (video.src) URL.revokeObjectURL(video.src);
-    // iOS only decodes frames for a video it was asked to load and play, so prime it
-    video.preload = 'auto'; video.muted = true; video.playsInline = true;
-    video.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
-    video.load();
-    let ready = false;
-    const markReady = () => {
-      if (ready || !video.duration) return; ready = true;
-      video.pause(); stage.classList.add('video-ready'); requestSeek(shown * video.duration);
-    };
-    ['loadeddata', 'canplay', 'seeked'].forEach(ev => video.addEventListener(ev, markReady, { once: true }));
-    const pr = video.play(); if (pr && pr.then) pr.then(() => { video.pause(); markReady(); }).catch(() => { video.currentTime = 0.01; });
-    setTimeout(() => { if (!ready) { if (video.readyState >= 1 && video.duration) markReady(); else failVideo(); } }, 9000);
-  }
-  function failVideo() { stage.classList.add('video-failed'); ring.style.display = 'none'; }
-
-  function enableScrub() {
-    if (scrubOn) return; scrubOn = true;
-    stage.classList.remove('static');
-    initHero();
-    addEventListener('scroll', onScroll, { passive: true });
-    bands.forEach(b => { b.op = -1; b.k = -1; }); lastPe = -1;
-    for (const k in cache) delete cache[k];
-    onScroll();
-  }
-  function disableScrub() {
-    scrubOn = false;
-    removeEventListener('scroll', onScroll);
-    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-    stage.classList.add('static'); paintPosters();
-    bands.forEach((b, i) => { const last = i === bands.length - 1; b.el.style.opacity = last ? 1 : 0; b.el.style.visibility = last ? 'visible' : 'hidden'; b.el.style.setProperty('--k', 1); });
-  }
-  const applyHeroMode = () => RM.matches ? disableScrub() : enableScrub();
-  PORTRAIT.addEventListener('change', () => { if (scrubOn) initHero(); else paintPosters(); });
-
   /* ---------- nav ---------- */
   const nav = $('#nav'); let solid = null;
   const navCheck = () => { const s = scrollY > 30; if (s !== solid) { solid = s; nav.classList.toggle('solid', s); } };
@@ -979,7 +774,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     e.preventDefault(); curBusy = true;
     const inn = replay();
     $('.cur-bar', inn).style.display = 'none';
-    $('.cur-to', inn).textContent = a.closest('.nav ul') ? a.textContent : a.closest('.menu') ? a.lastChild.textContent : '';
+    $('.cur-to', inn).textContent = a.closest('.menu') ? a.lastChild.textContent : '';
     void cur.offsetWidth; cur.classList.remove('down');
     setTimeout(() => {
       const y = id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY;
@@ -1001,37 +796,93 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
 
-  /* ---------- intro loop: progress bar follows the film ---------- */
-  const iv = $('#introVid'), ib = $('#introBar');
-  if (iv) {
-    let ivOn = true;
-    const ivTick = () => { if (!ivOn) return; if (iv.duration) ib.style.setProperty('--t', (iv.currentTime / iv.duration).toFixed(3)); requestAnimationFrame(ivTick); };
-    new IntersectionObserver(es => { ivOn = es[0].isIntersecting; if (ivOn) { iv.play().catch(() => {}); requestAnimationFrame(ivTick); } else iv.pause(); }).observe(iv);
-    if (RM.matches) { iv.removeAttribute('autoplay'); iv.pause(); }
+  /* ---------- tour: the camera flies into the cabin, then to each zone ---------- */
+  const tour = $('#top'), tStage = $('#tStage'), tStill = $('#tStill'), tCard = $('#tCard'), tState = $('#tState'), tSkip = $('#tSkip');
+  const ZONES = {
+    seat: { k: 'Зона 01 · сиденья', h: 'Сиденья', p: 'Кожа или ткань. Пар 150 °C поднимает грязь из пор, мягкая химия с нейтральным pH, потом питание и защита кожи.', price: 'от 7 000 ₽', time: '≈ 2 часа' },
+    ceiling: { k: 'Зона 02 · потолок', h: 'Потолок', p: 'Ткань потолка чистим пеной и паром почти без воды, чтобы она не отклеилась. Уходят жёлтый налёт от сигарет и следы рук.', price: 'от 5 000 ₽', time: '≈ 1,5 часа' },
+    floor: { k: 'Зона 03 · пол', h: 'Пол и ковры', p: 'Экстрактор выносит из ворса песок, реагент и глину. Шумоизоляцию не мочим, сушим тёплым воздухом.', price: 'от 6 000 ₽', time: '≈ 2 часа' },
+    doors: { k: 'Зона 04 · двери', h: 'Двери и пластик', p: 'Кисти для швов, кнопок и решёток, мягкая химия для дерева и хрома. Без блеска и жирной плёнки.', price: 'от 4 000 ₽', time: '≈ 1 час' }
+  };
+  const clipNames = ['c-intro', ...Object.keys(ZONES).flatMap(z => ['c-' + z, 'r-' + z])];
+  const vids = {};
+  clipNames.forEach(n => {
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.preload = n === 'c-intro' ? 'auto' : 'metadata'; v.src = `assets/tour/${n}.mp4`;
+    tStage.insertBefore(v, $('.t-scrim', tStage)); vids[n] = v;
+  });
+  // once the intro is under way, warm up the zone clips
+  const warm = () => clipNames.forEach(n => { vids[n].preload = 'auto'; });
+
+  let tourAt = 'ext', layer = tStill;
+  const show = el => { if (layer === el) return; el.classList.add('on'); const old = layer; layer = el; setTimeout(() => { if (old !== layer) old.classList.remove('on'); }, 360); };
+  const still = name => { tStill.src = `assets/tour/${name}.jpg`; show(tStill); };
+  // play a clip to its last frame; if the browser refuses, jump to the still of where it ends
+  const play = (name, endStill) => new Promise(res => {
+    if (RM.matches) { still(endStill); return res(); }
+    const v = vids[name];
+    let done = false; const fin = () => { if (done) return; done = true; res(); };
+    v.currentTime = 0;
+    v.addEventListener('playing', () => show(v), { once: true });
+    v.onended = fin;
+    const pr = v.play();
+    if (pr && pr.catch) pr.catch(() => { still(endStill); fin(); });
+    setTimeout(() => { if (!done && v.paused && v.currentTime === 0) { still(endStill); fin(); } }, 4000);
+  });
+
+  // pin the hotspots to the frame under object-fit: cover
+  const placeDots = () => {
+    const r = tStage.getBoundingClientRect(), vr = 16 / 9;
+    const w = Math.max(r.width, r.height * vr), h = w / vr, ox = (r.width - w) / 2, oy = (r.height - h) / 2;
+    $$('.hot', tStage).forEach(d => {
+      const x = ox + +d.dataset.x * w, y = oy + +d.dataset.y * h;
+      const inside = x > 24 && x < r.width - 24 && y > 24 && y < r.height - 24;
+      d.style.transform = ''; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.display = inside ? '' : 'none';
+    });
+  };
+  addEventListener('resize', placeDots); placeDots();
+
+  const setBusy = b => tour.classList.toggle('busy', b);
+  const press = z => $$('.t-btns button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === z ? 'true' : 'false'));
+  const openCard = z => { const d = ZONES[z]; $('#tcK').textContent = d.k; $('#tcH').textContent = d.h; $('#tcP').textContent = d.p; $('#tcPrice').textContent = d.price; $('#tcTime').textContent = d.time; tCard.classList.add('show'); };
+  const atHub = () => { tourAt = 'hub'; tStage.classList.add('at-hub'); tState.textContent = 'выберите зону'; press(null); };
+
+  let tourBusy = false;
+  async function goZone(z) {
+    if (tourBusy || tourAt === 'ext' || tourAt === z) return;
+    tourBusy = true; setBusy(true); tStage.classList.remove('at-hub'); tCard.classList.remove('show'); press(z);
+    tState.textContent = 'летим к зоне';
+    if (tourAt !== 'hub') await play('r-' + tourAt, 'hub');
+    await play('c-' + z, z);
+    tourAt = z; openCard(z); tState.textContent = ZONES[z].h.toLowerCase();
+    tourBusy = false; setBusy(false);
   }
+  async function goHub() {
+    if (tourBusy || tourAt === 'hub' || tourAt === 'ext') return;
+    tourBusy = true; setBusy(true); tCard.classList.remove('show');
+    await play('r-' + tourAt, 'hub');
+    atHub(); tourBusy = false; setBusy(false);
+  }
+  async function enter() {
+    if (tourAt !== 'ext' || tourBusy) return;
+    tourBusy = true; setBusy(true); warm();
+    await play('c-intro', 'hub');
+    atHub(); tourBusy = false; setBusy(false); tSkip.hidden = true;
+  }
+  $$('[data-z]', tour).forEach(b => b.addEventListener('click', () => goZone(b.dataset.z)));
+  $('#tBack').addEventListener('click', goHub);
+  tSkip.addEventListener('click', () => { if (tourAt !== 'ext') return; Object.values(vids).forEach(v => v.pause()); tourBusy = false; still('hub'); atHub(); setBusy(false); tSkip.hidden = true; warm(); });
+  // start flying in once the curtain has lifted and the tour is on screen
+  const startTour = () => { if (document.body.classList.contains('lifted')) setTimeout(enter, 500); else setTimeout(startTour, 200); };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); startTour(); } }, { threshold: 0.3 }).observe(tStage);
+
+  /* ---------- cases: tap or Enter flips to the after photo ---------- */
+  $$('.case-c').forEach(c => { const t = () => c.classList.toggle('on'); c.addEventListener('click', t); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }); });
+  if (matchMedia('(hover: none)').matches) $$('.cc-tag .t1').forEach(e => e.textContent = 'До · нажмите');
 
   /* ---------- logo letters ---------- */
   $$('.logo .word').forEach(w => { const t = w.textContent; w.textContent = ''; [...t].forEach((ch, i) => { const sp = document.createElement('span'); sp.textContent = ch; sp.style.setProperty('--i', i); w.appendChild(sp); }); });
-
-  /* ---------- limelight nav ---------- */
-  const lime = $('.lime'), navLinks = $$('.nav ul a');
-  let limeOn = null;
-  const placeLime = a => {
-    if (!a) { lime.classList.remove('show'); return; }
-    lime.style.width = a.offsetWidth + 'px'; lime.style.transform = `translateX(${a.offsetLeft}px)`; lime.classList.add('show');
-  };
-  const secs = navLinks.map(a => $(a.getAttribute('href')));
-  const activeCheck = () => {
-    const y = innerHeight * 0.4; let cur = null;
-    secs.forEach((sec, i) => { const r = sec.getBoundingClientRect(); if (r.top < y && r.bottom > y) cur = navLinks[i]; });
-    if (cur !== limeOn) { limeOn = cur; navLinks.forEach(a => a.classList.toggle('on', a === cur)); placeLime(cur); }
-  };
-  navLinks.forEach(a => a.addEventListener('mouseenter', () => placeLime(a)));
-  $('.nav ul').addEventListener('mouseleave', () => placeLime(limeOn));
-  let actT = null;
-  addEventListener('scroll', () => { if (!actT) actT = requestAnimationFrame(() => { actT = null; activeCheck(); }); }, { passive: true });
-  addEventListener('resize', () => placeLime(limeOn));
-  activeCheck();
 
   /* ---------- scroll-fill statement ---------- */
   const fill = $('#fill');
@@ -1127,45 +978,6 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   }));
   journal();
 
-  /* ---------- before/after slider ---------- */
-  const ba = $('#ba'), range = $('#baRange'), bBefore = $('#baBefore'), bAfter = $('#baAfter');
-  const PAIRS = {
-    seat: ['assets/pair-seat-before.jpg', 'assets/pair-seat-after.jpg', 'Сиденье до чистки: пятна, крошки, грязь в швах', 'То же сиденье после чистки'],
-    ceiling: ['assets/pair-ceiling-before.jpg', 'assets/pair-ceiling-after.jpg', 'Потолок до чистки: жёлтый налёт и разводы', 'Тот же потолок после чистки'],
-    floor: ['assets/pair-floor-before.jpg', 'assets/pair-floor-after.jpg', 'Пол до чистки: соль, грязь, крошки', 'Тот же пол после чистки']
-  };
-  let posNow = 50, posTarget = 50, baRaf = null;
-  const setPos = v => ba.style.setProperty('--pos', v.toFixed(2) + '%');
-  function baStep() {
-    posNow += (posTarget - posNow) * 0.22;
-    if (Math.abs(posTarget - posNow) < 0.05) { posNow = posTarget; baRaf = null; } else baRaf = requestAnimationFrame(baStep);
-    setPos(posNow);
-  }
-  function goPos(v, instant) { posTarget = clamp(v, 0, 100); if (instant || RM.matches) { posNow = posTarget; setPos(posNow); return; } if (!baRaf) baRaf = requestAnimationFrame(baStep); }
-  range.addEventListener('input', () => goPos(+range.value));
-  const fromPointer = e => { const r = ba.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
-  ba.addEventListener('pointerdown', e => { ba.classList.add('drag'); goPos(fromPointer(e)); range.value = Math.round(posTarget); });
-  ba.addEventListener('pointermove', e => { if (ba.classList.contains('drag')) { goPos(fromPointer(e)); range.value = Math.round(posTarget); } });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => ba.addEventListener(t, () => ba.classList.remove('drag')));
-  let hintT = [];
-  const stopHint = () => { hintT.forEach(clearTimeout); hintT = []; };
-  ['pointerdown', 'keydown'].forEach(t => ba.addEventListener(t, stopHint));
-  range.addEventListener('input', stopHint);
-  new IntersectionObserver((es, o) => {
-    if (!es[0].isIntersecting || RM.matches) return; o.disconnect();
-    hintT.push(setTimeout(() => goPos(40), 700), setTimeout(() => goPos(50), 1500));
-  }, { threshold: 0.6 }).observe(ba);
-  $$('.ba-sec .tabs button').forEach(btn => btn.addEventListener('click', () => {
-    $$('.ba-sec .tabs button').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
-    const p = PAIRS[btn.dataset.pair];
-    [bBefore, bAfter].forEach(im => im.style.opacity = 0);
-    setTimeout(() => {
-      bBefore.src = p[0]; bAfter.src = p[1]; bBefore.alt = p[2]; bAfter.alt = p[3];
-      Promise.all([bBefore, bAfter].map(im => im.decode ? im.decode().catch(() => {}) : null)).then(() => [bBefore, bAfter].forEach(im => im.style.opacity = 1));
-    }, RM.matches ? 0 : 300);
-    goPos(50);
-  }));
-
   $$('[data-pack]').forEach(a => a.addEventListener('click', () => { $('#f-pack').value = a.dataset.pack; }));
 
   /* ---------- form: demo, shows the thank-you and sends nothing ---------- */
@@ -1182,8 +994,6 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   });
 
   document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
-  RM.addEventListener('change', applyHeroMode);
-  applyHeroMode();
 })();
 </script>
 </body>
