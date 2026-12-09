@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEAGLE · Химчистка салона в Москве</title>
+<meta name="description" content="Химчистка салона автомобиля в Москве. Пар 150 °C, средства без отдушек, салон отдаём при влажности 6%. Фотоотчёт по каждой стадии.">
+<meta name="theme-color" content="#F7F6F3">
+<meta property="og:title" content="BEAGLE · Химчистка салона в Москве">
+<meta property="og:description" content="Эволюция наоборот: возвращаем салон к первому дню.">
+<meta property="og:image" content="https://prrincced-tech.github.io/beagle-detailing/assets/hero-ending.jpg">
+<meta property="og:url" content="https://prrincced-tech.github.io/beagle-detailing/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1B19'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' text-anchor='middle' fill='%23F7F6F3'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F7F6F3;
+  --panel:#EFEDE8;
+  --panel-2:#FCFBF9;
+  --ink:#1C1B19;
+  --ink-2:#5E5A53;
+  --line:#E2DED6;
+  --line-strong:#9C968C;
+  --accent:#1C1B19;
+  --accent-hover:#3A3732;
+  --sand:#D8CCB8;
+  --ease-out:cubic-bezier(.22,.8,.24,1);
+  --ease-soft:cubic-bezier(.45,.05,.25,1);
+  --f-display:'Geologica',system-ui,sans-serif;
+  --f-body:'Golos Text',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--accent);color:var(--canvas);padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .3s var(--ease-out)}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font:500 12px/1.4 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+
+/* one environment */
+.env{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(160deg,#FBFAF8 0%,#F4F2EE 45%,#F1F2F3 100%)}
+.env b{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.env .b1{width:62vmax;height:62vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,#FFFFFF 0%,rgba(255,255,255,0) 68%);animation:blob1 46s ease-in-out infinite alternate}
+.env .b2{width:56vmax;height:56vmax;right:-20vmax;top:8vh;background:radial-gradient(circle,rgba(222,228,234,.95) 0%,rgba(222,228,234,0) 66%);animation:blob2 58s ease-in-out infinite alternate}
+.env .b3{width:50vmax;height:50vmax;left:10vw;bottom:-26vmax;background:radial-gradient(circle,rgba(236,226,214,.9) 0%,rgba(236,226,214,0) 66%);animation:blob3 52s ease-in-out infinite alternate}
+.env .b4{width:34vmax;height:34vmax;left:46vw;top:30vh;background:radial-gradient(circle,rgba(240,230,228,.75) 0%,rgba(240,230,228,0) 66%);animation:blob4 64s ease-in-out infinite alternate}
+@keyframes blob1{to{transform:translate(18vw,14vh) scale(1.12)}}
+@keyframes blob2{to{transform:translate(-22vw,26vh) scale(.9)}}
+@keyframes blob3{to{transform:translate(26vw,-18vh) scale(1.1)}}
+@keyframes blob4{to{transform:translate(-30vw,-14vh) scale(1.25)}}
+.env i{position:absolute;inset:0;opacity:.1;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .29 0 0 0 0 .27 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift1{50%{transform:translate(18vmax,12vmax)}}
+@keyframes drift2{50%{transform:translate(-16vmax,-10vmax)}}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px clamp(20px,4vw,56px);transition:background-color .5s var(--ease-soft),box-shadow .5s var(--ease-soft),padding .5s var(--ease-soft)}
+.nav.solid{background:rgba(247,246,243,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding-top:12px;padding-bottom:12px}
+.logo{display:inline-flex;align-items:center;gap:12px;font:400 19px/1 var(--f-display);letter-spacing:.26em;text-decoration:none;color:var(--ink)}
+.mark{width:30px;height:30px;flex:none;overflow:visible}
+.mark .ring{fill:none;stroke:currentColor;stroke-width:1.3;stroke-dasharray:92;stroke-dashoffset:92;animation:ringDraw 1.4s var(--ease-out) .15s forwards}
+.mark .rise{transform:translateY(17px);animation:waveRise 1.8s var(--ease-out) .65s forwards}
+.mark .hov{transition:transform .6s var(--ease-out)}
+.mark .wave{fill:currentColor;animation:waveRun 6s linear infinite}
+.logo:hover .mark .hov{transform:translateY(-4px)}
+.logo .word{display:inline-flex}
+.logo .word span{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(4px);animation:letIn .9s var(--ease-out) forwards;animation-delay:calc(.8s + var(--i) * .07s)}
+@keyframes ringDraw{to{stroke-dashoffset:0}}
+@keyframes waveRise{to{transform:translateY(0)}}
+@keyframes waveRun{to{transform:translateX(16px)}}
+@keyframes letIn{to{opacity:1;transform:none;filter:none}}
+.nav ul{position:relative;display:flex;gap:4px;list-style:none;margin:0;padding:5px;background:rgba(252,251,249,.78);border:1px solid rgba(28,27,25,.08);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background-color .5s var(--ease-soft),border-color .5s var(--ease-soft)}
+.nav.solid ul{background:transparent;border-color:transparent}
+.nav ul a{display:block;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);transition:background-color .3s var(--ease-out)}
+.nav ul a{position:relative;z-index:1;color:var(--ink-2);transition:color .4s var(--ease-out)}
+.nav ul a:hover,.nav ul a.on{color:var(--ink)}
+.lime{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(28,27,25,.08),0 6px 18px -8px rgba(28,27,25,.25);opacity:0;transition:transform .6s var(--ease-out),width .6s var(--ease-out),opacity .4s var(--ease-soft);pointer-events:none}
+.lime::before{content:"";position:absolute;left:50%;top:-6px;width:22px;height:2px;margin-left:-11px;border-radius:2px;background:var(--ink)}
+.lime::after{content:"";position:absolute;left:50%;top:-4px;width:58px;height:30px;margin-left:-29px;background:linear-gradient(180deg,rgba(28,27,25,.10),rgba(28,27,25,0));clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);filter:blur(2px)}
+.lime.show{opacity:1}
+.nav.solid .lime{background:rgba(28,27,25,.05);box-shadow:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 15px/1 var(--f-body);text-decoration:none;border-radius:999px;padding:15px 26px;border:1px solid var(--accent);background:var(--accent);color:var(--panel-2);cursor:pointer;transition:background-color .35s var(--ease-out),color .35s var(--ease-out),transform .35s var(--ease-out),border-color .35s var(--ease-out);text-shadow:none}
+.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px)}
+.btn.ghost{background:rgba(252,251,249,.6);color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{background:var(--panel-2);border-color:var(--ink)}
+.btn.sm{padding:11px 18px;font-size:14px}
+.btn svg{width:16px;height:16px;transition:transform .35s var(--ease-out)}
+.btn:hover svg{transform:translateX(3px)}
+@media (pointer:coarse){.btn{min-height:44px}}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:520vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#d9d0c2}
+.poster,.poster-end{position:absolute;inset:0;background-size:cover;background-position:center}
+.poster-end{opacity:var(--pe,0)}
+#hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease-soft);transform:translateZ(0);will-change:transform}
+.stage.video-ready #hero-video{opacity:1}
+.stage.video-failed #hero-video{display:none}
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(247,246,243,.86) 0%,rgba(247,246,243,.7) 26%,rgba(247,246,243,.28) 44%,rgba(247,246,243,0) 60%),linear-gradient(180deg,rgba(247,246,243,.45) 0%,rgba(247,246,243,0) 16%)}
+.band{position:absolute;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-54%);max-width:min(560px,42vw);opacity:0}
+.band .mono{display:block;margin-bottom:18px}
+.band h1,.band h2{font:300 clamp(36px,4.4vw,68px)/1.07 var(--f-display);margin:0;letter-spacing:-.01em}
+.band p{font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:#3A3732;margin:20px 0 0;max-width:36ch}
+.band .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.w{display:inline-block;white-space:nowrap}.c{display:inline-block}
+.e-scatter .c{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.6,1);opacity:var(--kc);transform:translate(calc((1 - var(--kc))*var(--jx,0px)),calc((1 - var(--kc))*var(--jy,0px))) rotate(calc((1 - var(--kc))*var(--jr,0deg)))}
+.e-drift .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*2.8,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*-30px))}
+.e-blur h2{position:relative}
+.e-blur .soft,.e-blur .sharp{display:block}
+.e-blur .soft{position:absolute;inset:0;filter:blur(10px);opacity:calc(1 - var(--k,0))}
+.e-blur .sharp{opacity:var(--k,0)}
+.e-rise .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*26px))}
+.band .sub{opacity:var(--ks,1);transform:translateY(calc((1 - var(--ks,1))*12px))}
+.band .row{opacity:var(--kb,1);transform:translateY(calc((1 - var(--kb,1))*12px))}
+.band[data-staged]{--ks:clamp(0,(var(--k,0) - .55)*4,1);--kb:clamp(0,(var(--k,0) - .72)*4,1)}
+.band:not([data-staged]) .sub{--ks:clamp(0,(var(--k,0) - .45)*3,1)}
+
+
+/* instruments */
+.hud{position:absolute;left:clamp(20px,6vw,96px);bottom:30px;display:flex;gap:10px;opacity:var(--hud,1)}
+.chip{min-width:132px;padding:10px 14px;background:rgba(252,251,249,.72);border:1px solid rgba(28,27,25,.12);border-radius:10px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chip .mono{font-size:10px;display:block;margin-bottom:4px}
+.chip b{font:300 22px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.chip small{font:400 12px var(--f-mono);color:var(--ink-2);margin-left:3px}
+.ring{position:absolute;right:clamp(20px,4vw,56px);bottom:28px;width:40px;height:40px;color:var(--ink);opacity:.7;transition:opacity .6s var(--ease-soft)}
+.ring .bg{stroke:rgba(28,27,25,.15)}
+.stage.video-ready .ring{opacity:0}
+@media (max-height:700px){.hud{display:none}}
+@media (max-height:560px){.ring{display:none}}
+.stage.static .poster-end{opacity:1}
+.stage.static #hero-video,.stage.static .ring,.stage.static .hud{display:none}
+
+@media (max-width:720px),(orientation:portrait) and (max-width:1024px){
+  .hero{height:440vh}
+  .scrim{background:linear-gradient(180deg,rgba(247,246,243,.94) 0%,rgba(247,246,243,.8) 34%,rgba(247,246,243,.3) 50%,rgba(247,246,243,0) 62%)}
+  .band{left:22px;right:22px;top:calc(env(safe-area-inset-top,0px) + 88px);transform:none;max-width:none}
+  .band h1,.band h2{font-size:clamp(31px,8.6vw,44px)}
+  .band p{font-size:16px}
+  .hud{display:none}
+  .ring{bottom:64px}
+}
+
+/* ---------- shared section bits ---------- */
+main{position:relative}
+section.s{padding:clamp(96px,12vw,168px) clamp(20px,5vw,72px);position:relative}
+.wrap{max-width:1200px;margin:0 auto}
+.kicker{display:block;margin-bottom:20px}
+.h2{font:300 clamp(34px,4.2vw,60px)/1.1 var(--f-display);margin:0;letter-spacing:-.01em}
+.lede{font-size:clamp(17px,1.3vw,19px);color:var(--ink-2);margin:22px 0 0;max-width:50ch}
+/* heading mask reveal */
+.mask{overflow:hidden;padding:.08em 0 .14em;margin:-.08em 0 -.14em}
+.mask>span{display:block;transform:translateY(108%);transition:transform 1.1s var(--ease-out)}
+.in .mask>span,.mask.in>span{transform:none}
+/* generic reveal */
+.rv>*{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.rv.in>*{opacity:1;transform:none}
+.rv.in>*:nth-child(2){transition-delay:.09s}.rv.in>*:nth-child(3){transition-delay:.18s}.rv.in>*:nth-child(4){transition-delay:.27s}.rv.in>*:nth-child(5){transition-delay:.36s}
+.rv.in.done>*,.rv.in.done>*:nth-child(n){transition-delay:0s!important}
+.rv>.mask{opacity:1;transform:none}
+/* image wipe, like steam passing */
+.wipe{position:relative;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--ease-out)}
+.wipe img{transform:scale(1.12);transition:transform 1.8s var(--ease-out)}
+.wipe.in{clip-path:inset(0 0 0 0)}
+.wipe.in img{transform:none}
+
+/* ---------- journal: sticky stages ---------- */
+.journal{position:relative;height:320vh}
+.j-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;padding:110px clamp(20px,5vw,72px) 70px;max-width:1340px;margin:0 auto}
+.j-head{position:absolute;top:96px;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.j-clock{font:400 15px/1 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.j-text{position:relative;min-height:470px}
+.j-st{position:absolute;left:0;right:0;top:50%;transform:translateY(calc(-50% + 28px));opacity:0;visibility:hidden;transition:opacity .6s var(--ease-soft),transform .8s var(--ease-out),visibility 0s .6s}
+.j-st.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .7s var(--ease-soft) .15s,transform .9s var(--ease-out) .15s,visibility 0s}
+.j-st .count{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.j-st .big{font:300 clamp(84px,10vw,160px)/.9 var(--f-display);color:transparent;-webkit-text-stroke:1px var(--line-strong)}
+.j-st h3{font:400 clamp(32px,3.2vw,48px)/1.1 var(--f-display);margin:0 0 16px;letter-spacing:-.01em}
+.j-st p{margin:0;color:var(--ink-2);max-width:42ch;font-size:clamp(16px,1.2vw,18px)}
+.j-st ul{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line);max-width:440px}
+.j-st li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.j-st li span{font:500 12px/1.6 var(--f-mono);color:var(--ink-2)}
+.j-st li,.j-st ul{opacity:1}
+.j-st.on li{animation:liIn .7s var(--ease-out) both}
+.j-st.on li:nth-child(1){animation-delay:.35s}.j-st.on li:nth-child(2){animation-delay:.45s}.j-st.on li:nth-child(3){animation-delay:.55s}
+@keyframes liIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.j-frame{position:relative;aspect-ratio:4/5;max-height:calc(100svh - 220px);width:100%;justify-self:end;border-radius:24px;overflow:hidden;background:var(--panel);box-shadow:0 40px 90px -50px rgba(50,40,25,.5)}
+.j-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transform:scale(1.08);transition:clip-path 1.1s var(--ease-out),transform 1.6s var(--ease-out)}
+.j-frame img.on{clip-path:inset(0 0 0 0);transform:none}
+.j-frame figcaption{position:absolute;left:16px;bottom:16px;z-index:2;padding:8px 12px;border-radius:8px;background:rgba(252,251,249,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.j-bar{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.j-bar button{all:unset;cursor:pointer;padding:10px 0 0;position:relative;font:500 11px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.j-bar button::before,.j-bar button::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+.j-bar button::after{background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .8s var(--ease-out)}
+.j-bar button.done::after{transform:scaleX(1)}
+.j-bar button.done{color:var(--ink)}
+.j-bar button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media (max-width:860px){
+  .journal{height:300vh}
+  .j-pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:20px;padding-top:132px}
+  .j-head{top:80px}
+  .j-frame{order:-1;aspect-ratio:16/11;max-height:34svh;justify-self:stretch}
+  .j-text{min-height:340px}
+  .j-st{top:0;transform:translateY(20px)}
+  .j-st.on{transform:none}
+  .j-st .big{font-size:56px}
+  .j-st h3{font-size:28px;margin-bottom:8px}
+  .j-st p{font-size:15px}
+  .j-st ul{margin-top:14px}
+  .j-st li{padding:8px 0;font-size:14px}
+  .j-bar{bottom:20px}
+  .j-bar button{font-size:9.5px}
+}
+
+/* ---------- scroll-fill statement ---------- */
+.fill-sec{padding:clamp(110px,16vw,220px) clamp(20px,5vw,72px)}
+.fill{max-width:1180px;margin:0 auto;font:300 clamp(34px,5vw,76px)/1.12 var(--f-display);letter-spacing:-.015em}
+.fill .fw{color:rgba(28,27,25,calc(.13 + .87 * var(--f,0)));transition:color .25s linear}
+/* ---------- odometer stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.stat{padding:26px 22px 0 0}
+.stat+.stat{padding-left:22px;border-left:1px solid var(--line)}
+.odo{display:flex;font:300 clamp(44px,5vw,72px)/1 var(--f-display);height:1em;overflow:hidden;font-variant-numeric:tabular-nums}
+.odo .dg{display:block;height:1em;overflow:hidden}
+.odo .dg i{display:flex;flex-direction:column;font-style:normal;transform:translateY(0);transition:transform 2.2s cubic-bezier(.2,.75,.15,1);transition-delay:var(--dl,0s)}
+.odo .dg i span{height:1em;line-height:1}
+.odo .sep{display:block;width:.28em}
+.stat p{margin:14px 0 0;color:var(--ink-2);font-size:15px;max-width:24ch}
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+.promise div{padding:24px 26px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.promise b{display:block;font:400 22px/1.25 var(--f-display);margin:10px 0 6px}
+.promise p{margin:0;color:var(--ink-2);font-size:15px}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat{padding-bottom:26px}.promise{grid-template-columns:1fr}}
+/* ---------- body type toggle ---------- */
+.kt{margin-top:28px;width:max-content;max-width:100%}
+.kt button{padding:10px 16px}
+
+/* ---------- before / after ---------- */
+.ba-sec{background:rgba(239,237,232,.55)}
+.ba-top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;background:var(--panel-2);padding:5px;border-radius:999px;border:1px solid var(--line)}
+.tabs button{font:500 14px/1 var(--f-body);border:0;background:transparent;color:var(--ink-2);padding:12px 18px;border-radius:999px;cursor:pointer;transition:background-color .35s var(--ease-out),color .35s var(--ease-out)}
+.tabs button[aria-selected="true"],.tabs button[aria-checked="true"]{background:var(--accent);color:var(--panel-2)}
+.ba{position:relative;margin-top:44px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#d7cfc2;--pos:50%;box-shadow:0 30px 80px -40px rgba(50,40,25,.45);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s var(--ease-soft)}
+.ba .after{clip-path:inset(0 0 0 var(--pos))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:0;pointer-events:none}
+.ba .handle::before{content:"";position:absolute;top:0;bottom:0;left:-.5px;width:1px;background:var(--panel-2);box-shadow:0 0 12px rgba(0,0,0,.25)}
+.ba .knob{position:absolute;top:50%;left:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--panel-2);display:grid;place-items:center;box-shadow:0 8px 24px rgba(40,30,15,.28);transition:transform .35s var(--ease-out)}
+.ba.drag .knob{transform:scale(1.08)}
+.ba .knob svg{width:26px;height:26px;color:var(--ink)}
+.ba .tag{position:absolute;bottom:18px;padding:8px 12px;border-radius:8px;background:rgba(252,251,249,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink)}
+.ba .tag.l{left:18px}.ba .tag.r{right:18px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-note{margin-top:18px;color:var(--ink-2);font-size:15px}
+
+/* ---------- curtain: intro and section transitions ---------- */
+.cur{display:none}
+.js .cur{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--canvas);transition:transform .75s cubic-bezier(.76,0,.24,1)}
+.cur.up{transform:translateY(-100%)}
+.cur.down{transform:translateY(100%);transition:none;visibility:hidden}
+.cur-in{display:flex;flex-direction:column;align-items:center;gap:20px;color:var(--ink)}
+.cur .mark{width:68px;height:68px}
+.cur .mark .ring{stroke-width:1;animation-duration:1.1s;animation-delay:.05s}
+.cur .mark .rise{animation-duration:1.2s;animation-delay:.35s}
+.cur-word{font:400 15px/1 var(--f-display);letter-spacing:.55em;padding-left:.55em;opacity:0;animation:letIn .9s var(--ease-out) .55s forwards}
+.cur-bar{width:120px;height:1px;background:var(--line);overflow:hidden}
+.cur-bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;animation:barFill 1.5s var(--ease-soft) .1s forwards}
+.cur-to{font:500 11px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);min-height:11px}
+@keyframes barFill{to{transform:scaleX(1)}}
+
+/* ---------- archive (fears) ---------- */
+.arch-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end}
+.arch-head .lede{margin:0}
+.arch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:64px}
+.case{position:relative;padding:30px 30px 32px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+.case:hover{transform:translateY(-3px);box-shadow:0 26px 50px -36px rgba(50,40,25,.5)}
+.case .num{display:flex;justify-content:space-between;font:500 11px/1 var(--f-mono);letter-spacing:.05em;color:var(--ink-2);padding-bottom:18px;border-bottom:1px dashed var(--line-strong)}
+.case q{display:block;font:300 25px/1.32 var(--f-display);quotes:"«" "»";margin:24px 0 26px;color:var(--ink)}
+.case q .k{background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 62%/0% 1.5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1s var(--ease-out) var(--sd,.5s),color .9s var(--ease-soft) calc(var(--sd,.5s) + .6s)}
+.arch.in .case q .k{background-size:100% 1.5px;color:#8f897f}
+.case:nth-child(2){--sd:.7s}.case:nth-child(3){--sd:.9s}.case:nth-child(4){--sd:1.1s}
+.case .ans{display:grid;grid-template-columns:28px 1fr;gap:14px;padding-top:20px;border-top:1px solid var(--line)}
+.case .ok{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--panel-2);display:grid;place-items:center;transform:scale(.4);opacity:0;transition:transform .6s var(--ease-out) calc(var(--sd,.5s) + 1s),opacity .4s var(--ease-soft) calc(var(--sd,.5s) + 1s)}
+.case .ok svg{width:14px;height:14px}
+.arch.in .case .ok{transform:none;opacity:1}
+.case .ans .mono{display:block;margin-bottom:6px;font-size:11px}
+.case p{margin:0;color:var(--ink-2)}
+.case p b{color:var(--ink);font-weight:600}
+.report{margin-top:28px;display:flex;align-items:center;gap:14px;color:var(--ink-2)}
+.report .pulse{width:9px;height:9px;border-radius:50%;background:var(--ink);position:relative;flex:none}
+.report .pulse::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--ink);opacity:0;animation:pin 4s var(--ease-soft) infinite;animation-delay:-1.4s}
+@media (max-width:860px){.arch-head{grid-template-columns:1fr}.arch{grid-template-columns:1fr}}
+
+/* ---------- prices ---------- */
+.price-sec{background:rgba(252,251,249,.55)}
+.price-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.price-head>div{max-width:680px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;align-items:stretch}
+.pack{position:relative;background:var(--canvas);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),border-color .5s var(--ease-out)}
+.pack:hover{transform:translateY(-4px);box-shadow:0 28px 60px -34px rgba(50,40,25,.5);border-color:var(--line-strong)}
+.pack .ph{aspect-ratio:4/3;overflow:hidden}
+.pack .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.pack:hover .ph img{transform:scale(1.04)}
+.pack .body{padding:24px 24px 24px;display:flex;flex-direction:column;flex:1}
+.pack.best{background:var(--accent);color:var(--panel-2);border-color:var(--accent)}
+.pack.best .mono,.pack.best li,.pack.best .old{color:#BDB6AA}
+.pack h3{font:300 28px/1.1 var(--f-display);margin:8px 0 14px}
+.pack ul{list-style:none;margin:0 0 22px;padding:0;font-size:15px;color:var(--ink-2)}
+.pack ul li{padding:4px 0 4px 18px;position:relative}
+.pack ul li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:1px;background:currentColor}
+.pack .cost{margin-top:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.pack .old{text-decoration:line-through;color:var(--ink-2);font-size:15px;width:100%}
+.pack .new{font:300 34px/1.1 var(--f-display)}
+.pack .save{font:500 12px/1 var(--f-mono);letter-spacing:.06em;padding:7px 10px;border-radius:999px;border:1px solid currentColor;opacity:.85}
+.pack .btn{margin-top:20px;width:100%}
+.pack.best .btn{background:var(--panel-2);color:var(--ink);border-color:var(--panel-2)}
+.pack.best .btn:hover{background:#fff}
+.pack .badge{position:absolute;top:14px;left:14px;background:var(--panel-2);color:var(--ink);font:500 11px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:7px 10px;border-radius:999px;z-index:1}
+.list-wrap{margin-top:72px;display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:48px}
+.list{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}
+.list li{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.list li span{flex:none}
+.list li i{flex:1;border-bottom:1px dotted var(--line-strong);transform:translateY(-4px);min-width:16px}
+.list li b{font-weight:600;white-space:nowrap}
+.list small{display:block;color:var(--ink-2);font-size:13px}
+@media (max-width:1000px){.packs{grid-template-columns:1fr;max-width:560px}.list-wrap{grid-template-columns:1fr}.list{columns:1}}
+
+/* ---------- reviews: tilted 3D columns ---------- */
+.rev-sec{overflow:hidden}
+.rev-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.rev-score{display:flex;align-items:center;gap:16px;margin-top:34px}
+.avs{display:flex}
+.avs img{width:40px;height:40px;border-radius:50%;border:2px solid var(--panel-2);margin-left:-10px;object-fit:cover}
+.avs img:first-child{margin-left:0}
+.rev-score p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.4}
+.rev-score b{display:block;color:var(--ink);font:400 22px/1.1 var(--f-display)}
+.rev-stage{position:relative;height:640px;perspective:340px;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 55%,transparent 100%)}
+.rev-tilt{position:absolute;left:50%;top:50%;display:flex;gap:16px;transform:translate(-50%,-50%) translateX(-40px) translateZ(-90px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg)}
+.rcol{height:1100px;overflow:hidden}
+.rcol .track{display:flex;flex-direction:column;animation:revUp var(--d,44s) linear infinite}
+.rcol.rev .track{animation-direction:reverse}
+.rev-stage:hover .track{animation-play-state:paused}
+@keyframes revUp{to{transform:translateY(-50%)}}
+.rcard{width:230px;margin:0 0 16px;padding:18px;background:rgba(255,255,255,.92);border:1px solid rgba(28,27,25,.08);border-radius:14px;box-shadow:0 10px 30px -18px rgba(40,32,20,.35)}
+.rcard header{display:flex;align-items:center;gap:10px}
+.rcard img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+.rcard b{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.rcard small{display:block;font-size:12px;color:var(--ink-2);line-height:1.3}
+.rcard p{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:#3a3732}
+.rcard .st{margin-top:10px;font-size:11px;letter-spacing:2px;color:var(--ink)}
+@media (max-width:900px){
+  .rev-grid{grid-template-columns:1fr}
+  .rev-stage{height:520px;margin:0 -20px}
+  .rev-tilt{transform:translate(-50%,-50%) translateZ(-60px) rotateX(16deg) rotateY(-8deg) rotateZ(14deg)}
+}
+@media (prefers-reduced-motion:reduce){.rcol .track,.env b,.mark .wave{animation:none}.mark .ring{animation:none;stroke-dashoffset:0}.mark .rise{animation:none;transform:none}.logo .word span{animation:none;opacity:1;transform:none;filter:none}}
+
+/* ---------- faq ---------- */
+.faq-sec{background:rgba(239,237,232,.55)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px)}
+details{border-bottom:1px solid var(--line-strong)}
+details:first-child{border-top:1px solid var(--line-strong)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:24px 0;font:300 22px/1.3 var(--f-display)}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:14px;height:14px;position:relative;transform:translateY(2px)}
+summary .pm::before,summary .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink);transition:transform .4s var(--ease-out)}
+summary .pm::after{transform:rotate(90deg)}
+details[open] summary .pm::after{transform:rotate(0)}
+.ans p{margin:0 0 26px;color:var(--ink-2);max-width:60ch;animation:ansIn .6s var(--ease-out) both}
+@keyframes ansIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.faq-grid{grid-template-columns:1fr}}
+
+/* ---------- booking ---------- */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.book-img{border-radius:22px;aspect-ratio:4/5}
+.book-img img{width:100%;height:100%;object-fit:cover}
+form{display:grid;gap:18px;margin-top:36px}
+.field{display:grid;gap:8px}
+.field label{font:500 12px/1.3 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.field input,.field select,.field textarea{font:400 17px/1.4 var(--f-body);color:var(--ink);background:var(--panel-2);border:1px solid var(--line-strong);border-radius:12px;padding:14px 16px;transition:border-color .3s var(--ease-out),background-color .3s var(--ease-out);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.field textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.form-foot small{color:var(--ink-2);font-size:13px}
+.err{color:#7A2E1E;font-size:14px;min-height:1em;margin:0}
+.thanks{display:none;margin-top:36px;padding:34px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.thanks h3{font:300 32px/1.15 var(--f-display);margin:10px 0}
+.thanks p{margin:0;color:var(--ink-2)}
+.sent form{display:none}.sent .thanks{display:block;animation:ansIn .7s var(--ease-out) both}
+@media (max-width:900px){.book{grid-template-columns:1fr}.book-img{aspect-ratio:16/10;order:2}}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
+.foot{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;align-items:baseline}
+.foot .logo{font-size:30px}
+.foot p{margin:6px 0;color:var(--ink-2);font-size:15px}
+.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+.legal{max-width:1200px;margin:56px auto 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ink-2);font-size:13px}
+@media (max-width:800px){.foot{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important}
+  .rv>*{opacity:1;transform:none}
+  .mask>span{transform:none}
+  .wipe{clip-path:none}.wipe img{transform:none}
+  .band .c,.band .w,.band .sub,.band .row{opacity:1!important;transform:none!important}
+  .e-blur .soft{opacity:0!important}.e-blur .sharp{opacity:1!important}
+  .case q .k{transition:none}.case .ok{transform:none;opacity:1;transition:none}
+  .cur{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur" aria-hidden="true"><div class="cur-in"><svg class="mark" viewBox="0 0 32 32"><defs><clipPath id="mc3"><circle cx="16" cy="16" r="12.4"/></clipPath></defs><circle class="ring" cx="16" cy="16" r="14.6"/><g clip-path="url(#mc3)"><g class="hov"><g class="rise"><path class="wave" d="M-32 17 q4 -2.6 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 V40 H-32Z"/></g></g></g></svg><span class="cur-word">BEAGLE</span><span class="cur-bar"><i></i></span><span class="cur-to"></span></div></div>
+<a class="skip" href="#main">К содержанию</a>
+<div class="env" aria-hidden="true"><b class="b1"></b><b class="b2"></b><b class="b3"></b><b class="b4"></b><i></i></div>
+
+<nav class="nav" id="nav" aria-label="Главное меню">
+  <a class="logo" href="#top" aria-label="BEAGLE, наверх"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="mc1"><circle cx="16" cy="16" r="12.4"/></clipPath></defs><circle class="ring" cx="16" cy="16" r="14.6"/><g clip-path="url(#mc1)"><g class="hov"><g class="rise"><path class="wave" d="M-32 17 q4 -2.6 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 V40 H-32Z"/></g></g></g></svg><span class="word">BEAGLE</span></a>
+  <ul>
+    <li><a href="#journal">Как работаем</a></li>
+    <li><a href="#before-after">До и после</a></li>
+    <li><a href="#prices">Цены</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#faq">Вопросы</a></li>
+    <span class="lime" aria-hidden="true"></span>
+  </ul>
+  <a class="btn sm" href="#book">Записаться</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="poster" id="poster" aria-hidden="true"></div>
+    <div class="poster-end" id="posterEnd" aria-hidden="true"></div>
+    <video id="hero-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="band e-scatter" data-a="0" data-b="0.22" data-ramp="0.03">
+      <span class="mono">Стадия 01 · осмотр</span>
+      <h1 class="split">У каждого пятна есть история.</h1>
+      <p class="sub">Мы описываем их, как натуралист описывает находки. А потом убираем.</p>
+    </div>
+    <div class="band e-drift" data-a="0.25" data-b="0.5">
+      <span class="mono">Стадия 02 · пар</span>
+      <h2 class="split">150 °C и меньше стакана воды.</h2>
+      <p class="sub">Пар поднимает грязь из пор кожи. Тряпка её только размазывает по сиденью.</p>
+    </div>
+    <div class="band e-blur" data-a="0.53" data-b="0.77">
+      <span class="mono">Стадия 03 · сушка</span>
+      <h2><span class="soft" aria-hidden="true">Влажность 6%. Проверяем прибором.</span><span class="sharp">Влажность 6%. Проверяем прибором.</span></h2>
+      <p class="sub">Цифра выше, значит машина остаётся у нас ещё на час. Сырой салон мы не отдаём.</p>
+    </div>
+    <div class="band e-rise" data-a="0.8" data-b="1" data-staged data-ramp="0.06">
+      <span class="mono">Стадия 04 · результат</span>
+      <h2 class="split">Эволюция наоборот.</h2>
+      <p class="sub">Возвращаем салон к первому дню. За один день и с фотоотчётом по каждой стадии.</p>
+      <div class="row">
+        <a class="btn" href="#book">Записаться на осмотр <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a class="btn ghost" href="#prices">Цены</a>
+      </div>
+    </div>
+
+    <div class="hud" id="hud" aria-hidden="true">
+      <div class="chip"><span class="mono">Пар</span><b id="hT">··</b><small>°C</small></div>
+      <div class="chip"><span class="mono">Влажность обивки</span><b id="hH">9</b><small>%</small></div>
+      <div class="chip"><span class="mono">Время работы</span><b id="hC">0:00</b></div>
+    </div>
+    <svg class="ring" id="ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="bg" cx="24" cy="24" r="20" fill="none" stroke-width="2"/>
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126);transform:rotate(-90deg);transform-origin:center"/>
+    </svg>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="journal" id="journal" aria-labelledby="j-title">
+    <div class="j-pin">
+      <div class="j-head"><span class="mono" id="j-title">Журнал экспедиции · один день вашей машины</span><span class="j-clock" id="jClock">09:00</span></div>
+      <div class="j-text" aria-live="polite">
+        <article class="j-st on"><div class="count"><span class="big" aria-hidden="true">01</span><span class="mono">из 04 · 20 минут · бесплатно</span></div><h3>Осмотр</h3><p>Проходим салон с фонарём и составляем опись: каждое пятно, его возраст и шанс, что оно уйдёт. Опись остаётся у вас.</p><ul><li>Фото каждого пятна<span>10 мин</span></li><li>Замер влажности обивки<span>5 мин</span></li><li>Опись и цена до начала<span>5 мин</span></li></ul></article>
+        <article class="j-st"><div class="count"><span class="big" aria-hidden="true">02</span><span class="mono">из 04 · 1 час</span></div><h3>Сухая чистка</h3><p>Кисти, узкие насадки, сжатый воздух. Всё, что уходит без воды, уходит без воды.</p><ul><li>Пылесос с узкими насадками<span>30 мин</span></li><li>Кисти для швов и решёток<span>20 мин</span></li><li>Сжатый воздух в щели<span>10 мин</span></li></ul></article>
+        <article class="j-st"><div class="count"><span class="big" aria-hidden="true">03</span><span class="mono">из 04 · 3 часа</span></div><h3>Пар</h3><p>Пар 150 °C и средства с нейтральным pH. Грязь выходит из пор, а кожа остаётся кожей.</p><ul><li>Пар на каждую деталь<span>2 часа</span></li><li>Мягкая химия, тест на изнанке<span>30 мин</span></li><li>Экстрактор для пола и ковров<span>30 мин</span></li></ul></article>
+        <article class="j-st"><div class="count"><span class="big" aria-hidden="true">04</span><span class="mono">из 04 · 2 часа</span></div><h3>Сушка и защита</h3><p>Сушим до 6% влажности, потом питаем кожу и закрываем защитой. Следующий кофе скатится каплей, а не впитается.</p><ul><li>Сушка тёплым воздухом до 6%<span>1 час</span></li><li>Питание и защита кожи<span>40 мин</span></li><li>Фотоотчёт до и после<span>20 мин</span></li></ul></article>
+      </div>
+      <figure class="j-frame" style="margin:0">
+        <img class="on" src="assets/stage-1.jpg" alt="Сиденье, стадия 1: как приехало" width="860" height="1076" loading="lazy">
+        <img src="assets/stage-2.jpg" alt="Сиденье, стадия 2: мусора нет, пятна ещё на месте" width="860" height="1076" loading="lazy">
+        <img src="assets/stage-3.jpg" alt="Сиденье, стадия 3: пар поднимает грязь из пор" width="860" height="1076" loading="lazy">
+        <img src="assets/stage-4.jpg" alt="Сиденье, стадия 4: как в первый день" width="860" height="1076" loading="lazy">
+        <figcaption class="mono" id="jCap">Как приехало</figcaption>
+      </figure>
+      <div class="j-bar" role="group" aria-label="Стадии"><button type="button" class="done">Осмотр</button><button type="button">Сухая чистка</button><button type="button">Пар</button><button type="button">Сушка</button></div>
+    </div>
+  </section>
+
+  <section class="fill-sec" aria-label="Наш принцип">
+    <p class="fill" id="fill">Мы не полируем грязь до блеска. Мы возвращаем салон в тот день, когда вы впервые сели в эту машину.</p>
+  </section>
+
+  <section class="s ba-sec" id="before-after" aria-labelledby="ba-title">
+    <div class="wrap">
+      <div class="ba-top rv">
+        <div>
+          <span class="mono kicker">Полевые записи</span>
+          <h2 class="h2 mask" id="ba-title"><span>Двигайте. Это одна и та же машина.</span></h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Что показать">
+          <button role="tab" aria-selected="true" data-pair="seat">Сиденья</button>
+          <button role="tab" aria-selected="false" data-pair="ceiling">Потолок</button>
+          <button role="tab" aria-selected="false" data-pair="floor">Пол</button>
+        </div>
+      </div>
+      <div class="ba" id="ba">
+        <img class="before" id="baBefore" src="assets/pair-seat-before.jpg" alt="Сиденье до чистки: пятна, крошки, грязь в швах" width="1920" height="1080" loading="lazy">
+        <img class="after" id="baAfter" src="assets/pair-seat-after.jpg" alt="То же сиденье после чистки" width="1920" height="1080" loading="lazy">
+        <div class="handle" aria-hidden="true"><div class="knob"><svg viewBox="0 0 24 24" fill="none"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
+        <span class="tag l mono" aria-hidden="true">До</span>
+        <span class="tag r mono" aria-hidden="true">После</span>
+        <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Сравнить до и после">
+      </div>
+      <p class="ba-note">Один ракурс, один свет. Между снимками один рабочий день.</p>
+    </div>
+  </section>
+
+  <section class="s stats-sec" aria-labelledby="stats-title">
+    <div class="wrap">
+      <span class="mono kicker" id="stats-title">В цифрах, с 2019 года</span>
+      <div class="stats rv">
+        <div class="stat"><div class="odo" data-v="2 847" aria-label="2 847"></div><p>салонов вернули в первый день</p></div>
+        <div class="stat"><div class="odo" data-v="6 %" aria-label="6 %"></div><p>влажность обивки, с которой отдаём машину</p></div>
+        <div class="stat"><div class="odo" data-v="4,9" aria-label="4,9"></div><p>средняя оценка на Яндекс Картах</p></div>
+        <div class="stat"><div class="odo" data-v="1" aria-label="1"></div><p>день от осмотра до ключей</p></div>
+      </div>
+      <div class="promise rv">
+        <div><span class="mono">Гарантия</span><b>Пятно из описи не ушло? Переделаем бесплатно.</b><p>Если увидим пятно, которое не уйдёт, скажем об этом на осмотре, до начала работ.</p></div>
+        <div><span class="mono">Трансфер</span><b>Заберём машину от дома и вернём к вечеру.</b><p>По Москве в пределах МКАД бесплатно. Водитель с полисом и актом приёма.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="archive" aria-labelledby="arch-title">
+    <div class="wrap">
+      <div class="arch-head rv">
+        <div>
+          <span class="mono kicker">Из архива чужих химчисток</span>
+          <h2 class="h2 mask" id="arch-title"><span>Четыре жалобы, которые мы слышим на каждом осмотре.</span></h2>
+        </div>
+        <p class="lede">Люди приезжают к нам после других студий. Вот что они рассказывают и что мы делаем иначе.</p>
+      </div>
+      <div class="arch rv" id="arch">
+        <article class="case"><div class="num"><span>Жалоба № 01</span><span>сырость</span></div><q><span class="k">Салон сох неделю</span></q><div class="ans"><span class="ok" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><p><span class="mono">Как у нас</span><b>Отдаём при 6% влажности.</b> Цифру показываем на приборе, а не на словах.</p></div></article>
+        <article class="case"><div class="num"><span>Жалоба № 02</span><span>запах</span></div><q><span class="k">Пахнет химией сильнее, чем грязью</span></q><div class="ans"><span class="ok" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><p><span class="mono">Как у нас</span><b>Средства без отдушек.</b> Салон пахнет кожей и тканью, а не освежителем.</p></div></article>
+        <article class="case"><div class="num"><span>Жалоба № 03</span><span>разводы</span></div><q><span class="k">На сиденьях белые разводы</span></q><div class="ans"><span class="ok" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><p><span class="mono">Как у нас</span><b>Чистим деталь целиком, от шва до шва.</b> Остатки средства смываем, поэтому границе неоткуда взяться.</p></div></article>
+        <article class="case"><div class="num"><span>Жалоба № 04</span><span>электрика</span></div><q><span class="k">Залили проводку под креслом</span></q><div class="ans"><span class="ok" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></span><p><span class="mono">Как у нас</span><b>Пол чистим экстрактором.</b> Вода идёт порциями и сразу уходит обратно. Разъёмы закрываем заранее.</p></div></article>
+      </div>
+      <div class="report rv"><span class="pulse" aria-hidden="true"></span><span>Пока вы на работе, в мессенджер приходит отчёт по каждой стадии.</span></div>
+    </div>
+  </section>
+
+  <section class="s price-sec" id="prices" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="price-head rv">
+        <div>
+          <span class="mono kicker">Прайс</span>
+          <h2 class="h2 mask" id="price-title"><span>Отдельно или пакетом. Пакетом дешевле.</span></h2>
+        </div>
+        <div><p class="lede" style="margin:0;max-width:40ch">Выберите кузов, цены пересчитаются. Точную сумму назовём на осмотре, до начала работ.</p>
+        <div class="tabs kt" role="radiogroup" aria-label="Тип кузова"><button type="button" role="radio" aria-checked="true" data-k="1">Седан</button><button type="button" role="radio" aria-checked="false" data-k="1.15">Кроссовер</button><button type="button" role="radio" aria-checked="false" data-k="1.3">Внедорожник</button></div></div>
+      </div>
+      <div class="packs rv">
+        <article class="pack">
+          <div class="ph wipe"><img src="assets/pack-1.jpg" alt="Чистые передние кожаные сиденья" width="1000" height="750" loading="lazy"></div>
+          <div class="body">
+            <span class="mono">Пакет</span><h3>Освежить</h3>
+            <ul><li>Сиденья</li><li>Двери и пластик</li><li>Озонирование</li></ul>
+            <div class="cost"><span class="old"><span data-p="14500">14 500</span> ₽ по отдельности</span><span class="new"><span data-p="11900">11 900</span> ₽</span><span class="save">−<span data-p="2600">2 600</span> ₽</span></div>
+            <a class="btn ghost" href="#book" data-pack="Освежить">Выбрать</a>
+          </div>
+        </article>
+        <article class="pack best">
+          <span class="badge">Берут чаще всего</span>
+          <div class="ph wipe"><img src="assets/pack-2.jpg" alt="Весь чистый салон седана через открытую заднюю дверь" width="1000" height="750" loading="lazy"></div>
+          <div class="body">
+            <span class="mono">Пакет</span><h3>Полная</h3>
+            <ul><li>Сиденья и потолок</li><li>Пол и ковры</li><li>Двери, пластик, багажник</li></ul>
+            <div class="cost"><span class="old"><span data-p="25000">25 000</span> ₽ по отдельности</span><span class="new"><span data-p="19900">19 900</span> ₽</span><span class="save">−<span data-p="5100">5 100</span> ₽</span></div>
+            <a class="btn" href="#book" data-pack="Полная">Выбрать</a>
+          </div>
+        </article>
+        <article class="pack">
+          <div class="ph wipe"><img src="assets/pack-3.jpg" alt="Светлая кожа с ровной строчкой крупным планом" width="1000" height="750" loading="lazy"></div>
+          <div class="body">
+            <span class="mono">Пакет</span><h3>Как новый</h3>
+            <ul><li>Всё из «Полной»</li><li>Уход и защита кожи</li><li>Озонирование</li></ul>
+            <div class="cost"><span class="old"><span data-p="36500">36 500</span> ₽ по отдельности</span><span class="new"><span data-p="27900">27 900</span> ₽</span><span class="save">−<span data-p="8600">8 600</span> ₽</span></div>
+            <a class="btn ghost" href="#book" data-pack="Как новый">Выбрать</a>
+          </div>
+        </article>
+      </div>
+      <div class="list-wrap rv">
+        <div><span class="mono kicker">По отдельности</span><p class="lede" style="margin:0">Если нужно только одно. Цена «от» зависит от размера салона и того, что найдём на осмотре.</p></div>
+        <ul class="list" aria-label="Отдельные услуги">
+          <li><span>Сиденья<small>кожа или ткань</small></span><i></i><b>от <span data-p="7000">7 000</span> ₽</b></li>
+          <li><span>Потолок</span><i></i><b>от <span data-p="5000">5 000</span> ₽</b></li>
+          <li><span>Пол и ковры</span><i></i><b>от <span data-p="6000">6 000</span> ₽</b></li>
+          <li><span>Двери и пластик</span><i></i><b>от <span data-p="4000">4 000</span> ₽</b></li>
+          <li><span>Багажник</span><i></i><b>от <span data-p="3000">3 000</span> ₽</b></li>
+          <li><span>Уход за кожей<small>очистка, питание, защита</small></span><i></i><b>от <span data-p="8000">8 000</span> ₽</b></li>
+          <li><span>Озонирование<small>табак, животные, сырость</small></span><i></i><b>от <span data-p="3500">3 500</span> ₽</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s rev-sec" id="reviews" aria-labelledby="rev-title">
+    <div class="wrap rev-grid">
+      <div class="rv">
+        <span class="mono kicker">Отзывы</span>
+        <h2 class="h2 mask" id="rev-title"><span>Что говорят, когда открывают дверь.</span></h2>
+        <p class="lede">Девять последних отзывов. Наведите курсор, чтобы остановить ленту и дочитать.</p>
+        <div class="rev-score"><div class="avs"><img src="assets/av/1.jpg" alt="" width="40" height="40" loading="lazy"><img src="assets/av/2.jpg" alt="" width="40" height="40" loading="lazy"><img src="assets/av/3.jpg" alt="" width="40" height="40" loading="lazy"><img src="assets/av/5.jpg" alt="" width="40" height="40" loading="lazy"><img src="assets/av/8.jpg" alt="" width="40" height="40" loading="lazy"></div><p><b>4,9 из 5</b>312 отзывов на Яндекс Картах</p></div>
+      </div>
+      <div class="rev-stage" aria-label="Отзывы клиентов"><div class="rev-tilt"><div class="rcol" style="--d:40s"><div class="track"><figure class="rcard"><header><img src="assets/av/1.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Марина</b><small>Kia Sorento</small></div></header><p>Детское кресло, сок, печенье в каждом шве. Думала, ткань уже не спасти. Спасли.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard"><header><img src="assets/av/5.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Татьяна</b><small>Toyota Camry</small></div></header><p>Муж курил в машине десять лет. Я села и впервые не открыла окно.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard"><header><img src="assets/av/9.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Алина</b><small>Mazda CX-5</small></div></header><p>Прислали фото до и после прямо в мессенджер. Показала мужу, он записал свою машину.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard"><header><img src="assets/av/4.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Илья</b><small>Lexus ES</small></div></header><p>Опись пятен на осмотре меня купила. Честно сказали, что одно не уйдёт. Стало почти незаметно.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard"><header><img src="assets/av/7.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Елена</b><small>Skoda Kodiaq</small></div></header><p>Две собаки и светлая ткань. Шерсть была даже на потолке. Теперь её нет нигде, я проверила.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/1.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Марина</b><small>Kia Sorento</small></div></header><p>Детское кресло, сок, печенье в каждом шве. Думала, ткань уже не спасти. Спасли.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/5.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Татьяна</b><small>Toyota Camry</small></div></header><p>Муж курил в машине десять лет. Я села и впервые не открыла окно.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/9.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Алина</b><small>Mazda CX-5</small></div></header><p>Прислали фото до и после прямо в мессенджер. Показала мужу, он записал свою машину.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/4.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Илья</b><small>Lexus ES</small></div></header><p>Опись пятен на осмотре меня купила. Честно сказали, что одно не уйдёт. Стало почти незаметно.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/7.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Елена</b><small>Skoda Kodiaq</small></div></header><p>Две собаки и светлая ткань. Шерсть была даже на потолке. Теперь её нет нигде, я проверила.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure></div></div><div class="rcol rev" style="--d:46s"><div class="track"><figure class="rcard" aria-hidden="true"><header><img src="assets/av/2.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Андрей</b><small>Mercedes E-класс</small></div></header><p>Взял машину с пробегом, в салоне жил запах прошлого хозяина. Вечером забрал, запаха нет. Сиденья сухие.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/6.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Денис</b><small>Toyota RAV4</small></div></header><p>Привёз после дачного сезона, в коврах песок и глина. Забрал вечером, пахнет просто машиной.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/3.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Ксения</b><small>Audi A6</small></div></header><p>Пролила латте на бежевую кожу в первый же день. Где было пятно, теперь не найти.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/8.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Олег</b><small>BMW 5</small></div></header><p>Светлая кожа после трёх зим. Сейчас она лучше, чем была у дилера.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/1.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Марина</b><small>Kia Sorento</small></div></header><p>Детское кресло, сок, печенье в каждом шве. Думала, ткань уже не спасти. Спасли.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/2.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Андрей</b><small>Mercedes E-класс</small></div></header><p>Взял машину с пробегом, в салоне жил запах прошлого хозяина. Вечером забрал, запаха нет. Сиденья сухие.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/6.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Денис</b><small>Toyota RAV4</small></div></header><p>Привёз после дачного сезона, в коврах песок и глина. Забрал вечером, пахнет просто машиной.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/3.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Ксения</b><small>Audi A6</small></div></header><p>Пролила латте на бежевую кожу в первый же день. Где было пятно, теперь не найти.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/8.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Олег</b><small>BMW 5</small></div></header><p>Светлая кожа после трёх зим. Сейчас она лучше, чем была у дилера.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/1.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Марина</b><small>Kia Sorento</small></div></header><p>Детское кресло, сок, печенье в каждом шве. Думала, ткань уже не спасти. Спасли.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure></div></div><div class="rcol" style="--d:52s"><div class="track"><figure class="rcard" aria-hidden="true"><header><img src="assets/av/4.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Илья</b><small>Lexus ES</small></div></header><p>Опись пятен на осмотре меня купила. Честно сказали, что одно не уйдёт. Стало почти незаметно.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/7.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Елена</b><small>Skoda Kodiaq</small></div></header><p>Две собаки и светлая ткань. Шерсть была даже на потолке. Теперь её нет нигде, я проверила.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/2.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Андрей</b><small>Mercedes E-класс</small></div></header><p>Взял машину с пробегом, в салоне жил запах прошлого хозяина. Вечером забрал, запаха нет. Сиденья сухие.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/9.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Алина</b><small>Mazda CX-5</small></div></header><p>Прислали фото до и после прямо в мессенджер. Показала мужу, он записал свою машину.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/5.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Татьяна</b><small>Toyota Camry</small></div></header><p>Муж курил в машине десять лет. Я села и впервые не открыла окно.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/4.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Илья</b><small>Lexus ES</small></div></header><p>Опись пятен на осмотре меня купила. Честно сказали, что одно не уйдёт. Стало почти незаметно.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/7.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Елена</b><small>Skoda Kodiaq</small></div></header><p>Две собаки и светлая ткань. Шерсть была даже на потолке. Теперь её нет нигде, я проверила.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/2.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Андрей</b><small>Mercedes E-класс</small></div></header><p>Взял машину с пробегом, в салоне жил запах прошлого хозяина. Вечером забрал, запаха нет. Сиденья сухие.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/9.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Алина</b><small>Mazda CX-5</small></div></header><p>Прислали фото до и после прямо в мессенджер. Показала мужу, он записал свою машину.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/5.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Татьяна</b><small>Toyota Camry</small></div></header><p>Муж курил в машине десять лет. Я села и впервые не открыла окно.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure></div></div><div class="rcol rev" style="--d:58s"><div class="track"><figure class="rcard" aria-hidden="true"><header><img src="assets/av/8.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Олег</b><small>BMW 5</small></div></header><p>Светлая кожа после трёх зим. Сейчас она лучше, чем была у дилера.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/3.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Ксения</b><small>Audi A6</small></div></header><p>Пролила латте на бежевую кожу в первый же день. Где было пятно, теперь не найти.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/6.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Денис</b><small>Toyota RAV4</small></div></header><p>Привёз после дачного сезона, в коврах песок и глина. Забрал вечером, пахнет просто машиной.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/1.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Марина</b><small>Kia Sorento</small></div></header><p>Детское кресло, сок, печенье в каждом шве. Думала, ткань уже не спасти. Спасли.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/9.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Алина</b><small>Mazda CX-5</small></div></header><p>Прислали фото до и после прямо в мессенджер. Показала мужу, он записал свою машину.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/8.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Олег</b><small>BMW 5</small></div></header><p>Светлая кожа после трёх зим. Сейчас она лучше, чем была у дилера.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/3.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Ксения</b><small>Audi A6</small></div></header><p>Пролила латте на бежевую кожу в первый же день. Где было пятно, теперь не найти.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/6.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Денис</b><small>Toyota RAV4</small></div></header><p>Привёз после дачного сезона, в коврах песок и глина. Забрал вечером, пахнет просто машиной.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/1.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Марина</b><small>Kia Sorento</small></div></header><p>Детское кресло, сок, печенье в каждом шве. Думала, ткань уже не спасти. Спасли.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure><figure class="rcard" aria-hidden="true"><header><img src="assets/av/9.jpg" alt="" width="36" height="36" loading="lazy"><div><b>Алина</b><small>Mazda CX-5</small></div></header><p>Прислали фото до и после прямо в мессенджер. Показала мужу, он записал свою машину.</p><div class="st" aria-label="5 из 5">★★★★★</div></figure></div></div></div></div>
+    </div>
+  </section>
+
+  <section class="s faq-sec" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="rv">
+        <span class="mono kicker">Короткие ответы</span>
+        <h2 class="h2 mask" id="faq-title"><span>Если вы ещё сомневаетесь.</span></h2>
+      </div>
+      <div class="rv">
+        <details><summary>Сколько времени занимает? <span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Полная химчистка занимает около 6 часов. Утром привезли, вечером забрали.</p></div></details>
+        <details><summary>Салон точно будет сухим? <span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Да. Мы меряем влажность прибором. Пока она выше 6%, машина остаётся сохнуть.</p></div></details>
+        <details><summary>Не испортите светлую кожу? <span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Средства с нейтральным pH. Каждое сначала пробуем на незаметном участке, потом работаем по всей поверхности.</p></div></details>
+        <details><summary>Уйдёт запах табака или собаки? <span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Чаще всего да: чистка плюс озонирование. Если запах ушёл в шумоизоляцию, скажем об этом на осмотре.</p></div></details>
+        <details><summary>Все пятна уйдут? <span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Большинство. Старые следы от чернил или краски иногда остаются бледными. Это будет в описи до начала работ.</p></div></details>
+        <details><summary>Можно оставить машину и уйти? <span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Да. Отчёт по стадиям пришлём в Telegram или WhatsApp, а когда закончим, позвоним.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="book" aria-labelledby="book-title">
+    <div class="wrap book">
+      <div class="book-img wipe" id="bookImg"><img src="assets/hero-ending.jpg" alt="Чистое светлое кожаное сиденье в тёплом свете" width="1600" height="892" loading="lazy"></div>
+      <div id="bookBox">
+        <div class="rv">
+          <span class="mono kicker">Стадия 01 бесплатно</span>
+          <h2 class="h2 mask" id="book-title"><span>Начнём с описи.</span></h2>
+          <p class="lede">Оставьте телефон. Перезвоним, подберём время осмотра и назовём цену до начала работ.</p>
+        </div>
+        <form id="form" novalidate>
+          <div class="two">
+            <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="given-name" placeholder="Как к вам обращаться" required></div>
+            <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="f-car">Машина</label><input id="f-car" name="car" placeholder="Марка и модель"></div>
+            <div class="field"><label for="f-pack">Что нужно</label>
+              <select id="f-pack" name="pack"><option>Ещё не знаю</option><option>Освежить</option><option>Полная</option><option>Как новый</option><option>Отдельные услуги</option></select></div>
+          </div>
+          <div class="field"><label for="f-note">Что в салоне беспокоит</label><textarea id="f-note" name="note" placeholder="Например: кофе на пассажирском сиденье, запах сырости"></textarea></div>
+          <p class="err" id="err" role="alert"></p>
+          <div class="form-foot"><button class="btn" type="submit">Записаться на осмотр</button><small>Перезваниваем за 15 минут, с 9 до 21.</small></div>
+        </form>
+        <div class="thanks" id="thanks" tabindex="-1">
+          <span class="mono">Заявка в журнале</span>
+          <h3 id="thanksTitle">Спасибо.</h3>
+          <p>Перезвоним в течение 15 минут и подберём время осмотра.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div><a class="logo" href="#top" aria-label="BEAGLE, наверх"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="mc2"><circle cx="16" cy="16" r="12.4"/></clipPath></defs><circle class="ring" cx="16" cy="16" r="14.6"/><g clip-path="url(#mc2)"><g class="hov"><g class="rise"><path class="wave" d="M-32 17 q4 -2.6 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 V40 H-32Z"/></g></g></g></svg><span class="word">BEAGLE</span></a><p style="margin-top:16px">Химчистка салона автомобиля. Москва.</p></div>
+    <div><span class="mono">Контакты</span><p><a href="tel:+74950000000">+7 495 000-00-00</a></p><p>Ежедневно, с 9:00 до 21:00</p></div>
+    <div><span class="mono">Адрес</span><p>Москва, Новопесчаная ул., 14</p><p>5 минут от метро Сокол</p></div>
+  </div>
+  <div class="legal"><span>© 2026 BEAGLE</span><span>Дизайн и разработка: <a href="https://github.com/prrincced-tech" target="_blank" rel="noopener">@prrincced-tech</a></span></div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const smooth = (p, e0, e1) => { const t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rng = seed => { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; };
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const PORTRAIT = matchMedia('(max-width: 720px), (orientation: portrait) and (max-width: 1024px)');
+
+  /* ---------- split headlines ---------- */
+  $$('.band .split').forEach((el, bi) => {
+    const text = el.textContent.trim(), r = rng(17 + bi * 101);
+    const scatter = el.closest('.band').classList.contains('e-scatter');
+    el.textContent = '';
+    const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text; el.appendChild(sr);
+    const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true'); el.appendChild(vis);
+    const words = text.split(' ');
+    words.forEach((w, wi) => {
+      const ws = document.createElement('span'); ws.className = 'w';
+      ws.style.setProperty('--th', (wi / words.length * 0.5).toFixed(3));
+      if (scatter) [...w].forEach(ch => {
+        const c = document.createElement('span'); c.className = 'c'; c.textContent = ch;
+        c.style.setProperty('--th', (r() * 0.55).toFixed(3));
+        c.style.setProperty('--jx', ((r() - .5) * 90).toFixed(1) + 'px');
+        c.style.setProperty('--jy', ((r() - .5) * 70).toFixed(1) + 'px');
+        c.style.setProperty('--jr', ((r() - .5) * 40).toFixed(1) + 'deg');
+        ws.appendChild(c);
+      }); else ws.textContent = w;
+      vis.appendChild(ws);
+      if (wi < words.length - 1) vis.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  /* ---------- hero ---------- */
+  const hero = $('#top'), stage = $('#stage'), video = $('#hero-video');
+  const poster = $('#poster'), posterEnd = $('#posterEnd'), ring = $('#ring');
+  const bands = $$('.band').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, ramp: +el.dataset.ramp || 0, op: -1, k: -1 }));
+  const hT = $('#hT'), hH = $('#hH'), hC = $('#hC');
+  let target = 0, shown = 0, rafId = null, lastTick = 0, heroOn = true, scrubOn = false;
+  let loadK = 0, loadStart = performance.now(), lastPe = -1, hudAt = 0, hudStr = '';
+  const cache = {};
+  const setVar = (el, key, name, v, eps = 0.004) => { if (Math.abs((cache[key] ?? -9) - v) > eps || (v === 1 && cache[key] !== 1) || (v === 0 && cache[key] !== 0)) { cache[key] = v; el.style.setProperty(name, +v.toFixed(3)); } };
+
+  function heroProgress() {
+    const range = hero.offsetHeight - innerHeight;
+    return range > 0 ? clamp(-hero.getBoundingClientRect().top / range, 0, 1) : 0;
+  }
+
+  function updateHero(p) {
+    bands.forEach((b, i) => {
+      const len = b.b - b.a, f = Math.min(0.02, len / 3);
+      const op = (i === 0 ? 1 : smooth(p, b.a, b.a + f)) * (i === bands.length - 1 ? 1 : 1 - smooth(p, b.b - f, b.b));
+      let k = clamp((p - b.a) / (b.ramp || Math.min(0.025, len * 0.35)), 0, 1);
+      if (i === 0) k = Math.max(k, loadK);
+      if (Math.abs(op - b.op) > 0.004 || (op === 0 && b.op !== 0) || (op === 1 && b.op !== 1)) { b.op = op; b.el.style.opacity = op.toFixed(3); b.el.style.visibility = op < 0.01 ? 'hidden' : 'visible'; }
+      if (Math.abs(k - b.k) > 0.008 || (k === 1 && b.k !== 1) || (k === 0 && b.k !== 0)) { b.k = k; b.el.style.setProperty('--k', k.toFixed(3)); }
+    });
+    const pe = smooth(p, 0.4, 0.62);
+    if (Math.abs(pe - lastPe) > 0.005 || (pe === 1 && lastPe !== 1) || (pe === 0 && lastPe !== 0)) { lastPe = pe; stage.style.setProperty('--pe', pe.toFixed(3)); }
+    // instruments, about 10 times a second, only when the text changes
+    const now = performance.now();
+    if (now - hudAt > 100) {
+      hudAt = now;
+      const temp = Math.round(150 * smooth(p, 0.22, 0.34) * (1 - smooth(p, 0.5, 0.64)) + 22 * smooth(p, 0.5, 0.64));
+      const hum = Math.round(p < 0.45 ? lerp(9, 31, smooth(p, 0.24, 0.45)) : lerp(31, 6, smooth(p, 0.5, 0.78)));
+      const mins = Math.round(p * 400), clock = Math.floor(mins / 60) + ':' + String(mins % 60).padStart(2, '0');
+      const tStr = p < 0.22 ? '··' : String(temp);
+      const str = tStr + '|' + hum + '|' + clock;
+      if (str !== hudStr) { hudStr = str; hT.textContent = tStr; hH.textContent = hum; hC.textContent = clock; }
+    }
+  }
+
+  let seekBusy = false, pendingTime = null;
+  function requestSeek(t) {
+    if (!video.duration || !stage.classList.contains('video-ready')) return;
+    t = clamp(t, 0, video.duration - 0.03);
+    if (seekBusy) { pendingTime = t; return; }
+    if (Math.abs(video.currentTime - t) < 0.01) return;
+    seekBusy = true; video.currentTime = t;
+  }
+  video.addEventListener('seeked', () => { seekBusy = false; if (pendingTime !== null) { const t = pendingTime; pendingTime = null; requestSeek(t); } });
+  video.addEventListener('error', () => { seekBusy = false; pendingTime = null; failVideo(); });
+
+  function tick(now) {
+    const dt = Math.min(100, now - (lastTick || now)); lastTick = now;
+    if (loadK < 1) loadK = clamp((now - loadStart) / 1800, 0, 1);
+    // a gentle glide: the film keeps moving a moment after the wheel stops, like real footage
+    shown += (target - shown) * (1 - Math.pow(1 - 0.075, dt / 16.667));
+    const settled = Math.abs(target - shown) < 0.0003 && loadK >= 1;
+    if (settled) { shown = target; rafId = null; lastTick = 0; } else rafId = requestAnimationFrame(tick);
+    if (video.duration) requestSeek(shown * video.duration);
+    updateHero(shown);
+  }
+  const kick = () => { if (rafId === null && heroOn) rafId = requestAnimationFrame(tick); };
+  function onScroll() { target = heroProgress(); kick(); }
+  new IntersectionObserver(es => { heroOn = es[0].isIntersecting; if (heroOn && scrubOn) kick(); }).observe(hero);
+
+  let started = false, loadedFor = null;
+  const srcSet = () => PORTRAIT.matches
+    ? { v: 'assets/hero-scrub-m.mp4', p: 'assets/hero-poster-m.jpg', e: 'assets/hero-ending-m.jpg', bytes: 4628805 }
+    : { v: 'assets/hero-scrub.mp4', p: 'assets/hero-poster.jpg', e: 'assets/hero-ending.jpg', bytes: 13718502 };
+  function paintPosters() { const s = srcSet(); poster.style.backgroundImage = `url('${s.p}')`; posterEnd.style.backgroundImage = `url('${s.e}')`; return s; }
+  function initHero() {
+    const s = paintPosters();
+    if (loadedFor === s.v) return;
+    loadedFor = s.v; started = false;
+    stage.classList.remove('video-ready', 'video-failed'); ring.style.display = '';
+    const img = new Image();
+    const go = () => { if (started) return; started = true; loadBlob(s).catch(failVideo); };
+    img.onload = go; img.onerror = go; img.src = s.p; setTimeout(go, 4000);
+  }
+  async function loadBlob(s) {
+    const ctrl = new AbortController();
+    let wd = setTimeout(() => ctrl.abort(), 20000);
+    const res = await fetch(s.v, { priority: 'low', signal: ctrl.signal });
+    if (!res.ok) throw new Error('video ' + res.status);
+    const total = Number(res.headers.get('Content-Length')) || s.bytes;
+    const reader = res.body.getReader(); const chunks = []; let got = 0, last = 0;
+    for (;;) {
+      const { done, value } = await reader.read(); if (done) break;
+      clearTimeout(wd); wd = setTimeout(() => ctrl.abort(), 20000);
+      chunks.push(value); got += value.length;
+      const fr = Math.min(1, got / total), now = performance.now();
+      if (now - last > 100 || fr === 1) { last = now; ring.style.setProperty('--ld', Math.round(126 * (1 - fr))); }
+    }
+    clearTimeout(wd); ring.style.setProperty('--ld', 0);
+    if (loadedFor !== s.v) return;
+    if (video.src) URL.revokeObjectURL(video.src);
+    video.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
+    video.load();
+    video.addEventListener('loadeddata', () => {
+      const pr = video.play(); if (pr && pr.then) pr.then(() => video.pause()).catch(() => {});
+      video.pause();
+      stage.classList.add('video-ready');
+      requestSeek(shown * video.duration);
+    }, { once: true });
+  }
+  function failVideo() { stage.classList.add('video-failed'); ring.style.display = 'none'; }
+
+  function enableScrub() {
+    if (scrubOn) return; scrubOn = true;
+    stage.classList.remove('static');
+    initHero();
+    addEventListener('scroll', onScroll, { passive: true });
+    bands.forEach(b => { b.op = -1; b.k = -1; }); lastPe = -1;
+    for (const k in cache) delete cache[k];
+    onScroll();
+  }
+  function disableScrub() {
+    scrubOn = false;
+    removeEventListener('scroll', onScroll);
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    stage.classList.add('static'); paintPosters();
+    bands.forEach((b, i) => { const last = i === bands.length - 1; b.el.style.opacity = last ? 1 : 0; b.el.style.visibility = last ? 'visible' : 'hidden'; b.el.style.setProperty('--k', 1); });
+  }
+  const applyHeroMode = () => RM.matches ? disableScrub() : enableScrub();
+  PORTRAIT.addEventListener('change', () => { if (scrubOn) initHero(); else paintPosters(); });
+
+  /* ---------- nav ---------- */
+  const nav = $('#nav'); let solid = null;
+  const navCheck = () => { const s = scrollY > hero.offsetHeight - innerHeight * 1.2; if (s !== solid) { solid = s; nav.classList.toggle('solid', s); } };
+  addEventListener('scroll', navCheck, { passive: true }); navCheck();
+
+  /* ---------- curtain: logo intro on arrival, logo wipe between sections ---------- */
+  const cur = $('#cur');
+  const replay = () => { const inn = $('.cur-in', cur); const fresh = inn.cloneNode(true); inn.replaceWith(fresh); return fresh; };
+  const lift = () => { cur.classList.add('up'); setTimeout(() => { cur.classList.add('down'); cur.classList.remove('up'); }, 800); };
+  if (RM.matches) cur.classList.add('down');
+  else {
+    // lift once the intro has played: the bar finishing is the cue, with a fallback
+    let lifted = false; const go = () => { if (!lifted) { lifted = true; lift(); } };
+    $('.cur-bar i', cur).addEventListener('animationend', () => setTimeout(go, 250), { once: true });
+    setTimeout(go, 4000);
+  }
+  let curBusy = false;
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); const target = id.length > 1 && $(id);
+    if (!target || RM.matches || curBusy || a.classList.contains('skip')) return;
+    e.preventDefault(); curBusy = true;
+    const inn = replay();
+    $('.cur-bar', inn).style.display = 'none';
+    $('.cur-to', inn).textContent = a.closest('.nav ul') ? a.textContent : '';
+    void cur.offsetWidth; cur.classList.remove('down');
+    setTimeout(() => {
+      const y = id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: y, behavior: 'instant' });
+      if (id !== '#top') history.replaceState(null, '', id);
+      setTimeout(() => { lift(); setTimeout(() => { curBusy = false; }, 800); }, 420);
+    }, 820);
+  }));
+
+  /* ---------- logo letters ---------- */
+  $$('.logo .word').forEach(w => { const t = w.textContent; w.textContent = ''; [...t].forEach((ch, i) => { const sp = document.createElement('span'); sp.textContent = ch; sp.style.setProperty('--i', i); w.appendChild(sp); }); });
+
+  /* ---------- limelight nav ---------- */
+  const lime = $('.lime'), navLinks = $$('.nav ul a');
+  let limeOn = null;
+  const placeLime = a => {
+    if (!a) { lime.classList.remove('show'); return; }
+    lime.style.width = a.offsetWidth + 'px'; lime.style.transform = `translateX(${a.offsetLeft}px)`; lime.classList.add('show');
+  };
+  const secs = navLinks.map(a => $(a.getAttribute('href')));
+  const activeCheck = () => {
+    const y = innerHeight * 0.4; let cur = null;
+    secs.forEach((sec, i) => { const r = sec.getBoundingClientRect(); if (r.top < y && r.bottom > y) cur = navLinks[i]; });
+    if (cur !== limeOn) { limeOn = cur; navLinks.forEach(a => a.classList.toggle('on', a === cur)); placeLime(cur); }
+  };
+  navLinks.forEach(a => a.addEventListener('mouseenter', () => placeLime(a)));
+  $('.nav ul').addEventListener('mouseleave', () => placeLime(limeOn));
+  let actT = null;
+  addEventListener('scroll', () => { if (!actT) actT = requestAnimationFrame(() => { actT = null; activeCheck(); }); }, { passive: true });
+  addEventListener('resize', () => placeLime(limeOn));
+  activeCheck();
+
+  /* ---------- scroll-fill statement ---------- */
+  const fill = $('#fill');
+  if (fill) {
+    const words = fill.textContent.trim().split(' '); fill.textContent = '';
+    const ws = words.map((w, i) => { const sp = document.createElement('span'); sp.className = 'fw'; sp.textContent = w; fill.appendChild(sp); if (i < words.length - 1) fill.appendChild(document.createTextNode(' ')); return sp; });
+    let fT = null, lastF = -1;
+    const fillTick = () => {
+      fT = null;
+      const r = fill.getBoundingClientRect();
+      // starts when the line enters the lower part of the screen, done when its middle reaches 35% from the top
+      const p = RM.matches ? 1 : clamp((innerHeight * 0.9 - r.top) / (innerHeight * 0.55 + r.height * 0.5), 0, 1);
+      if (Math.abs(p - lastF) < 0.004) return; lastF = p;
+      const n = ws.length; ws.forEach((w, i) => w.style.setProperty('--f', clamp(p * (n + 2) - i, 0, 1).toFixed(2)));
+    };
+    addEventListener('scroll', () => { if (!fT) fT = requestAnimationFrame(fillTick); }, { passive: true });
+    fillTick();
+  }
+
+  /* ---------- odometers: digits on drums, two turns before landing ---------- */
+  $$('.odo').forEach(o => {
+    let di = 0;
+    [...o.dataset.v].forEach(ch => {
+      const sp = document.createElement('span'); sp.setAttribute('aria-hidden', 'true');
+      if (/\d/.test(ch)) {
+        sp.className = 'dg';
+        const col = document.createElement('i'); col.dataset.t = ch; col.style.setProperty('--dl', (di++ * 0.12) + 's');
+        for (let k = 0; k < 30; k++) { const d = document.createElement('span'); d.textContent = k % 10; col.appendChild(d); }
+        sp.appendChild(col);
+      } else if (ch === ' ') sp.className = 'sep';
+      else sp.textContent = ch;
+      o.appendChild(sp);
+    });
+  });
+  const odoIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; odoIO.unobserve(e.target);
+    $$('.dg i', e.target).forEach(col => { col.style.transform = `translateY(-${(RM.matches ? 0 : 20) + +col.dataset.t}em)`; });
+  }), { threshold: 0.5 });
+  $$('.odo').forEach(o => odoIO.observe(o));
+
+  /* ---------- body type pricing ---------- */
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const priced = $$('[data-p]');
+  $$('.kt button').forEach(btn => btn.addEventListener('click', () => {
+    $$('.kt button').forEach(b => b.setAttribute('aria-checked', b === btn ? 'true' : 'false'));
+    const k = +btn.dataset.k;
+    priced.forEach(el => {
+      const from = +el.textContent.replace(/\s/g, ''), to = Math.round(+el.dataset.p * k / 100) * 100;
+      if (RM.matches) { el.textContent = fmt(to); return; }
+      const t0 = performance.now();
+      const step = now => { const t = clamp((now - t0) / 700, 0, 1), e = 1 - Math.pow(1 - t, 3); el.textContent = fmt(Math.round((from + (to - from) * e) / 100) * 100); if (t < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }));
+
+  /* ---------- magnetic buttons ---------- */
+  if (matchMedia('(pointer:fine)').matches) $$('.btn:not(.sm)').forEach(b => {
+    b.addEventListener('pointermove', e => { if (RM.matches) return; const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left) / r.width - 0.5) * 10}px,${((e.clientY - r.top) / r.height - 0.5) * 8}px)`; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+
+  /* ---------- reveals ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    setTimeout(() => e.target.classList.add('done'), 1600);
+  }), { rootMargin: '0px 0px -14% 0px' });
+  $$('.rv, .wipe').forEach(el => io.observe(el));
+
+  /* ---------- journal: a small scroll moves a whole stage, the motion is timed ---------- */
+  const jSec = $('#journal'), jSt = $$('.j-st'), jImg = $$('.j-frame img'), jBtn = $$('.j-bar button'), jClock = $('#jClock'), jCap = $('#jCap');
+  const CLOCK = ['09:00', '09:20', '10:20', '13:20'], CAPS = jImg.map(im => im.alt.split(': ')[1]);
+  let jIdx = 0, jTick = null;
+  function setStage(n) {
+    if (n === jIdx) return; jIdx = n;
+    jSt.forEach((el, i) => el.classList.toggle('on', i === n));
+    jImg.forEach((el, i) => el.classList.toggle('on', i <= n));
+    jBtn.forEach((el, i) => el.classList.toggle('done', i <= n));
+    jClock.textContent = CLOCK[n];
+    jCap.textContent = CAPS[n].charAt(0).toUpperCase() + CAPS[n].slice(1);
+  }
+  function journal() {
+    jTick = null;
+    const range = jSec.offsetHeight - innerHeight;
+    const p = range > 0 ? clamp(-jSec.getBoundingClientRect().top / range, 0, 1) : 0;
+    // each stage owns a quarter of the pinned scroll; a short push past the line flips it
+    setStage(Math.min(3, Math.floor(p * 4 + 0.12)));
+  }
+  addEventListener('scroll', () => { if (!jTick) jTick = requestAnimationFrame(journal); }, { passive: true });
+  jBtn.forEach((b, i) => b.addEventListener('click', () => {
+    const range = jSec.offsetHeight - innerHeight;
+    scrollTo({ top: jSec.getBoundingClientRect().top + scrollY + range * (i / 4 + 0.02), behavior: RM.matches ? 'auto' : 'smooth' });
+  }));
+  journal();
+
+  /* ---------- before/after slider ---------- */
+  const ba = $('#ba'), range = $('#baRange'), bBefore = $('#baBefore'), bAfter = $('#baAfter');
+  const PAIRS = {
+    seat: ['assets/pair-seat-before.jpg', 'assets/pair-seat-after.jpg', 'Сиденье до чистки: пятна, крошки, грязь в швах', 'То же сиденье после чистки'],
+    ceiling: ['assets/pair-ceiling-before.jpg', 'assets/pair-ceiling-after.jpg', 'Потолок до чистки: жёлтый налёт и разводы', 'Тот же потолок после чистки'],
+    floor: ['assets/pair-floor-before.jpg', 'assets/pair-floor-after.jpg', 'Пол до чистки: соль, грязь, крошки', 'Тот же пол после чистки']
+  };
+  let posNow = 50, posTarget = 50, baRaf = null;
+  const setPos = v => ba.style.setProperty('--pos', v.toFixed(2) + '%');
+  function baStep() {
+    posNow += (posTarget - posNow) * 0.22;
+    if (Math.abs(posTarget - posNow) < 0.05) { posNow = posTarget; baRaf = null; } else baRaf = requestAnimationFrame(baStep);
+    setPos(posNow);
+  }
+  function goPos(v, instant) { posTarget = clamp(v, 0, 100); if (instant || RM.matches) { posNow = posTarget; setPos(posNow); return; } if (!baRaf) baRaf = requestAnimationFrame(baStep); }
+  range.addEventListener('input', () => goPos(+range.value));
+  const fromPointer = e => { const r = ba.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+  ba.addEventListener('pointerdown', e => { ba.classList.add('drag'); goPos(fromPointer(e)); range.value = Math.round(posTarget); });
+  ba.addEventListener('pointermove', e => { if (ba.classList.contains('drag')) { goPos(fromPointer(e)); range.value = Math.round(posTarget); } });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => ba.addEventListener(t, () => ba.classList.remove('drag')));
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting || RM.matches) return; o.disconnect();
+    setTimeout(() => goPos(28), 500); setTimeout(() => goPos(66), 1300); setTimeout(() => goPos(50), 2100);
+  }, { threshold: 0.6 }).observe(ba);
+  $$('.ba-sec .tabs button').forEach(btn => btn.addEventListener('click', () => {
+    $$('.ba-sec .tabs button').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+    const p = PAIRS[btn.dataset.pair];
+    [bBefore, bAfter].forEach(im => im.style.opacity = 0);
+    setTimeout(() => {
+      bBefore.src = p[0]; bAfter.src = p[1]; bBefore.alt = p[2]; bAfter.alt = p[3];
+      Promise.all([bBefore, bAfter].map(im => im.decode ? im.decode().catch(() => {}) : null)).then(() => [bBefore, bAfter].forEach(im => im.style.opacity = 1));
+    }, RM.matches ? 0 : 300);
+    goPos(50);
+  }));
+
+  $$('[data-pack]').forEach(a => a.addEventListener('click', () => { $('#f-pack').value = a.dataset.pack; }));
+
+  /* ---------- form: demo, shows the thank-you and sends nothing ---------- */
+  const form = $('#form'), err = $('#err');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = form.name.value.trim(), phone = form.phone.value.replace(/\D/g, '');
+    if (!name) { err.textContent = 'Напишите, как к вам обращаться.'; form.name.focus(); return; }
+    if (phone.length < 10) { err.textContent = 'Кажется, в номере не хватает цифр.'; form.phone.focus(); return; }
+    err.textContent = '';
+    $('#thanksTitle').textContent = 'Спасибо, ' + name + '.';
+    $('#bookBox').classList.add('sent');
+    $('#thanks').focus({ preventScroll: true });
+  });
+
+  document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+  RM.addEventListener('change', applyHeroMode);
+  applyHeroMode();
+})();
+</script>
+</body>
+</html>
