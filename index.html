@@ -166,9 +166,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .case-c:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .cc-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#d7cfc2}
 .cc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cc-ph .a{clip-path:circle(0% at 100% 100%);transition:clip-path 1.3s cubic-bezier(.65,0,.25,1)}
-@media (hover:hover){.case-c:hover .a{clip-path:circle(142% at 100% 100%)}.case-c:hover .cc-tag .t1{display:none}.case-c:hover .cc-tag .t2{display:inline}}
-.case-c.on .a{clip-path:circle(142% at 100% 100%)}
+.cc-ph .a{clip-path:circle(0% at 100% 0%);transition:clip-path 1.3s cubic-bezier(.65,0,.25,1)}
+@media (hover:hover){.case-c:hover .a{clip-path:circle(142% at 100% 0%)}.case-c:hover .cc-tag .t1{display:none}.case-c:hover .cc-tag .t2{display:inline}}
+.case-c.on .a{clip-path:circle(142% at 100% 0%)}
 .cc-tag{position:absolute;left:12px;top:12px;padding:7px 10px;border-radius:999px;background:rgba(252,251,249,.9);color:var(--ink);font-size:11px}
 .cc-tag .t2{display:none}
 .case-c.on .cc-tag .t1{display:none}
@@ -445,11 +445,11 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
       </div>
       <div class="cases rv">
         <article class="case-c" tabindex="0" aria-label="Сок, печенье и след от детского кресла: наведите или нажмите, чтобы увидеть результат">
-          <div class="cc-ph"><img class="b" src="assets/cases/kids-before.jpg" alt="Сок, печенье и след от детского кресла, до чистки" width="1200" height="900" loading="lazy"><img class="a" src="assets/cases/kids-after.jpg" alt="Сок, печенье и след от детского кресла, после чистки" width="1200" height="900" loading="lazy"><span class="cc-tag mono"><span class="t1">До · наведите</span><span class="t2">После</span></span></div>
+          <div class="cc-ph"><img class="b" src="assets/cases/kids-before.jpg?v=2" alt="Сок, печенье и след от детского кресла, до чистки" width="1200" height="900" loading="lazy"><img class="a" src="assets/cases/kids-after.jpg" alt="Сок, печенье и след от детского кресла, после чистки" width="1200" height="900" loading="lazy"><span class="cc-tag mono"><span class="t1">До · наведите</span><span class="t2">После</span></span></div>
           <div class="cc-body"><span class="mono">Семейный кроссовер</span><h3>Сок, печенье и след от детского кресла</h3><ul><li><b>5 часов</b></li><li><b>14 900 ₽</b></li><li>сиденья и пол</li></ul></div>
         </article>
         <article class="case-c" tabindex="0" aria-label="Десять лет курения в салоне: наведите или нажмите, чтобы увидеть результат">
-          <div class="cc-ph"><img class="b" src="assets/cases/smoke-before.jpg" alt="Десять лет курения в салоне, до чистки" width="1200" height="900" loading="lazy"><img class="a" src="assets/cases/smoke-after.jpg" alt="Десять лет курения в салоне, после чистки" width="1200" height="900" loading="lazy"><span class="cc-tag mono"><span class="t1">До · наведите</span><span class="t2">После</span></span></div>
+          <div class="cc-ph"><img class="b" src="assets/cases/smoke-before.jpg?v=2" alt="Десять лет курения в салоне, до чистки" width="1200" height="900" loading="lazy"><img class="a" src="assets/cases/smoke-after.jpg" alt="Десять лет курения в салоне, после чистки" width="1200" height="900" loading="lazy"><span class="cc-tag mono"><span class="t1">До · наведите</span><span class="t2">После</span></span></div>
           <div class="cc-body"><span class="mono">Седан бизнес-класса</span><h3>Десять лет курения в салоне</h3><ul><li><b>6 часов</b></li><li><b>16 400 ₽</b></li><li>потолок, сиденья, озон</li></ul></div>
         </article>
         <article class="case-c" tabindex="0" aria-label="Дачный сезон и две собаки: наведите или нажмите, чтобы увидеть результат">
