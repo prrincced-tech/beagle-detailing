@@ -118,61 +118,55 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .logo .mark{width:24px;height:24px}
 }
 
-/* ---------- tour: fly into the cabin, then pick a zone ---------- */
-.tour{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#ECE9E4}
-.t-stage{position:absolute;inset:0}
-.t-stage video,.t-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s linear}
-.t-stage .on{opacity:1}
-.t-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(247,246,243,.9) 0%,rgba(247,246,243,.62) 30%,rgba(247,246,243,0) 52%),linear-gradient(0deg,rgba(247,246,243,.55) 0%,rgba(247,246,243,0) 26%)}
-.t-dots{position:absolute;inset:0;pointer-events:none}
-.hot{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:transparent;cursor:pointer;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .5s var(--ease-soft),transform .5s var(--ease-out)}
-.at-hub .hot{pointer-events:auto;opacity:1;transform:none}
-.at-hub .hot:nth-child(2){transition-delay:.08s}.at-hub .hot:nth-child(3){transition-delay:.16s}.at-hub .hot:nth-child(4){transition-delay:.24s}
-.hot i{position:absolute;inset:13px;border-radius:50%;background:var(--panel-2);box-shadow:0 0 0 1px rgba(28,27,25,.25),0 6px 18px rgba(28,27,25,.25)}
-.hot::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(252,251,249,.9);animation:hotPulse 2.4s var(--ease-soft) infinite}
-.hot b{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font:500 12px/1 var(--f-body);color:var(--ink);background:rgba(252,251,249,.9);padding:7px 10px;border-radius:999px;opacity:0;transition:opacity .3s var(--ease-out)}
-.hot:hover b,.hot:focus-visible b{opacity:1}
-@keyframes hotPulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
-.t-copy{position:absolute;left:clamp(20px,5vw,72px);top:clamp(96px,14vh,150px);max-width:min(520px,40vw)}
-.t-copy h1{font:300 clamp(42px,5vw,76px)/1.02 var(--f-display);letter-spacing:-.025em;margin:0}
-.t-copy .lede{margin-top:20px;max-width:40ch}
-.t-copy .cta-row{margin-top:30px}
-.t-panel{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(20px,4vh,40px);width:min(420px,calc(100% - 40px));display:flex;flex-direction:column;gap:10px}
-.t-zones{padding:14px;border-radius:18px;background:rgba(252,251,249,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(28,27,25,.08)}
-.t-zones .mono{display:flex;justify-content:space-between;margin:2px 4px 12px;font-size:11px}
-.t-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.t-btns button{font:500 13px/1.1 var(--f-body);border:1px solid var(--line);background:var(--panel-2);color:var(--ink);padding:11px 6px;border-radius:12px;cursor:pointer;transition:background-color .3s var(--ease-out),color .3s var(--ease-out),border-color .3s var(--ease-out),opacity .3s}
-.t-btns button:hover{border-color:var(--ink)}
-.t-btns button[aria-pressed="true"]{background:var(--ink);color:var(--panel-2);border-color:var(--ink)}
-.tour.busy .t-btns button,.tour.busy .t-back{opacity:.5;pointer-events:none}
-.t-card{padding:20px 20px 18px;border-radius:18px;background:rgba(252,251,249,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(28,27,25,.08);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .45s var(--ease-out),transform .55s var(--ease-out)}
-.t-card.show{opacity:1;transform:none;pointer-events:auto}
-.t-card h2{font:400 28px/1.1 var(--f-display);margin:8px 0 8px;letter-spacing:-.01em}
-.t-card p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.5}
-.t-meta{display:flex;gap:18px;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.t-meta b{font:400 22px/1 var(--f-display)}
-.t-meta span{color:var(--ink-2);font-size:14px}
-.t-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-.t-back{all:unset;cursor:pointer;font:500 14px/1 var(--f-body);color:var(--ink);padding:8px 2px;border-bottom:1px solid currentColor}
-.t-back:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.t-skip{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font:500 12px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.03em;color:var(--ink-2);background:rgba(252,251,249,.8);border:0;padding:9px 14px;border-radius:999px;cursor:pointer;transition:opacity .4s}
-.at-hub .t-skip,.t-skip[hidden]{opacity:0;pointer-events:none}
-.js .t-copy>*{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
-.lifted .t-copy>*{opacity:1;transform:none}
-.lifted .t-copy>:nth-child(2){transition-delay:.08s}.lifted .t-copy>:nth-child(3){transition-delay:.16s}.lifted .t-copy>:nth-child(4){transition-delay:.24s}
-@media (max-width:900px){
-  .tour{height:auto;min-height:0;display:flex;flex-direction:column;padding:84px 16px 28px;gap:16px;background:transparent}
-  .t-copy{position:static;max-width:none;order:0;padding:0 4px}
-  .t-copy h1{font-size:clamp(36px,10vw,50px)}
-  .t-copy .lede{font-size:15px;margin-top:12px}
-  .t-copy .cta-row{margin-top:18px}
-  .t-stage{position:relative;order:1;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#ECE9E4}
-  .t-scrim{display:none}
-  .t-panel{position:static;order:2;width:auto}
-  .t-btns{grid-template-columns:repeat(2,1fr)}
-  .t-card{display:none}
-  .t-card.show{display:block}
-  .t-skip{bottom:12px}
+/* ---------- film: one camera move through the car, driven by scroll ---------- */
+.film{position:relative;height:1100vh}
+.f-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#EEEBE6}
+.f-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.f-glow{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(38% 34% at var(--gx,30%) var(--gy,40%),rgba(255,214,160,.9),rgba(255,214,160,0) 70%),radial-gradient(30% 30% at calc(100% - var(--gx,30%)) calc(100% - var(--gy,40%)),rgba(255,236,210,.7),rgba(255,236,210,0) 70%);transition:opacity .6s}
+.f-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,rgba(247,246,243,0) 55%,rgba(247,246,243,.55) 100%)}
+.f-ch{position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);top:50%;transform:translateY(-50%);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start}
+.f-ch[data-pos="c"]{align-items:center;text-align:center}
+.f-ch[data-pos="r"]{align-items:flex-end;text-align:right}
+.f-ch[data-pos="t"]{top:clamp(110px,16vh,170px);transform:none}
+.f-ch::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(900px,120%);height:180%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(247,246,243,.82),rgba(247,246,243,0));opacity:0;transition:opacity .9s var(--ease-out)}
+.f-ch[data-pos="l"]::before{left:20%}.f-ch[data-pos="r"]::before{left:80%}
+.f-ch.on::before{opacity:1}
+.f-ch.on{pointer-events:auto}
+.f-ch h2,.f-ch h1{font:300 clamp(40px,6.2vw,104px)/1 var(--f-display);letter-spacing:-.035em;margin:0;max-width:14ch}
+.f-ch h2.sm{font-size:clamp(34px,4.6vw,72px);max-width:16ch}
+.f-ch p{margin:22px 0 0;max-width:36ch;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:var(--ink-2)}
+.f-ch .mono{margin-bottom:18px}
+.f-ch .cta-row{margin-top:30px}
+.f-ch .w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.35em) scale(1.04);transition:opacity .9s var(--ease-out),filter .9s var(--ease-out),transform 1.1s var(--ease-out);transition-delay:calc(var(--i)*55ms)}
+.f-ch .fx{opacity:0;filter:blur(10px);transform:translateY(16px);transition:opacity .9s var(--ease-out),filter .9s var(--ease-out),transform 1s var(--ease-out);transition-delay:calc(var(--i,4)*55ms + 120ms)}
+.f-ch.on .w,.f-ch.on .fx{opacity:1;filter:none;transform:none}
+.f-ch.past .w,.f-ch.past .fx{opacity:0;filter:blur(12px);transform:translateY(-.4em);transition-delay:0s;transition-duration:.6s}
+.f-nums{display:flex;gap:clamp(24px,4vw,64px);margin-top:30px}
+.f-nums div{display:flex;flex-direction:column;gap:6px}
+.f-nums b{font:300 clamp(30px,3.4vw,52px)/1 var(--f-display);letter-spacing:-.02em}
+.f-nums span{font-size:13px;color:var(--ink-2)}
+.f-ch[data-pos="c"] .f-nums{justify-content:center}
+.f-hud{position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);bottom:clamp(18px,4vh,36px);display:flex;align-items:center;gap:18px;font-size:11px;color:var(--ink-2)}
+.f-hud .bar{flex:1;height:1px;background:rgba(28,27,25,.14);position:relative;overflow:hidden}
+.f-hud .bar i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.f-hud #fLab{min-width:150px;text-align:right}
+.f-load{position:absolute;left:0;top:0;height:2px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--l,0));transition:transform .3s,opacity .6s}
+.f-load.done{opacity:0}
+.f-hint{display:flex;align-items:center;gap:12px;margin-top:40px;font-size:11px;color:var(--ink-2)}
+.f-hint i{width:1px;height:38px;background:rgba(28,27,25,.2);position:relative;overflow:hidden}
+.f-hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink);animation:hintDrop 1.8s var(--ease-soft) infinite}
+@keyframes hintDrop{to{top:100%}}
+@media (max-width:720px),(orientation:portrait) and (max-width:1024px){
+  .film{height:950vh}
+  .f-ch,.f-ch[data-pos]{top:auto;bottom:clamp(70px,12vh,110px);transform:none;align-items:flex-start;text-align:left}
+  .f-ch[data-pos="t"]{top:92px;bottom:auto}
+  .f-ch::before,.f-ch[data-pos]::before{left:30%;top:60%;width:160%;height:200%}
+  .f-ch h2,.f-ch h1{font-size:clamp(36px,10.5vw,54px)}
+  .f-ch h2.sm{font-size:clamp(30px,8.6vw,44px)}
+  .f-ch p{font-size:15px;margin-top:14px}
+  .f-nums{gap:22px;margin-top:20px}
+  .f-hud #fLab{min-width:0}
+  .f-veil{background:linear-gradient(0deg,rgba(247,246,243,.9) 0%,rgba(247,246,243,.6) 38%,rgba(247,246,243,0) 62%),linear-gradient(180deg,rgba(247,246,243,.5) 0%,rgba(247,246,243,0) 22%)}
 }
 
 /* ---------- cases: real jobs, hover to see the before ---------- */
@@ -217,57 +211,6 @@ section.s{padding:clamp(96px,12vw,168px) clamp(20px,5vw,72px);position:relative}
 .wipe img{transform:scale(1.12);transition:transform 1.8s var(--ease-out)}
 .wipe.in{clip-path:inset(0 0 0 0)}
 .wipe.in img{transform:none}
-
-/* ---------- journal: sticky stages ---------- */
-.journal{position:relative;height:320vh}
-.j-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;padding:110px clamp(20px,5vw,72px) 70px;max-width:1340px;margin:0 auto}
-.j-head{position:absolute;top:96px;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:baseline;gap:20px}
-.j-clock{font:400 15px/1 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
-.j-text{position:relative;min-height:470px}
-.j-st{position:absolute;left:0;right:0;top:50%;transform:translateY(calc(-50% + 28px));opacity:0;visibility:hidden;transition:opacity .6s var(--ease-soft),transform .8s var(--ease-out),visibility 0s .6s}
-.j-st.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .7s var(--ease-soft) .15s,transform .9s var(--ease-out) .15s,visibility 0s}
-.j-st .count{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
-.j-st .big{font:300 clamp(84px,10vw,160px)/.9 var(--f-display);color:transparent;-webkit-text-stroke:1px var(--line-strong)}
-.j-st h3{font:400 clamp(32px,3.2vw,48px)/1.1 var(--f-display);margin:0 0 16px;letter-spacing:-.01em}
-.j-st p{margin:0;color:var(--ink-2);max-width:42ch;font-size:clamp(16px,1.2vw,18px)}
-.j-st ul{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line);max-width:440px}
-.j-st li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-.j-st li span{font:500 12px/1.6 var(--f-mono);color:var(--ink-2)}
-.j-st li,.j-st ul{opacity:1}
-.j-st.on li{animation:liIn .7s var(--ease-out) both}
-.j-st.on li:nth-child(1){animation-delay:.35s}.j-st.on li:nth-child(2){animation-delay:.45s}.j-st.on li:nth-child(3){animation-delay:.55s}
-@keyframes liIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-.j-frame{position:relative;aspect-ratio:4/5;max-height:calc(100svh - 220px);width:100%;justify-self:end;border-radius:24px;overflow:hidden;background:var(--panel);box-shadow:0 40px 90px -50px rgba(50,40,25,.5)}
-.j-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transform:scale(1.08);transition:clip-path 1.1s var(--ease-out),transform 1.6s var(--ease-out)}
-.j-frame img.on{clip-path:inset(0 0 0 0);transform:none}
-.j-frame figcaption{position:absolute;left:16px;bottom:16px;z-index:2;padding:8px 12px;border-radius:8px;background:rgba(252,251,249,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.j-bar{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.j-bar button{all:unset;cursor:pointer;padding:10px 0 0;position:relative;font:500 11px/1 var(--f-mono);letter-spacing:.03em;text-transform:uppercase;color:var(--ink-2)}
-.j-bar button::before,.j-bar button::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
-.j-bar button::after{background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .8s var(--ease-out)}
-.j-bar button.done::after{transform:scaleX(1)}
-.j-bar button.done{color:var(--ink)}
-.j-bar button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-@media (max-width:860px){
-  .journal{height:300vh}
-  .j-pin{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch!important;gap:14px;padding:76px 20px 20px}
-  .j-head{justify-content:space-between}
-  .j-head{position:static}
-  .j-head .hm{display:none}
-  .j-frame{order:0;aspect-ratio:16/10;max-height:30svh;width:100%;border-radius:18px;flex:none}
-  .j-text{order:1;min-height:0;flex:1}
-  .j-st{top:0;transform:translateY(16px)}
-  .j-st.on{transform:none}
-  .j-st .count{gap:10px;margin-bottom:2px}
-  .j-st .big{font-size:40px}
-  .j-st h3{font-size:26px;margin-bottom:8px}
-  .j-st p{font-size:15px;line-height:1.5}
-  .j-st ul{margin-top:12px}
-  .j-st li{padding:7px 0;font-size:14px}
-  .j-bar{display:none}
-}
-@media (max-width:860px) and (max-height:700px){.j-st ul{display:none}}
-}
 
 /* ---------- scroll-fill statement ---------- */
 .fill-sec{padding:clamp(110px,16vw,220px) clamp(20px,5vw,72px)}
@@ -394,8 +337,11 @@ section.s{padding:clamp(96px,12vw,168px) clamp(20px,5vw,72px);position:relative}
 .rcard .st{margin-top:10px;font-size:11px;letter-spacing:2px;color:var(--ink)}
 @media (max-width:900px){
   .rev-grid{grid-template-columns:1fr}
-  .rev-stage{height:520px;margin:0 -20px}
-  .rev-tilt{transform:translate(-50%,-50%) translateZ(-60px) rotateX(16deg) rotateY(-8deg) rotateZ(14deg)}
+  .rev-stage{height:520px;margin:0 -20px;perspective:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+  .rev-tilt{transform:translate(-50%,-50%);gap:10px}
+  .rcol:nth-child(n+3){display:none}
+  .rcard{width:calc(50vw - 25px);padding:14px}
+  .rcard p{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.rcol .track,.env b,.mark .wave{animation:none}.mark .ring{animation:none;stroke-dashoffset:0}.mark .rise{animation:none;transform:none}.logo .word span{animation:none;opacity:1;transform:none;filter:none}}
 
@@ -444,16 +390,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
 .legal{max-width:1200px;margin:56px auto 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ink-2);font-size:13px}
 @media (max-width:800px){.foot{grid-template-columns:1fr}}
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;transition-delay:0s!important}
-  .rv>*{opacity:1;transform:none}
-  .mask>span{transform:none}
-  .wipe{clip-path:none}.wipe img{transform:none}
-  .band .c,.band .w,.band .sub,.band .row{opacity:1!important;transform:none!important}
-  .e-blur .soft{opacity:0!important}.e-blur .sharp{opacity:1!important}
-  .case q .k{transition:none}.case .ok{transform:none;opacity:1;transition:none}
-  .cur{display:none!important}
-}
+@media (prefers-reduced-motion:reduce){.f-hint i::after{animation:none}}
 </style>
 </head>
 <body>
@@ -467,7 +404,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
 </nav>
 <div class="menu" id="menu" inert>
   <ol>
-    <li style="--i:0"><a href="#journal"><small>01</small>Как работаем</a></li>
+    <li style="--i:0"><a href="#top"><small>01</small>Как работаем</a></li>
     <li style="--i:1"><a href="#cases"><small>02</small>Работы</a></li>
     <li style="--i:2"><a href="#prices"><small>03</small>Цены</a></li>
     <li style="--i:3"><a href="#reviews"><small>04</small>Отзывы</a></li>
@@ -477,55 +414,55 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   <div class="menu-foot"><a href="tel:+74951284763">+7 495 128-47-63</a><span>Москва, Новопесчаная ул., 14 · 5 минут от метро Сокол</span><span>Ежедневно, с 9:00 до 21:00</span></div>
 </div>
 
-<section class="tour busy" id="top" aria-labelledby="tour-title">
-  <div class="t-stage" id="tStage">
-    <img class="t-still on" id="tStill" src="assets/tour/ext.jpg" alt="Седан с открытой задней дверью в светлой студии BEAGLE" width="1600" height="900">
-    <div class="t-scrim" aria-hidden="true"></div>
-    <div class="t-dots" id="tDots"><button class="hot" type="button" data-z="seat" data-x="0.72" data-y="0.56" aria-label="Сиденья"><i></i><b>Сиденья</b></button><button class="hot" type="button" data-z="ceiling" data-x="0.78" data-y="0.14" aria-label="Потолок"><i></i><b>Потолок</b></button><button class="hot" type="button" data-z="floor" data-x="0.33" data-y="0.84" aria-label="Пол"><i></i><b>Пол</b></button><button class="hot" type="button" data-z="doors" data-x="0.07" data-y="0.6" aria-label="Двери"><i></i><b>Двери</b></button></div>
-    <button class="t-skip" id="tSkip" type="button">Сразу в салон</button>
-  </div>
-  <div class="t-copy">
-    <span class="mono kicker">Химчистка салона · Москва, Сокол</span>
-    <h1 id="tour-title">Химчистка салона за&nbsp;один день.</h1>
-    <p class="lede">Загляните внутрь и выберите зону. Покажем, что с ней делаем, сколько это стоит и сколько займёт.</p>
-    <div class="cta-row">
-      <a class="btn cta" href="#book"><span>Записаться на осмотр</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
-      <a class="tlink" href="#prices">Цены <small>от 7 000 ₽</small></a>
+<section class="film" id="top" aria-labelledby="film-title">
+  <div class="f-pin">
+    <canvas class="f-cv" id="fCv" role="img" aria-label="Камера облетает седан в светлой студии, влетает в салон и показывает пол, сиденья, пар, потолок, двери и место под сиденьями"></canvas>
+    <div class="f-glow" id="fGlow" aria-hidden="true"></div>
+    <div class="f-veil" aria-hidden="true"></div>
+    <div class="f-ch" data-a="0" data-b="0.32" data-pos="l" data-l="Начало">
+      <span class="mono kicker fx" style="--i:0">Химчистка салона · Москва, Сокол</span>
+      <h1 id="film-title"><span class="w" style="--i:0">Салон</span> <span class="w" style="--i:1">как</span> <span class="w" style="--i:2">в</span> <span class="w" style="--i:3">первый</span> <span class="w" style="--i:4">день.</span></h1>
+      <p class="fx" style="--i:5">За один день. Листайте, покажем, что происходит внутри.</p>
+      <div class="cta-row fx" style="--i:6"><a class="btn cta" href="#book"><span>Записаться на осмотр</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="tlink" href="#prices">Цены <small>от 7 000 ₽</small></a></div>
+      <div class="f-hint mono fx" style="--i:7"><i></i>Листайте</div>
     </div>
-  </div>
-  <div class="t-panel">
-    <article class="t-card" id="tCard" aria-live="polite">
-      <span class="mono" id="tcK">Зона</span>
-      <h2 id="tcH">Сиденья</h2>
-      <p id="tcP"></p>
-      <div class="t-meta"><b id="tcPrice"></b><span id="tcTime"></span></div>
-      <div class="t-actions"><a class="btn sm" href="#book">Записаться</a><button class="t-back" id="tBack" type="button">Назад в салон</button></div>
-    </article>
-    <div class="t-zones" role="group" aria-label="Тур по салону"><span class="mono"><span>Тур по салону</span><span id="tState">летим внутрь</span></span><div class="t-btns"><button type="button" data-z="seat" aria-pressed="false">Сиденья</button><button type="button" data-z="ceiling" aria-pressed="false">Потолок</button><button type="button" data-z="floor" aria-pressed="false">Пол</button><button type="button" data-z="doors" aria-pressed="false">Двери</button></div></div>
+    <div class="f-ch" data-a="0.45" data-b="1.0" data-pos="r" data-l="Осмотр">
+      <span class="mono fx" style="--i:0">01 · Осмотр</span><h2><span class="w" style="--i:0">Начинаем</span> <span class="w" style="--i:1">с</span> <span class="w" style="--i:2">осмотра.</span></h2><p class="fx">Фотографируем каждое пятно и честно говорим, что уйдёт, а что нет.</p>
+    </div>
+    <div class="f-ch" data-a="1.3" data-b="2.0" data-pos="c" data-l="Внутри">
+      <span class="mono fx" style="--i:0">02 · Внутри</span><h2><span class="w" style="--i:0">Четыре</span> <span class="w" style="--i:1">зоны.</span> <span class="w" style="--i:2">Каждая</span> <span class="w" style="--i:3">отдельно.</span></h2>
+    </div>
+    <div class="f-ch" data-a="2.25" data-b="3.25" data-pos="l" data-l="Пол">
+      <span class="mono fx" style="--i:0">03 · Пол</span><h2><span class="w" style="--i:0">Песок,</span> <span class="w" style="--i:1">соль</span> <span class="w" style="--i:2">и</span> <span class="w" style="--i:3">глина.</span></h2><p class="fx">Экстрактор вытягивает из ворса всё, что принесли за зиму. Шумоизоляцию не мочим.</p>
+    </div>
+    <div class="f-ch" data-a="3.55" data-b="4.9" data-pos="r" data-l="Сиденья">
+      <span class="mono fx" style="--i:0">04 · Сиденья</span><h2><span class="w" style="--i:0">Каждый</span> <span class="w" style="--i:1">шов.</span> <span class="w" style="--i:2">Каждая</span> <span class="w" style="--i:3">складка.</span></h2><p class="fx">Кожу и ткань чистим мягкой химией с нейтральным pH, потом питаем и защищаем.</p>
+    </div>
+    <div class="f-ch" data-a="5.15" data-b="6.0" data-pos="l" data-l="Пар">
+      <span class="mono fx" style="--i:0">05 · Пар</span><h2 class="sm"><span class="w" style="--i:0">Пар</span> <span class="w" style="--i:1">вместо</span> <span class="w" style="--i:2">воды.</span></h2><div class="f-nums fx"><div><b>150 °C</b><span>температура пара</span></div><div><b>6 %</b><span>влажность после</span></div><div><b>0</b><span>запаха химии</span></div></div>
+    </div>
+    <div class="f-ch" data-a="6.2" data-b="7.0" data-pos="c" data-l="Потолок">
+      <span class="mono fx" style="--i:0">06 · Потолок</span><h2><span class="w" style="--i:0">Без</span> <span class="w" style="--i:1">разводов</span> <span class="w" style="--i:2">и</span> <span class="w" style="--i:3">табака.</span></h2><p class="fx">Пена и пар почти без воды, чтобы ткань не отклеилась.</p>
+    </div>
+    <div class="f-ch" data-a="7.3" data-b="8.0" data-pos="r" data-l="Двери">
+      <span class="mono fx" style="--i:0">07 · Двери</span><h2><span class="w" style="--i:0">Без</span> <span class="w" style="--i:1">жирного</span> <span class="w" style="--i:2">блеска.</span></h2><p class="fx">Кисти для швов, кнопок и решёток. Дерево и хром остаются матовыми и чистыми.</p>
+    </div>
+    <div class="f-ch" data-a="8.3" data-b="9.0" data-pos="l" data-l="Под сиденьями">
+      <span class="mono fx" style="--i:0">08 · Под сиденьями</span><h2><span class="w" style="--i:0">Даже</span> <span class="w" style="--i:1">там,</span> <span class="w" style="--i:2">куда</span> <span class="w" style="--i:3">вы</span> <span class="w" style="--i:4">не</span> <span class="w" style="--i:5">заглядываете.</span></h2>
+    </div>
+    <div class="f-ch" data-a="9.25" data-b="10.0" data-pos="c" data-l="Воздух">
+      <span class="mono fx" style="--i:0">09 · Воздух</span><h2><span class="w" style="--i:0">Без</span> <span class="w" style="--i:1">запаха.</span> <span class="w" style="--i:2">Даже</span> <span class="w" style="--i:3">привычного.</span></h2><p class="fx">Озон и фильтр салона в конце дня. Садитесь, и пахнет просто машиной.</p>
+    </div>
+    <div class="f-ch" data-a="10.45" data-b="99" data-pos="t" data-l="Готово">
+      <span class="mono fx" style="--i:0">Вечером того же дня</span><h2><span class="w" style="--i:0">Салон</span> <span class="w" style="--i:1">как</span> <span class="w" style="--i:2">в</span> <span class="w" style="--i:3">первый</span> <span class="w" style="--i:4">день.</span></h2><div class="cta-row fx" style="--i:6"><a class="btn cta" href="#book"><span>Записаться на осмотр</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="tlink" href="#cases">Наши работы</a></div>
+    </div>
+    <div class="f-hud mono" aria-hidden="true"><span id="fNum">00</span><span class="bar"><i id="fBar"></i></span><span id="fLab">Начало</span></div>
+    <span class="f-load" id="fLoad" aria-hidden="true"></span>
   </div>
 </section>
 
 <main id="main" tabindex="-1">
 
-  <section class="journal" id="journal" aria-labelledby="j-title">
-    <div class="j-pin">
-      <div class="j-head"><span class="mono" id="j-title">Журнал экспедиции<span class="hm"> · один день вашей машины</span></span><span class="j-clock" id="jClock">09:00</span></div>
-      <div class="j-text" aria-live="polite">
-        <article class="j-st on"><div class="count"><span class="big" aria-hidden="true">01</span><span class="mono">из 04 · 20 минут · бесплатно</span></div><h3>Осмотр</h3><p>Проходим салон с фонарём и составляем опись: каждое пятно, его возраст и шанс, что оно уйдёт. Опись остаётся у вас.</p><ul><li>Фото каждого пятна<span>10 мин</span></li><li>Замер влажности обивки<span>5 мин</span></li><li>Опись и цена до начала<span>5 мин</span></li></ul></article>
-        <article class="j-st"><div class="count"><span class="big" aria-hidden="true">02</span><span class="mono">из 04 · 1 час</span></div><h3>Сухая чистка</h3><p>Кисти, узкие насадки, сжатый воздух. Всё, что уходит без воды, уходит без воды.</p><ul><li>Пылесос с узкими насадками<span>30 мин</span></li><li>Кисти для швов и решёток<span>20 мин</span></li><li>Сжатый воздух в щели<span>10 мин</span></li></ul></article>
-        <article class="j-st"><div class="count"><span class="big" aria-hidden="true">03</span><span class="mono">из 04 · 3 часа</span></div><h3>Пар</h3><p>Пар 150 °C и средства с нейтральным pH. Грязь выходит из пор, а кожа остаётся кожей.</p><ul><li>Пар на каждую деталь<span>2 часа</span></li><li>Мягкая химия, тест на изнанке<span>30 мин</span></li><li>Экстрактор для пола и ковров<span>30 мин</span></li></ul></article>
-        <article class="j-st"><div class="count"><span class="big" aria-hidden="true">04</span><span class="mono">из 04 · 2 часа</span></div><h3>Сушка и защита</h3><p>Сушим до 6% влажности, потом питаем кожу и закрываем защитой. Следующий кофе скатится каплей, а не впитается.</p><ul><li>Сушка тёплым воздухом до 6%<span>1 час</span></li><li>Питание и защита кожи<span>40 мин</span></li><li>Фотоотчёт до и после<span>20 мин</span></li></ul></article>
-      </div>
-      <figure class="j-frame" style="margin:0">
-        <img class="on" src="assets/stage-1.jpg" alt="Сиденье, стадия 1: как приехало" width="860" height="1076" loading="lazy">
-        <img src="assets/stage-2.jpg" alt="Сиденье, стадия 2: мусора нет, пятна ещё на месте" width="860" height="1076" loading="lazy">
-        <img src="assets/stage-3.jpg" alt="Сиденье, стадия 3: пар поднимает грязь из пор" width="860" height="1076" loading="lazy">
-        <img src="assets/stage-4.jpg" alt="Сиденье, стадия 4: как в первый день" width="860" height="1076" loading="lazy">
-        <figcaption class="mono" id="jCap">Как приехало</figcaption>
-      </figure>
-      <div class="j-bar" role="group" aria-label="Стадии"><button type="button" class="done">Осмотр</button><button type="button">Сухая чистка</button><button type="button">Пар</button><button type="button">Сушка</button></div>
-    </div>
-  </section>
 
   <section class="fill-sec" aria-label="Наш принцип">
     <p class="fill" id="fill">Мы не полируем грязь до блеска. Мы возвращаем салон в тот день, когда вы впервые сели в эту машину.</p>
@@ -724,7 +661,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   const smooth = (p, e0, e1) => { const t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
   const lerp = (a, b, t) => a + (b - a) * t;
   const rng = seed => { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; };
-  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const RM = { matches: false, addEventListener() {} }; // motion is user-driven or short fades; endless loops stop via CSS
   const PORTRAIT = matchMedia('(max-width: 720px), (orientation: portrait) and (max-width: 1024px)');
 
   /* ---------- split headlines ---------- */
@@ -796,86 +733,87 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
 
-  /* ---------- tour: the camera flies into the cabin, then to each zone ---------- */
-  const tour = $('#top'), tStage = $('#tStage'), tStill = $('#tStill'), tCard = $('#tCard'), tState = $('#tState'), tSkip = $('#tSkip');
-  const ZONES = {
-    seat: { k: 'Зона 01 · сиденья', h: 'Сиденья', p: 'Кожа или ткань. Пар 150 °C поднимает грязь из пор, мягкая химия с нейтральным pH, потом питание и защита кожи.', price: 'от 7 000 ₽', time: '≈ 2 часа' },
-    ceiling: { k: 'Зона 02 · потолок', h: 'Потолок', p: 'Ткань потолка чистим пеной и паром почти без воды, чтобы она не отклеилась. Уходят жёлтый налёт от сигарет и следы рук.', price: 'от 5 000 ₽', time: '≈ 1,5 часа' },
-    floor: { k: 'Зона 03 · пол', h: 'Пол и ковры', p: 'Экстрактор выносит из ворса песок, реагент и глину. Шумоизоляцию не мочим, сушим тёплым воздухом.', price: 'от 6 000 ₽', time: '≈ 2 часа' },
-    doors: { k: 'Зона 04 · двери', h: 'Двери и пластик', p: 'Кисти для швов, кнопок и решёток, мягкая химия для дерева и хрома. Без блеска и жирной плёнки.', price: 'от 4 000 ₽', time: '≈ 1 час' }
-  };
-  const clipNames = ['c-intro', ...Object.keys(ZONES).flatMap(z => ['c-' + z, 'r-' + z])];
-  const vids = {};
-  clipNames.forEach(n => {
-    const v = document.createElement('video');
-    v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-    v.preload = n === 'c-intro' ? 'auto' : 'metadata'; v.src = `assets/tour/${n}.mp4`;
-    tStage.insertBefore(v, $('.t-scrim', tStage)); vids[n] = v;
-  });
-  // once the intro is under way, warm up the zone clips
-  const warm = () => clipNames.forEach(n => { vids[n].preload = 'auto'; });
-
-  let tourAt = 'ext', layer = tStill;
-  const show = el => { if (layer === el) return; el.classList.add('on'); const old = layer; layer = el; setTimeout(() => { if (old !== layer) old.classList.remove('on'); }, 360); };
-  const still = name => { tStill.src = `assets/tour/${name}.jpg`; show(tStill); };
-  // play a clip to its last frame; if the browser refuses, jump to the still of where it ends
-  const play = (name, endStill) => new Promise(res => {
-    if (RM.matches) { still(endStill); return res(); }
-    const v = vids[name];
-    let done = false; const fin = () => { if (done) return; done = true; res(); };
-    v.currentTime = 0;
-    v.addEventListener('playing', () => show(v), { once: true });
-    v.onended = fin;
-    const pr = v.play();
-    if (pr && pr.catch) pr.catch(() => { still(endStill); fin(); });
-    setTimeout(() => { if (!done && v.paused && v.currentTime === 0) { still(endStill); fin(); } }, 4000);
-  });
-
-  // pin the hotspots to the frame under object-fit: cover
-  const placeDots = () => {
-    const r = tStage.getBoundingClientRect(), vr = 16 / 9;
-    const w = Math.max(r.width, r.height * vr), h = w / vr, ox = (r.width - w) / 2, oy = (r.height - h) / 2;
-    $$('.hot', tStage).forEach(d => {
-      const x = ox + +d.dataset.x * w, y = oy + +d.dataset.y * h;
-      const inside = x > 24 && x < r.width - 24 && y > 24 && y < r.height - 24;
-      d.style.transform = ''; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.display = inside ? '' : 'none';
+  /* ---------- film: frames on a canvas follow the scroll, chapters fade in by word ---------- */
+  const film = $('#top'), cv = $('#fCv'), cx = cv.getContext('2d'), fLoad = $('#fLoad'), fGlow = $('#fGlow');
+  const chs = $$('.f-ch'), SEG = 11, FN = { d: 540, m: 540 };
+  let set = '', N = 0, frames = [], have = [], loadedN = 0, fCur = 0, fTarget = 0, fRaf = null, lastDrawn = -1;
+  const fsrc = i => `assets/film/${set}/${String(i).padStart(3, '0')}.webp`;
+  function loadSet() {
+    const ns = PORTRAIT.matches ? 'm' : 'd';
+    if (ns === set) return;
+    set = ns; N = FN[set]; frames = new Array(N); have = new Array(N).fill(false); loadedN = 0; lastDrawn = -1;
+    fLoad.classList.remove('done');
+    // coarse pass first so the whole film is scrubbable early, then fill in
+    const order = [], seen = new Set();
+    [32, 16, 8, 4, 2, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+    if (!seen.has(N - 1)) order.splice(1, 0, N - 1);
+    const mySet = set; let q = 0, active = 0;
+    const next = () => {
+      while (active < 6 && q < order.length) {
+        const i = order[q++], im = new Image(); active++;
+        im.decoding = 'async';
+        im.onload = im.onerror = () => {
+          active--; if (mySet !== set) return;
+          if (im.naturalWidth) { frames[i] = im; have[i] = true; }
+          loadedN++; fLoad.style.setProperty('--l', loadedN / N);
+          if (loadedN >= N) fLoad.classList.add('done');
+          if (Math.abs(i - fCur) < 40 || lastDrawn < 0) { lastDrawn = -2; kick(); }
+          next();
+        };
+        im.src = fsrc(i);
+      }
+    };
+    next();
+  }
+  const near = i => { for (let d = 0; d < N; d++) { if (have[i - d]) return i - d; if (have[i + d]) return i + d; } return -1; };
+  function sizeCv() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); lastDrawn = -2;
+  }
+  function blit(im, a) {
+    const cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    cx.globalAlpha = a; cx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+  }
+  function draw() {
+    if (!N) return;
+    const i = Math.floor(fCur), f = fCur - i, a = near(i), b = near(Math.min(N - 1, i + 1));
+    const key = a * 1000 + Math.round(f * 40) + b * 1e6;
+    if (a < 0 || key === lastDrawn) return; lastDrawn = key;
+    blit(frames[a], 1);
+    if (b > -1 && b !== a && f > 0.02) blit(frames[b], f);
+    cx.globalAlpha = 1;
+  }
+  const fprog = () => { const r = film.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight), 0, 1); };
+  let chOn = -1;
+  function chapters(p) {
+    const u = p * SEG, lifted = document.body.classList.contains('lifted');
+    let cur = 0;
+    chs.forEach((c, k) => {
+      const a = +c.dataset.a, b = +c.dataset.b, on = u >= a && u < b && (k > 0 || lifted);
+      c.classList.toggle('on', on); c.classList.toggle('past', u >= b);
+      if (u >= a) cur = k;
     });
-  };
-  addEventListener('resize', placeDots); placeDots();
-
-  const setBusy = b => tour.classList.toggle('busy', b);
-  const press = z => $$('.t-btns button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === z ? 'true' : 'false'));
-  const openCard = z => { const d = ZONES[z]; $('#tcK').textContent = d.k; $('#tcH').textContent = d.h; $('#tcP').textContent = d.p; $('#tcPrice').textContent = d.price; $('#tcTime').textContent = d.time; tCard.classList.add('show'); };
-  const atHub = () => { tourAt = 'hub'; tStage.classList.add('at-hub'); tState.textContent = 'выберите зону'; press(null); };
-
-  let tourBusy = false;
-  async function goZone(z) {
-    if (tourBusy || tourAt === 'ext' || tourAt === z) return;
-    tourBusy = true; setBusy(true); tStage.classList.remove('at-hub'); tCard.classList.remove('show'); press(z);
-    tState.textContent = 'летим к зоне';
-    if (tourAt !== 'hub') await play('r-' + tourAt, 'hub');
-    await play('c-' + z, z);
-    tourAt = z; openCard(z); tState.textContent = ZONES[z].h.toLowerCase();
-    tourBusy = false; setBusy(false);
+    if (cur !== chOn) { chOn = cur; $('#fLab').textContent = chs[cur].dataset.l; $('#fNum').textContent = String(cur).padStart(2, '0'); }
+    $('#fBar').style.setProperty('--p', p.toFixed(4));
+    fGlow.style.setProperty('--gx', (30 + 40 * Math.sin(p * 9)).toFixed(1) + '%');
+    fGlow.style.setProperty('--gy', (40 + 25 * Math.cos(p * 7)).toFixed(1) + '%');
   }
-  async function goHub() {
-    if (tourBusy || tourAt === 'hub' || tourAt === 'ext') return;
-    tourBusy = true; setBusy(true); tCard.classList.remove('show');
-    await play('r-' + tourAt, 'hub');
-    atHub(); tourBusy = false; setBusy(false);
+  function fStep() {
+    fCur += (fTarget - fCur) * 0.14;
+    if (Math.abs(fTarget - fCur) < 0.01) fCur = fTarget;
+    draw();
+    fRaf = fCur !== fTarget ? requestAnimationFrame(fStep) : null;
   }
-  async function enter() {
-    if (tourAt !== 'ext' || tourBusy) return;
-    tourBusy = true; setBusy(true); warm();
-    await play('c-intro', 'hub');
-    atHub(); tourBusy = false; setBusy(false); tSkip.hidden = true;
-  }
-  $$('[data-z]', tour).forEach(b => b.addEventListener('click', () => goZone(b.dataset.z)));
-  $('#tBack').addEventListener('click', goHub);
-  tSkip.addEventListener('click', () => { if (tourAt !== 'ext') return; Object.values(vids).forEach(v => v.pause()); tourBusy = false; still('hub'); atHub(); setBusy(false); tSkip.hidden = true; warm(); });
-  // start flying in once the curtain has lifted and the tour is on screen
-  const startTour = () => { if (document.body.classList.contains('lifted')) setTimeout(enter, 500); else setTimeout(startTour, 200); };
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); startTour(); } }, { threshold: 0.3 }).observe(tStage);
+  function kick() { if (!fRaf) fRaf = requestAnimationFrame(fStep); }
+  function onFilm() { const p = fprog(); fTarget = p * (N - 1); chapters(p); kick(); }
+  addEventListener('scroll', onFilm, { passive: true });
+  addEventListener('resize', () => { sizeCv(); loadSet(); onFilm(); });
+  PORTRAIT.addEventListener('change', () => { loadSet(); onFilm(); });
+  sizeCv(); loadSet(); onFilm();
+  // the first chapter waits for the curtain
+  const waitLift = () => document.body.classList.contains('lifted') ? onFilm() : setTimeout(waitLift, 150);
+  waitLift();
 
   /* ---------- cases: tap or Enter flips to the after photo ---------- */
   $$('.case-c').forEach(c => { const t = () => c.classList.toggle('on'); c.addEventListener('click', t); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }); });
@@ -951,34 +889,6 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     setTimeout(() => e.target.classList.add('done'), 1600);
   }), { rootMargin: '0px 0px -14% 0px' });
   $$('.rv, .wipe').forEach(el => io.observe(el));
-
-  /* ---------- journal: a small scroll moves a whole stage, the motion is timed ---------- */
-  const jSec = $('#journal'), jSt = $$('.j-st'), jImg = $$('.j-frame img'), jBtn = $$('.j-bar button'), jClock = $('#jClock'), jCap = $('#jCap');
-  const CLOCK = ['09:00', '09:20', '10:20', '13:20'], CAPS = jImg.map(im => im.alt.split(': ')[1]);
-  let jIdx = 0, jTick = null;
-  function setStage(n) {
-    if (n === jIdx) return; jIdx = n;
-    jSt.forEach((el, i) => el.classList.toggle('on', i === n));
-    jImg.forEach((el, i) => el.classList.toggle('on', i <= n));
-    jBtn.forEach((el, i) => el.classList.toggle('done', i <= n));
-    jClock.textContent = CLOCK[n];
-    jCap.textContent = CAPS[n].charAt(0).toUpperCase() + CAPS[n].slice(1);
-  }
-  function journal() {
-    jTick = null;
-    const range = jSec.offsetHeight - innerHeight;
-    const p = range > 0 ? clamp(-jSec.getBoundingClientRect().top / range, 0, 1) : 0;
-    // each stage owns a quarter of the pinned scroll; a short push past the line flips it
-    setStage(Math.min(3, Math.floor(p * 4 + 0.12)));
-  }
-  addEventListener('scroll', () => { if (!jTick) jTick = requestAnimationFrame(journal); }, { passive: true });
-  jBtn.forEach((b, i) => b.addEventListener('click', () => {
-    const range = jSec.offsetHeight - innerHeight;
-    scrollTo({ top: jSec.getBoundingClientRect().top + scrollY + range * (i / 4 + 0.02), behavior: RM.matches ? 'auto' : 'smooth' });
-  }));
-  journal();
-
-  $$('[data-pack]').forEach(a => a.addEventListener('click', () => { $('#f-pack').value = a.dataset.pack; }));
 
   /* ---------- form: demo, shows the thank-you and sends nothing ---------- */
   const form = $('#form'), err = $('#err');
