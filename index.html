@@ -210,10 +210,14 @@ section.s{padding:clamp(96px,12vw,168px) clamp(20px,5vw,72px);position:relative}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
 .stat{padding:26px 22px 0 0}
 .stat+.stat{padding-left:22px;border-left:1px solid var(--line)}
-.odo{display:flex;font:300 clamp(44px,5vw,72px)/1 var(--f-display);height:1em;overflow:hidden;font-variant-numeric:tabular-nums}
-.odo .dg{display:block;height:1em;overflow:hidden}
+.odo{display:flex;font:300 clamp(44px,5vw,72px)/1 var(--f-display);height:1.6em;margin:-.3em 0;overflow:hidden;font-variant-numeric:tabular-nums;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%)}
+.odo .dg{display:block;height:1.6em;overflow:hidden}
 .odo .dg i{display:flex;flex-direction:column;font-style:normal;transform:translateY(0);transition:transform 2.2s cubic-bezier(.2,.75,.15,1);transition-delay:var(--dl,0s)}
-.odo .dg i span{height:1em;line-height:1}
+.odo .dg i span{height:1.6em;line-height:1.6em}
+.odo .sep,.odo>span:not(.dg){line-height:1.6em}
+/* vertical motion blur while the drums spin */
+.odo.go .dg i{animation:odoBlur 2.2s linear both;animation-delay:var(--dl,0s)}
+@keyframes odoBlur{0%{filter:none}6%{filter:url(#mb3)}45%{filter:url(#mb2)}68%{filter:url(#mb1)}82%,100%{filter:none}}
 .odo .sep{display:block;width:.28em}
 .stat p{margin:14px 0 0;color:var(--ink-2);font-size:15px;max-width:24ch}
 .promise{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
@@ -397,6 +401,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="mb3" x="0" y="-50%" width="100%" height="200%"><feGaussianBlur stdDeviation="0 7"/></filter><filter id="mb2" x="0" y="-50%" width="100%" height="200%"><feGaussianBlur stdDeviation="0 3.5"/></filter><filter id="mb1" x="0" y="-50%" width="100%" height="200%"><feGaussianBlur stdDeviation="0 1.2"/></filter></defs></svg>
 <div class="cur" id="cur" aria-hidden="true"><div class="cur-in"><svg class="mark" viewBox="0 0 32 32"><defs><clipPath id="mc3"><circle cx="16" cy="16" r="12.4"/></clipPath></defs><circle class="ring" cx="16" cy="16" r="14.6"/><g clip-path="url(#mc3)"><g class="hov"><g class="rise"><path class="wave" d="M-32 17 q4 -2.6 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 V40 H-32Z"/></g></g></g></svg><span class="cur-word">BEAGLE</span><span class="cur-bar"><i></i></span><span class="cur-to"></span></div></div>
 <a class="skip" href="#main">К содержанию</a>
 <div class="env" aria-hidden="true"><b class="b1"></b><b class="b2"></b><b class="b3"></b><b class="b4"></b><i></i></div>
@@ -466,7 +471,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
       <div class="stats rv">
         <div class="stat"><div class="odo" data-v="2 847" aria-label="2 847"></div><p>салонов вернули в первый день</p></div>
         <div class="stat"><div class="odo" data-v="6 %" aria-label="6 %"></div><p>влажность обивки, с которой отдаём машину</p></div>
-        <div class="stat"><div class="odo" data-v="4,9" aria-label="4,9"></div><p>средняя оценка на Яндекс Картах</p></div>
+        <div class="stat"><div class="odo" data-v="4,8" aria-label="4,9"></div><p>средняя оценка на Яндекс Картах</p></div>
         <div class="stat"><div class="odo" data-v="1" aria-label="1"></div><p>день от осмотра до ключей</p></div>
       </div>
       <div class="promise rv">
@@ -792,7 +797,8 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   });
   const odoIO = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; odoIO.unobserve(e.target);
-    $$('.dg i', e.target).forEach(col => { col.style.transform = `translateY(-${(RM.matches ? 0 : 20) + +col.dataset.t}em)`; });
+    e.target.classList.add('go');
+    $$('.dg i', e.target).forEach(col => { col.style.transform = `translateY(-${((RM.matches ? 0 : 20) + +col.dataset.t) * 1.6}em)`; });
   }), { threshold: 0.5 });
   $$('.odo').forEach(o => odoIO.observe(o));
 
