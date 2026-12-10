@@ -119,9 +119,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 }
 
 /* ---------- film: one camera move through the car, driven by scroll ---------- */
-.film{position:relative;height:1100vh}
+.film{position:relative;height:100vh;height:100svh;min-height:560px}
 .f-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#EEEBE6}
-.f-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.f-cv{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:#EEEBE6}
 .f-glow{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(38% 34% at var(--gx,30%) var(--gy,40%),rgba(255,214,160,.9),rgba(255,214,160,0) 70%),radial-gradient(30% 30% at calc(100% - var(--gx,30%)) calc(100% - var(--gy,40%)),rgba(255,236,210,.7),rgba(255,236,210,0) 70%);transition:opacity .6s}
 .f-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,rgba(247,246,243,0) 55%,rgba(247,246,243,.55) 100%)}
 .f-ch{position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);top:50%;transform:translateY(-50%);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start}
@@ -147,17 +147,20 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .f-nums span{font-size:13px;color:var(--ink-2)}
 .f-ch[data-pos="c"] .f-nums{justify-content:center}
 .f-hud{position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);bottom:clamp(18px,4vh,36px);display:flex;align-items:center;gap:18px;font-size:11px;color:var(--ink-2)}
-.f-hud .bar{flex:1;height:1px;background:rgba(28,27,25,.14);position:relative;overflow:hidden}
+.f-hud{opacity:0;pointer-events:none;transition:opacity .6s var(--ease-out)}
+.started .f-hud{opacity:1;pointer-events:auto}
+.f-track{flex:1;height:28px;display:flex;align-items:center;cursor:pointer}
+.f-hud .bar{flex:1;height:2px;border-radius:2px;background:rgba(28,27,25,.14);position:relative;overflow:hidden}
+.f-pp{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(252,251,249,.85);border:1px solid rgba(28,27,25,.15);color:var(--ink);flex:none}
+.f-pp:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.f-pp svg{width:12px;height:12px}
+.f-pp .ps{display:none}
+.playing .f-pp .pl{display:none}.playing .f-pp .ps{display:block}
+.btn.cta .ic svg path[fill]{stroke:none}
+.buffering .f-hud .bar i{animation:fBuf 1s linear infinite alternate}@keyframes fBuf{to{opacity:.35}}
 .f-hud .bar i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 .f-hud #fLab{min-width:150px;text-align:right}
-.f-load{position:absolute;left:0;top:0;height:2px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--l,0));transition:transform .3s,opacity .6s}
-.f-load.done{opacity:0}
-.f-hint{display:flex;align-items:center;gap:12px;margin-top:40px;font-size:11px;color:var(--ink-2)}
-.f-hint i{width:1px;height:38px;background:rgba(28,27,25,.2);position:relative;overflow:hidden}
-.f-hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink);animation:hintDrop 1.8s var(--ease-soft) infinite}
-@keyframes hintDrop{to{top:100%}}
 @media (max-width:720px),(orientation:portrait) and (max-width:1024px){
-  .film{height:950vh}
   .f-ch,.f-ch[data-pos]{top:auto;bottom:clamp(70px,12vh,110px);transform:none;align-items:flex-start;text-align:left}
   .f-ch[data-pos="t"]{top:92px;bottom:auto}
   .f-ch::before,.f-ch[data-pos]::before{left:30%;top:60%;width:160%;height:200%}
@@ -390,7 +393,6 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
 .legal{max-width:1200px;margin:56px auto 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ink-2);font-size:13px}
 @media (max-width:800px){.foot{grid-template-columns:1fr}}
 
-@media (prefers-reduced-motion:reduce){.f-hint i::after{animation:none}}
 </style>
 </head>
 <body>
@@ -416,48 +418,46 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
 
 <section class="film" id="top" aria-labelledby="film-title">
   <div class="f-pin">
-    <canvas class="f-cv" id="fCv" role="img" aria-label="Камера облетает седан в светлой студии, влетает в салон и показывает пол, сиденья, пар, потолок, двери и место под сиденьями"></canvas>
+    <video class="f-cv" id="fVid" muted playsinline preload="metadata" aria-label="Фильм: камера облетает седан в светлой студии, влетает в салон и показывает пол, сиденья, пар, потолок, двери и место под сиденьями"></video>
     <div class="f-glow" id="fGlow" aria-hidden="true"></div>
     <div class="f-veil" aria-hidden="true"></div>
-    <div class="f-ch" data-a="0" data-b="0.32" data-pos="l" data-l="Начало">
+    <div class="f-ch" data-a="0" data-b="0" data-pos="l" data-l="Начало">
       <span class="mono kicker fx" style="--i:0">Химчистка салона · Москва, Сокол</span>
       <h1 id="film-title"><span class="w" style="--i:0">Салон</span> <span class="w" style="--i:1">как</span> <span class="w" style="--i:2">в</span> <span class="w" style="--i:3">первый</span> <span class="w" style="--i:4">день.</span></h1>
-      <p class="fx" style="--i:5">За один день. Листайте, покажем, что происходит внутри.</p>
-      <div class="cta-row fx" style="--i:6"><a class="btn cta" href="#book"><span>Записаться на осмотр</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="tlink" href="#prices">Цены <small>от 7 000 ₽</small></a></div>
-      <div class="f-hint mono fx" style="--i:7"><i></i>Листайте</div>
+      <p class="fx" style="--i:5">Минута о том, что происходит с машиной за один день у нас.</p>
+      <div class="cta-row fx" style="--i:6"><button class="btn cta" type="button" data-film="play"><span>Смотреть фильм</span><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="currentColor"/></svg></span></button><a class="tlink" href="#book">Записаться <small>от 7 000 ₽</small></a></div>
     </div>
-    <div class="f-ch" data-a="0.45" data-b="1.0" data-pos="r" data-l="Осмотр">
+    <div class="f-ch" data-a="0.6" data-b="4.6" data-pos="r" data-l="Осмотр">
       <span class="mono fx" style="--i:0">01 · Осмотр</span><h2><span class="w" style="--i:0">Начинаем</span> <span class="w" style="--i:1">с</span> <span class="w" style="--i:2">осмотра.</span></h2><p class="fx">Фотографируем каждое пятно и честно говорим, что уйдёт, а что нет.</p>
     </div>
-    <div class="f-ch" data-a="1.3" data-b="2.0" data-pos="c" data-l="Внутри">
+    <div class="f-ch" data-a="5.6" data-b="9.8" data-pos="c" data-l="Внутри">
       <span class="mono fx" style="--i:0">02 · Внутри</span><h2><span class="w" style="--i:0">Четыре</span> <span class="w" style="--i:1">зоны.</span> <span class="w" style="--i:2">Каждая</span> <span class="w" style="--i:3">отдельно.</span></h2>
     </div>
-    <div class="f-ch" data-a="2.25" data-b="3.25" data-pos="l" data-l="Пол">
+    <div class="f-ch" data-a="10.4" data-b="17.5" data-pos="l" data-l="Пол">
       <span class="mono fx" style="--i:0">03 · Пол</span><h2><span class="w" style="--i:0">Песок,</span> <span class="w" style="--i:1">соль</span> <span class="w" style="--i:2">и</span> <span class="w" style="--i:3">глина.</span></h2><p class="fx">Экстрактор вытягивает из ворса всё, что принесли за зиму. Шумоизоляцию не мочим.</p>
     </div>
-    <div class="f-ch" data-a="3.55" data-b="4.9" data-pos="r" data-l="Сиденья">
+    <div class="f-ch" data-a="20.4" data-b="29.8" data-pos="r" data-l="Сиденья">
       <span class="mono fx" style="--i:0">04 · Сиденья</span><h2><span class="w" style="--i:0">Каждый</span> <span class="w" style="--i:1">шов.</span> <span class="w" style="--i:2">Каждая</span> <span class="w" style="--i:3">складка.</span></h2><p class="fx">Кожу и ткань чистим мягкой химией с нейтральным pH, потом питаем и защищаем.</p>
     </div>
-    <div class="f-ch" data-a="5.15" data-b="6.0" data-pos="l" data-l="Пар">
+    <div class="f-ch" data-a="30.6" data-b="35.0" data-pos="l" data-l="Пар">
       <span class="mono fx" style="--i:0">05 · Пар</span><h2 class="sm"><span class="w" style="--i:0">Пар</span> <span class="w" style="--i:1">вместо</span> <span class="w" style="--i:2">воды.</span></h2><div class="f-nums fx"><div><b>150 °C</b><span>температура пара</span></div><div><b>6 %</b><span>влажность после</span></div><div><b>0</b><span>запаха химии</span></div></div>
     </div>
-    <div class="f-ch" data-a="6.2" data-b="7.0" data-pos="c" data-l="Потолок">
+    <div class="f-ch" data-a="35.8" data-b="40.0" data-pos="c" data-l="Потолок">
       <span class="mono fx" style="--i:0">06 · Потолок</span><h2><span class="w" style="--i:0">Без</span> <span class="w" style="--i:1">разводов</span> <span class="w" style="--i:2">и</span> <span class="w" style="--i:3">табака.</span></h2><p class="fx">Пена и пар почти без воды, чтобы ткань не отклеилась.</p>
     </div>
-    <div class="f-ch" data-a="7.3" data-b="8.0" data-pos="r" data-l="Двери">
+    <div class="f-ch" data-a="40.8" data-b="45.0" data-pos="r" data-l="Двери">
       <span class="mono fx" style="--i:0">07 · Двери</span><h2><span class="w" style="--i:0">Без</span> <span class="w" style="--i:1">жирного</span> <span class="w" style="--i:2">блеска.</span></h2><p class="fx">Кисти для швов, кнопок и решёток. Дерево и хром остаются матовыми и чистыми.</p>
     </div>
-    <div class="f-ch" data-a="8.3" data-b="9.0" data-pos="l" data-l="Под сиденьями">
+    <div class="f-ch" data-a="45.8" data-b="50.0" data-pos="l" data-l="Под сиденьями">
       <span class="mono fx" style="--i:0">08 · Под сиденьями</span><h2><span class="w" style="--i:0">Даже</span> <span class="w" style="--i:1">там,</span> <span class="w" style="--i:2">куда</span> <span class="w" style="--i:3">вы</span> <span class="w" style="--i:4">не</span> <span class="w" style="--i:5">заглядываете.</span></h2>
     </div>
-    <div class="f-ch" data-a="9.25" data-b="10.0" data-pos="c" data-l="Воздух">
+    <div class="f-ch" data-a="50.8" data-b="55.0" data-pos="c" data-l="Воздух">
       <span class="mono fx" style="--i:0">09 · Воздух</span><h2><span class="w" style="--i:0">Без</span> <span class="w" style="--i:1">запаха.</span> <span class="w" style="--i:2">Даже</span> <span class="w" style="--i:3">привычного.</span></h2><p class="fx">Озон и фильтр салона в конце дня. Садитесь, и пахнет просто машиной.</p>
     </div>
-    <div class="f-ch" data-a="10.45" data-b="99" data-pos="t" data-l="Готово">
-      <span class="mono fx" style="--i:0">Вечером того же дня</span><h2><span class="w" style="--i:0">Салон</span> <span class="w" style="--i:1">как</span> <span class="w" style="--i:2">в</span> <span class="w" style="--i:3">первый</span> <span class="w" style="--i:4">день.</span></h2><div class="cta-row fx" style="--i:6"><a class="btn cta" href="#book"><span>Записаться на осмотр</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="tlink" href="#cases">Наши работы</a></div>
+    <div class="f-ch" data-a="61.5" data-b="999" data-pos="t" data-l="Готово">
+      <span class="mono fx" style="--i:0">Вечером того же дня</span><h2><span class="w" style="--i:0">Салон</span> <span class="w" style="--i:1">как</span> <span class="w" style="--i:2">в</span> <span class="w" style="--i:3">первый</span> <span class="w" style="--i:4">день.</span></h2><div class="cta-row fx" style="--i:6"><a class="btn cta" href="#book"><span>Записаться на осмотр</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span></a><button class="tlink" type="button" data-film="play" style="border:0;cursor:pointer;font-family:inherit">Посмотреть ещё раз</button></div>
     </div>
-    <div class="f-hud mono" aria-hidden="true"><span id="fNum">00</span><span class="bar"><i id="fBar"></i></span><span id="fLab">Начало</span></div>
-    <span class="f-load" id="fLoad" aria-hidden="true"></span>
+    <div class="f-hud mono"><button class="f-pp" id="fPlay" type="button" aria-label="Пауза или продолжить"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="currentColor"/></svg><svg class="ps" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z" fill="currentColor"/></svg></button><span id="fNum" aria-hidden="true">00</span><span class="f-track" id="fTrack" aria-hidden="true"><span class="bar"><i id="fBar"></i></span></span><span id="fLab" aria-hidden="true">Начало</span></div>
   </div>
 </section>
 
@@ -733,86 +733,49 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
 
-  /* ---------- film: frames on a canvas follow the scroll, chapters fade in by word ---------- */
-  const film = $('#top'), cv = $('#fCv'), cx = cv.getContext('2d'), fLoad = $('#fLoad'), fGlow = $('#fGlow');
-  const chs = $$('.f-ch'), SEG = 11, FN = { d: 540, m: 540 };
-  let set = '', N = 0, frames = [], have = [], loadedN = 0, fCur = 0, fTarget = 0, fRaf = null, lastDrawn = -1;
-  const fsrc = i => `assets/film/${set}/${String(i).padStart(3, '0')}.webp`;
-  function loadSet() {
-    const ns = PORTRAIT.matches ? 'm' : 'd';
-    if (ns === set) return;
-    set = ns; N = FN[set]; frames = new Array(N); have = new Array(N).fill(false); loadedN = 0; lastDrawn = -1;
-    fLoad.classList.remove('done');
-    // coarse pass first so the whole film is scrubbable early, then fill in
-    const order = [], seen = new Set();
-    [32, 16, 8, 4, 2, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); } });
-    if (!seen.has(N - 1)) order.splice(1, 0, N - 1);
-    const mySet = set; let q = 0, active = 0;
-    const next = () => {
-      while (active < 6 && q < order.length) {
-        const i = order[q++], im = new Image(); active++;
-        im.decoding = 'async';
-        im.onload = im.onerror = () => {
-          active--; if (mySet !== set) return;
-          if (im.naturalWidth) { frames[i] = im; have[i] = true; }
-          loadedN++; fLoad.style.setProperty('--l', loadedN / N);
-          if (loadedN >= N) fLoad.classList.add('done');
-          if (Math.abs(i - fCur) < 40 || lastDrawn < 0) { lastDrawn = -2; kick(); }
-          next();
-        };
-        im.src = fsrc(i);
-      }
-    };
-    next();
-  }
-  const near = i => { for (let d = 0; d < N; d++) { if (have[i - d]) return i - d; if (have[i + d]) return i + d; } return -1; };
-  function sizeCv() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); lastDrawn = -2;
-  }
-  function blit(im, a) {
-    const cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-    const w = im.naturalWidth * s, h = im.naturalHeight * s;
-    cx.globalAlpha = a; cx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
-  }
-  function draw() {
-    if (!N) return;
-    const i = Math.floor(fCur), f = fCur - i, a = near(i), b = near(Math.min(N - 1, i + 1));
-    const key = a * 1000 + Math.round(f * 40) + b * 1e6;
-    if (a < 0 || key === lastDrawn) return; lastDrawn = key;
-    blit(frames[a], 1);
-    if (b > -1 && b !== a && f > 0.02) blit(frames[b], f);
-    cx.globalAlpha = 1;
-  }
-  const fprog = () => { const r = film.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight), 0, 1); };
-  let chOn = -1;
-  function chapters(p) {
-    const u = p * SEG, lifted = document.body.classList.contains('lifted');
+  /* ---------- film: one tap starts it, chapters follow the video time ---------- */
+  const film = $('#top'), fv = $('#fVid'), fGlow = $('#fGlow'), chs = $$('.f-ch'), fPlay = $('#fPlay'), fBar = $('#fBar');
+  const fsrc = () => PORTRAIT.matches ? 'assets/film/film-m.mp4' : 'assets/film/film-d.mp4';
+  const fposter = () => PORTRAIT.matches ? 'assets/film/poster-m.jpg' : 'assets/film/poster-d.jpg';
+  fv.poster = fposter(); fv.src = fsrc();
+  PORTRAIT.addEventListener('change', () => { const t = fv.currentTime, playing = !fv.paused; fv.poster = fposter(); fv.src = fsrc(); fv.currentTime = t; if (playing) fv.play(); });
+  let started = false, chOn = -1;
+  function fsync() {
+    const t = fv.currentTime, d = fv.duration || 65, p = clamp(t / d, 0, 1);
     let cur = 0;
     chs.forEach((c, k) => {
-      const a = +c.dataset.a, b = +c.dataset.b, on = u >= a && u < b && (k > 0 || lifted);
-      c.classList.toggle('on', on); c.classList.toggle('past', u >= b);
-      if (u >= a) cur = k;
+      const a = +c.dataset.a, b = +c.dataset.b;
+      const on = k === 0 ? !started && document.body.classList.contains('lifted') : started && t >= a && t < b;
+      c.classList.toggle('on', on); c.classList.toggle('past', k === 0 ? started : started && t >= b);
+      if (started && t >= a) cur = k;
     });
     if (cur !== chOn) { chOn = cur; $('#fLab').textContent = chs[cur].dataset.l; $('#fNum').textContent = String(cur).padStart(2, '0'); }
-    $('#fBar').style.setProperty('--p', p.toFixed(4));
+    fBar.style.setProperty('--p', p.toFixed(4));
     fGlow.style.setProperty('--gx', (30 + 40 * Math.sin(p * 9)).toFixed(1) + '%');
     fGlow.style.setProperty('--gy', (40 + 25 * Math.cos(p * 7)).toFixed(1) + '%');
   }
-  function fStep() {
-    fCur += (fTarget - fCur) * 0.14;
-    if (Math.abs(fTarget - fCur) < 0.01) fCur = fTarget;
-    draw();
-    fRaf = fCur !== fTarget ? requestAnimationFrame(fStep) : null;
+  let fRaf = null;
+  const loop = () => { fsync(); fRaf = fv.paused ? null : requestAnimationFrame(loop); };
+  fv.addEventListener('play', () => { film.classList.add('playing'); if (!fRaf) loop(); });
+  fv.addEventListener('pause', () => { film.classList.remove('playing'); fsync(); });
+  fv.addEventListener('ended', () => { film.classList.add('ended'); fsync(); });
+  fv.addEventListener('waiting', () => film.classList.add('buffering'));
+  fv.addEventListener('playing', () => film.classList.remove('buffering'));
+  function start() {
+    started = true; film.classList.add('started'); film.classList.remove('ended');
+    if (fv.ended) fv.currentTime = 0;
+    const pr = fv.play(); if (pr && pr.catch) pr.catch(() => {});
+    fsync();
   }
-  function kick() { if (!fRaf) fRaf = requestAnimationFrame(fStep); }
-  function onFilm() { const p = fprog(); fTarget = p * (N - 1); chapters(p); kick(); }
-  addEventListener('scroll', onFilm, { passive: true });
-  addEventListener('resize', () => { sizeCv(); loadSet(); onFilm(); });
-  PORTRAIT.addEventListener('change', () => { loadSet(); onFilm(); });
-  sizeCv(); loadSet(); onFilm();
-  // the first chapter waits for the curtain
-  const waitLift = () => document.body.classList.contains('lifted') ? onFilm() : setTimeout(waitLift, 150);
+  $$('[data-film="play"]').forEach(b => b.addEventListener('click', start));
+  fPlay.addEventListener('click', () => { if (!started || fv.ended) return start(); fv.paused ? fv.play() : fv.pause(); });
+  $('#fTrack').addEventListener('click', e => {
+    if (!started || !fv.duration) return;
+    const r = e.currentTarget.getBoundingClientRect(); fv.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * fv.duration; fsync();
+  });
+  // pause when scrolled away, resume when back
+  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (!started || fv.ended) return; if (!v && !fv.paused) { fv.pause(); film.dataset.auto = '1'; } else if (v && film.dataset.auto) { delete film.dataset.auto; fv.play().catch(() => {}); } }, { threshold: 0.35 }).observe(film);
+  const waitLift = () => document.body.classList.contains('lifted') ? (fsync(), fv.preload = 'auto') : setTimeout(waitLift, 150);
   waitLift();
 
   /* ---------- cases: tap or Enter flips to the after photo ---------- */
