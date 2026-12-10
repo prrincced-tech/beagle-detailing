@@ -122,8 +122,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .film{position:relative;height:100vh;height:100svh;min-height:560px}
 .f-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#EEEBE6}
 .f-cv{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:#EEEBE6}
-.f-glow{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(38% 34% at var(--gx,30%) var(--gy,40%),rgba(255,214,160,.9),rgba(255,214,160,0) 70%),radial-gradient(30% 30% at calc(100% - var(--gx,30%)) calc(100% - var(--gy,40%)),rgba(255,236,210,.7),rgba(255,236,210,0) 70%);transition:opacity .6s}
-.f-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,rgba(247,246,243,0) 55%,rgba(247,246,243,.55) 100%)}
+.f-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(247,246,243,.82) 0%,rgba(247,246,243,.55) 34%,rgba(247,246,243,0) 62%),linear-gradient(180deg,rgba(247,246,243,.45) 0%,rgba(247,246,243,0) 20%)}
 .f-ch{position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);top:50%;transform:translateY(-50%);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start}
 .f-ch[data-pos="c"]{align-items:center;text-align:center}
 .f-ch[data-pos="r"]{align-items:flex-end;text-align:right}
@@ -146,20 +145,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .f-nums b{font:300 clamp(30px,3.4vw,52px)/1 var(--f-display);letter-spacing:-.02em}
 .f-nums span{font-size:13px;color:var(--ink-2)}
 .f-ch[data-pos="c"] .f-nums{justify-content:center}
-.f-hud{position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);bottom:clamp(18px,4vh,36px);display:flex;align-items:center;gap:18px;font-size:11px;color:var(--ink-2)}
-.f-hud{opacity:0;pointer-events:none;transition:opacity .6s var(--ease-out)}
-.started .f-hud{opacity:1;pointer-events:auto}
-.f-track{flex:1;height:28px;display:flex;align-items:center;cursor:pointer}
-.f-hud .bar{flex:1;height:2px;border-radius:2px;background:rgba(28,27,25,.14);position:relative;overflow:hidden}
-.f-pp{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(252,251,249,.85);border:1px solid rgba(28,27,25,.15);color:var(--ink);flex:none}
-.f-pp:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.f-pp svg{width:12px;height:12px}
-.f-pp .ps{display:none}
-.playing .f-pp .pl{display:none}.playing .f-pp .ps{display:block}
-.btn.cta .ic svg path[fill]{stroke:none}
-.buffering .f-hud .bar i{animation:fBuf 1s linear infinite alternate}@keyframes fBuf{to{opacity:.35}}
-.f-hud .bar i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
-.f-hud #fLab{min-width:150px;text-align:right}
 @media (max-width:720px),(orientation:portrait) and (max-width:1024px){
   .f-ch,.f-ch[data-pos]{top:auto;bottom:clamp(70px,12vh,110px);transform:none;align-items:flex-start;text-align:left}
   .f-ch[data-pos="t"]{top:92px;bottom:auto}
@@ -168,7 +153,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .f-ch h2.sm{font-size:clamp(30px,8.6vw,44px)}
   .f-ch p{font-size:15px;margin-top:14px}
   .f-nums{gap:22px;margin-top:20px}
-  .f-hud #fLab{min-width:0}
   .f-veil{background:linear-gradient(0deg,rgba(247,246,243,.9) 0%,rgba(247,246,243,.6) 38%,rgba(247,246,243,0) 62%),linear-gradient(180deg,rgba(247,246,243,.5) 0%,rgba(247,246,243,0) 22%)}
 }
 
@@ -418,46 +402,14 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
 
 <section class="film" id="top" aria-labelledby="film-title">
   <div class="f-pin">
-    <video class="f-cv" id="fVid" muted playsinline preload="metadata" aria-label="Фильм: камера облетает седан в светлой студии, влетает в салон и показывает пол, сиденья, пар, потолок, двери и место под сиденьями"></video>
-    <div class="f-glow" id="fGlow" aria-hidden="true"></div>
+    <video class="f-cv" id="fVid" muted autoplay loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
     <div class="f-veil" aria-hidden="true"></div>
-    <div class="f-ch" data-a="0" data-b="0" data-pos="l" data-l="Начало">
+    <div class="f-ch" data-pos="l">
       <span class="mono kicker fx" style="--i:0">Химчистка салона · Москва, Сокол</span>
       <h1 id="film-title"><span class="w" style="--i:0">Салон</span> <span class="w" style="--i:1">как</span> <span class="w" style="--i:2">в</span> <span class="w" style="--i:3">первый</span> <span class="w" style="--i:4">день.</span></h1>
-      <p class="fx" style="--i:5">Минута о том, что происходит с машиной за один день у нас.</p>
-      <div class="cta-row fx" style="--i:6"><button class="btn cta" type="button" data-film="play"><span>Смотреть фильм</span><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="currentColor"/></svg></span></button><a class="tlink" href="#book">Записаться <small>от 7 000 ₽</small></a></div>
+      <p class="fx" style="--i:5">Один день в боксе: пена, пар, экстрактор и ручная работа по каждому шву.</p>
+      <div class="cta-row fx" style="--i:6"><a class="btn cta" href="#book"><span>Записаться на осмотр</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span></a><a class="tlink" href="tel:+74951284763">+7 495 128-47-63 <small>от 7 000 ₽</small></a></div>
     </div>
-    <div class="f-ch" data-a="0.6" data-b="4.6" data-pos="r" data-l="Осмотр">
-      <span class="mono fx" style="--i:0">01 · Осмотр</span><h2><span class="w" style="--i:0">Начинаем</span> <span class="w" style="--i:1">с</span> <span class="w" style="--i:2">осмотра.</span></h2><p class="fx">Фотографируем каждое пятно и честно говорим, что уйдёт, а что нет.</p>
-    </div>
-    <div class="f-ch" data-a="5.6" data-b="9.8" data-pos="c" data-l="Внутри">
-      <span class="mono fx" style="--i:0">02 · Внутри</span><h2><span class="w" style="--i:0">Четыре</span> <span class="w" style="--i:1">зоны.</span> <span class="w" style="--i:2">Каждая</span> <span class="w" style="--i:3">отдельно.</span></h2>
-    </div>
-    <div class="f-ch" data-a="10.4" data-b="17.5" data-pos="l" data-l="Пол">
-      <span class="mono fx" style="--i:0">03 · Пол</span><h2><span class="w" style="--i:0">Песок,</span> <span class="w" style="--i:1">соль</span> <span class="w" style="--i:2">и</span> <span class="w" style="--i:3">глина.</span></h2><p class="fx">Экстрактор вытягивает из ворса всё, что принесли за зиму. Шумоизоляцию не мочим.</p>
-    </div>
-    <div class="f-ch" data-a="20.4" data-b="29.8" data-pos="r" data-l="Сиденья">
-      <span class="mono fx" style="--i:0">04 · Сиденья</span><h2><span class="w" style="--i:0">Каждый</span> <span class="w" style="--i:1">шов.</span> <span class="w" style="--i:2">Каждая</span> <span class="w" style="--i:3">складка.</span></h2><p class="fx">Кожу и ткань чистим мягкой химией с нейтральным pH, потом питаем и защищаем.</p>
-    </div>
-    <div class="f-ch" data-a="30.6" data-b="35.0" data-pos="l" data-l="Пар">
-      <span class="mono fx" style="--i:0">05 · Пар</span><h2 class="sm"><span class="w" style="--i:0">Пар</span> <span class="w" style="--i:1">вместо</span> <span class="w" style="--i:2">воды.</span></h2><div class="f-nums fx"><div><b>150 °C</b><span>температура пара</span></div><div><b>6 %</b><span>влажность после</span></div><div><b>0</b><span>запаха химии</span></div></div>
-    </div>
-    <div class="f-ch" data-a="35.8" data-b="40.0" data-pos="c" data-l="Потолок">
-      <span class="mono fx" style="--i:0">06 · Потолок</span><h2><span class="w" style="--i:0">Без</span> <span class="w" style="--i:1">разводов</span> <span class="w" style="--i:2">и</span> <span class="w" style="--i:3">табака.</span></h2><p class="fx">Пена и пар почти без воды, чтобы ткань не отклеилась.</p>
-    </div>
-    <div class="f-ch" data-a="40.8" data-b="45.0" data-pos="r" data-l="Двери">
-      <span class="mono fx" style="--i:0">07 · Двери</span><h2><span class="w" style="--i:0">Без</span> <span class="w" style="--i:1">жирного</span> <span class="w" style="--i:2">блеска.</span></h2><p class="fx">Кисти для швов, кнопок и решёток. Дерево и хром остаются матовыми и чистыми.</p>
-    </div>
-    <div class="f-ch" data-a="45.8" data-b="50.0" data-pos="l" data-l="Под сиденьями">
-      <span class="mono fx" style="--i:0">08 · Под сиденьями</span><h2><span class="w" style="--i:0">Даже</span> <span class="w" style="--i:1">там,</span> <span class="w" style="--i:2">куда</span> <span class="w" style="--i:3">вы</span> <span class="w" style="--i:4">не</span> <span class="w" style="--i:5">заглядываете.</span></h2>
-    </div>
-    <div class="f-ch" data-a="50.8" data-b="55.0" data-pos="c" data-l="Воздух">
-      <span class="mono fx" style="--i:0">09 · Воздух</span><h2><span class="w" style="--i:0">Без</span> <span class="w" style="--i:1">запаха.</span> <span class="w" style="--i:2">Даже</span> <span class="w" style="--i:3">привычного.</span></h2><p class="fx">Озон и фильтр салона в конце дня. Садитесь, и пахнет просто машиной.</p>
-    </div>
-    <div class="f-ch" data-a="61.5" data-b="999" data-pos="t" data-l="Готово">
-      <span class="mono fx" style="--i:0">Вечером того же дня</span><h2><span class="w" style="--i:0">Салон</span> <span class="w" style="--i:1">как</span> <span class="w" style="--i:2">в</span> <span class="w" style="--i:3">первый</span> <span class="w" style="--i:4">день.</span></h2><div class="cta-row fx" style="--i:6"><a class="btn cta" href="#book"><span>Записаться на осмотр</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span></a><button class="tlink" type="button" data-film="play" style="border:0;cursor:pointer;font-family:inherit">Посмотреть ещё раз</button></div>
-    </div>
-    <div class="f-hud mono"><button class="f-pp" id="fPlay" type="button" aria-label="Пауза или продолжить"><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z" fill="currentColor"/></svg><svg class="ps" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z" fill="currentColor"/></svg></button><span id="fNum" aria-hidden="true">00</span><span class="f-track" id="fTrack" aria-hidden="true"><span class="bar"><i id="fBar"></i></span></span><span id="fLab" aria-hidden="true">Начало</span></div>
   </div>
 </section>
 
@@ -733,49 +685,18 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
 
-  /* ---------- film: one tap starts it, chapters follow the video time ---------- */
-  const film = $('#top'), fv = $('#fVid'), fGlow = $('#fGlow'), chs = $$('.f-ch'), fPlay = $('#fPlay'), fBar = $('#fBar');
-  const fsrc = () => PORTRAIT.matches ? 'assets/film/film-m.mp4' : 'assets/film/film-d.mp4';
-  const fposter = () => PORTRAIT.matches ? 'assets/film/poster-m.jpg' : 'assets/film/poster-d.jpg';
-  fv.poster = fposter(); fv.src = fsrc();
-  PORTRAIT.addEventListener('change', () => { const t = fv.currentTime, playing = !fv.paused; fv.poster = fposter(); fv.src = fsrc(); fv.currentTime = t; if (playing) fv.play(); });
-  let started = false, chOn = -1;
-  function fsync() {
-    const t = fv.currentTime, d = fv.duration || 65, p = clamp(t / d, 0, 1);
-    let cur = 0;
-    chs.forEach((c, k) => {
-      const a = +c.dataset.a, b = +c.dataset.b;
-      const on = k === 0 ? !started && document.body.classList.contains('lifted') : started && t >= a && t < b;
-      c.classList.toggle('on', on); c.classList.toggle('past', k === 0 ? started : started && t >= b);
-      if (started && t >= a) cur = k;
-    });
-    if (cur !== chOn) { chOn = cur; $('#fLab').textContent = chs[cur].dataset.l; $('#fNum').textContent = String(cur).padStart(2, '0'); }
-    fBar.style.setProperty('--p', p.toFixed(4));
-    fGlow.style.setProperty('--gx', (30 + 40 * Math.sin(p * 9)).toFixed(1) + '%');
-    fGlow.style.setProperty('--gy', (40 + 25 * Math.cos(p * 7)).toFixed(1) + '%');
-  }
-  let fRaf = null;
-  const loop = () => { fsync(); fRaf = fv.paused ? null : requestAnimationFrame(loop); };
-  fv.addEventListener('play', () => { film.classList.add('playing'); if (!fRaf) loop(); });
-  fv.addEventListener('pause', () => { film.classList.remove('playing'); fsync(); });
-  fv.addEventListener('ended', () => { film.classList.add('ended'); fsync(); });
-  fv.addEventListener('waiting', () => film.classList.add('buffering'));
-  fv.addEventListener('playing', () => film.classList.remove('buffering'));
-  function start() {
-    started = true; film.classList.add('started'); film.classList.remove('ended');
-    if (fv.ended) fv.currentTime = 0;
-    const pr = fv.play(); if (pr && pr.catch) pr.catch(() => {});
-    fsync();
-  }
-  $$('[data-film="play"]').forEach(b => b.addEventListener('click', start));
-  fPlay.addEventListener('click', () => { if (!started || fv.ended) return start(); fv.paused ? fv.play() : fv.pause(); });
-  $('#fTrack').addEventListener('click', e => {
-    if (!started || !fv.duration) return;
-    const r = e.currentTarget.getBoundingClientRect(); fv.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * fv.duration; fsync();
-  });
-  // pause when scrolled away, resume when back
-  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (!started || fv.ended) return; if (!v && !fv.paused) { fv.pause(); film.dataset.auto = '1'; } else if (v && film.dataset.auto) { delete film.dataset.auto; fv.play().catch(() => {}); } }, { threshold: 0.35 }).observe(film);
-  const waitLift = () => document.body.classList.contains('lifted') ? (fsync(), fv.preload = 'auto') : setTimeout(waitLift, 150);
+  /* ---------- hero: quiet background loop, plays by itself ---------- */
+  const film = $('#top'), fv = $('#fVid'), ch0 = $('.f-ch');
+  const fsrc = () => PORTRAIT.matches ? 'assets/hero/loop-m.mp4' : 'assets/hero/loop-d.mp4';
+  const fposter = () => PORTRAIT.matches ? 'assets/hero/poster-m.jpg' : 'assets/hero/poster-d.jpg';
+  const fplay = () => { const pr = fv.play(); if (pr && pr.catch) pr.catch(() => {}); };
+  fv.muted = true; fv.defaultMuted = true; fv.setAttribute('muted', '');
+  fv.poster = fposter(); fv.src = fsrc(); fplay();
+  PORTRAIT.addEventListener('change', () => { fv.poster = fposter(); fv.src = fsrc(); fplay(); });
+  // iOS low power mode refuses autoplay: try again on the first touch
+  addEventListener('touchstart', () => { if (fv.paused) fplay(); }, { once: true, passive: true });
+  new IntersectionObserver(es => { es[0].isIntersecting ? fplay() : fv.pause(); }, { threshold: 0.1 }).observe(film);
+  const waitLift = () => document.body.classList.contains('lifted') ? ch0.classList.add('on') : setTimeout(waitLift, 150);
   waitLift();
 
   /* ---------- cases: tap or Enter flips to the after photo ---------- */
