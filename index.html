@@ -4,7 +4,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BEAGLE · Химчистка салона в Москве</title>
+<title>BEAGLE · Химчистка салона и детейлинг в Москве</title>
 <meta name="description" content="Химчистка салона автомобиля в Москве. Пар 150 °C, средства без отдушек, салон отдаём при влажности 6%. Фотоотчёт по каждой стадии.">
 <meta name="theme-color" content="#F7F6F3">
 <meta property="og:title" content="BEAGLE · Химчистка салона в Москве">
@@ -281,6 +281,31 @@ section.s>.wrap{position:relative;z-index:1}
 /* tight display tracking everywhere */
 .pack h3,.cc-body h3,.promise b,.thanks h3,summary,.menu li a,.case q,.odo,.pack .new,.f-nums b,.rev-score b{letter-spacing:-.04em}
 
+/* ---------- services: a quiet list, one line per job ---------- */
+.svc-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end}
+.svcs{margin-top:56px;border-top:1px solid var(--line-strong)}
+.svcs.rv>*{transform:translateY(14px)}
+.svc{display:grid;grid-template-columns:56px minmax(0,1fr) 120px 150px 44px;align-items:center;gap:24px;padding:26px 8px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);position:relative;transition:background-color .5s var(--ease-out),padding .5s var(--ease-out)}
+.svc::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.65);clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.65,0,.25,1);z-index:-1}
+.svc:hover::before,.svc:focus-visible::before{clip-path:inset(0 0 0 0)}
+.svc:hover{padding-left:20px}
+.svc:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.svc-n{font:400 13px/1 var(--f-body);color:var(--ink-2)}
+.svc-t b{display:block;font:300 clamp(24px,2.3vw,34px)/1.1 var(--f-display);letter-spacing:-.04em}
+.svc-t span{display:block;margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink-2);max-width:56ch}
+.svc-m{font-size:14px;color:var(--ink-2)}
+.svc-p{font:300 22px/1 var(--f-display);letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.svc-a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;transition:background-color .4s var(--ease-out),color .4s var(--ease-out),transform .5s var(--ease-out)}
+.svc-a svg{width:14px;height:14px}
+.svc:hover .svc-a{background:var(--ink);color:var(--panel-2);transform:rotate(-45deg)}
+@media (max-width:860px){
+  .svc-head{grid-template-columns:1fr;gap:22px}
+  .svc{grid-template-columns:32px minmax(0,1fr) auto;grid-template-areas:"n t t" ". m p";gap:10px 12px;padding:22px 0}
+  .svc:hover{padding-left:0}
+  .svc-n{grid-area:n;align-self:start;padding-top:8px}.svc-t{grid-area:t}.svc-m{grid-area:m}.svc-p{grid-area:p;font-size:20px}
+  .svc-a{display:none}
+}
+
 /* ---------- prices ---------- */
 .price-sec{background:linear-gradient(180deg,rgba(252,251,249,0),rgba(252,251,249,.55) 220px,rgba(252,251,249,.55) calc(100% - 220px),rgba(252,251,249,0))}
 .price-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
@@ -324,9 +349,9 @@ section.s>.wrap{position:relative;z-index:1}
 .avs img:first-child{margin-left:0}
 .rev-score p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.4}
 .rev-score b{display:block;color:var(--ink);font:400 22px/1.1 var(--f-display)}
-.rev-stage{position:relative;height:640px;perspective:340px;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 55%,transparent 100%)}
-.rev-tilt{position:absolute;left:50%;top:50%;display:flex;gap:16px;transform:translate(-50%,-50%) translateX(-40px) translateZ(-90px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg)}
-.rcol{height:1100px;overflow:hidden}
+.rev-stage{position:relative;height:760px;margin:-60px calc(-1 * clamp(20px,5vw,72px)) -60px -60px;perspective:340px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 38%,rgba(0,0,0,.6) 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 38%,rgba(0,0,0,.6) 62%,transparent 100%)}
+.rev-tilt{position:absolute;left:50%;top:50%;display:flex;gap:16px;transform:translate(-50%,-50%) translateX(-20px) translateZ(-60px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg)}
+.rcol{height:1300px;overflow:hidden}
 .rcol .track{display:flex;flex-direction:column;animation:revUp var(--d,44s) linear infinite}
 .rcol.rev .track{animation-direction:reverse}
 @keyframes revUp{to{transform:translateY(-50%)}}
@@ -340,7 +365,7 @@ section.s>.wrap{position:relative;z-index:1}
 .rcard .ini{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;background:#E7E2DA;color:var(--ink-2);font:400 15px/1 var(--f-display)}
 @media (max-width:900px){
   .rev-grid{grid-template-columns:1fr}
-  .rev-stage{height:560px;margin:0 -20px;perspective:420px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 50%,transparent 100%)}
+  .rev-stage{height:600px;margin:0 -20px;perspective:420px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 42%,rgba(0,0,0,.6) 66%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 42%,rgba(0,0,0,.6) 66%,transparent 100%)}
   .rev-tilt{transform:translate(-50%,-50%) translateZ(-60px) rotateX(18deg) rotateY(-8deg) rotateZ(14deg);gap:10px}
   .rcol{height:900px}
   .rcard{width:min(200px,46vw);padding:14px}
@@ -415,9 +440,10 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     <li style="--i:0"><a href="#top"><small>01</small>Как работаем</a></li>
     <li style="--i:1"><a href="#cases"><small>02</small>Работы</a></li>
     <li style="--i:2"><a href="#prices"><small>03</small>Цены</a></li>
-    <li style="--i:3"><a href="#reviews"><small>04</small>Отзывы</a></li>
-    <li style="--i:4"><a href="#faq"><small>05</small>Вопросы</a></li>
-    <li style="--i:5"><a href="#book"><small>06</small>Запись</a></li>
+    <li style="--i:3"><a href="#services"><small>04</small>Услуги</a></li>
+    <li style="--i:4"><a href="#reviews"><small>05</small>Отзывы</a></li>
+    <li style="--i:5"><a href="#faq"><small>06</small>Вопросы</a></li>
+    <li style="--i:6"><a href="#book"><small>07</small>Запись</a></li>
   </ol>
   <div class="menu-foot"><a href="tel:+74951284763">+7 495 128-47-63</a><span>Москва, Новопесчаная ул., 14 · 5 минут от метро Сокол</span><span>Ежедневно, с 9:00 до 21:00</span></div>
 </div>
@@ -555,6 +581,26 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
+  <section class="s svc-sec" id="services" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="svc-head rv">
+        <div>
+          <span class="mono kicker" data-w="Услуги">Кроме химчистки</span>
+          <h2 class="h2 mask" id="svc-title"><span>Снаружи тоже.</span></h2>
+        </div>
+        <p class="lede" style="margin:0">Салон у нас главное, но не единственное. Те же мастера, тот же фотоотчёт и опись до начала работ.</p>
+      </div>
+      <div class="svcs rv">
+        <a class="svc" href="#book" data-svc="Полировка"><span class="svc-n">01</span><span class="svc-t"><b>Полировка кузова</b><span>Убираем паутинку и мелкие царапины, возвращаем глубину цвета. Сначала замер толщины лака.</span></span><span class="svc-m">1–2 дня</span><span class="svc-p">от 18 000 ₽</span><span class="svc-a" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+        <a class="svc" href="#book" data-svc="Керамика"><span class="svc-n">02</span><span class="svc-t"><b>Керамическое покрытие</b><span>Защитный слой на два-три года. Реагенты и грязь держатся хуже, машину проще мыть.</span></span><span class="svc-m">1–2 дня</span><span class="svc-p">от 24 000 ₽</span><span class="svc-a" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+        <a class="svc" href="#book" data-svc="Оклейка плёнкой"><span class="svc-n">03</span><span class="svc-t"><b>Оклейка плёнкой</b><span>Полиуретан на капот, фары и пороги или на весь кузов. Сколы от гравия остаются на плёнке.</span></span><span class="svc-m">2–5 дней</span><span class="svc-p">от 35 000 ₽</span><span class="svc-a" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+        <a class="svc" href="#book" data-svc="Тонировка"><span class="svc-n">04</span><span class="svc-t"><b>Тонировка</b><span>Задняя полусфера плёнками, которые пропускает ГОСТ. Без пузырей и следов клея по краям.</span></span><span class="svc-m">3 часа</span><span class="svc-p">от 7 000 ₽</span><span class="svc-a" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+        <a class="svc" href="#book" data-svc="Защита салона"><span class="svc-n">05</span><span class="svc-t"><b>Защита кожи и ткани</b><span>Пропитка после химчистки. Пролитый кофе собирается каплями и вытирается салфеткой.</span></span><span class="svc-m">2 часа</span><span class="svc-p">от 5 000 ₽</span><span class="svc-a" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+        <a class="svc" href="#book" data-svc="Мойка"><span class="svc-n">06</span><span class="svc-t"><b>Детейлинг-мойка</b><span>Ручная двухфазная мойка, диски, арки, пороги и сушка без разводов.</span></span><span class="svc-m">2 часа</span><span class="svc-p">от 3 500 ₽</span><span class="svc-a" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="s rev-sec" id="reviews" aria-labelledby="rev-title">
     <div class="wrap rev-grid">
       <div class="rv">
@@ -601,7 +647,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
           <div class="two">
             <div class="field"><label for="f-car">Машина</label><input id="f-car" name="car" placeholder="Марка и модель"></div>
             <div class="field"><label for="f-pack">Что нужно</label>
-              <select id="f-pack" name="pack"><option>Ещё не знаю</option><option>Освежить</option><option>Полная</option><option>Как новый</option><option>Отдельные услуги</option></select></div>
+              <select id="f-pack" name="pack"><option>Ещё не знаю</option><option>Освежить</option><option>Полная</option><option>Как новый</option><option>Отдельные услуги</option><option>Полировка</option><option>Керамика</option><option>Оклейка плёнкой</option><option>Тонировка</option><option>Защита салона</option><option>Мойка</option></select></div>
           </div>
           <div class="field"><label for="f-note">Что в салоне беспокоит</label><textarea id="f-note" name="note" placeholder="Например: кофе на пассажирском сиденье, запах сырости"></textarea></div>
           <p class="err" id="err" role="alert"></p>
@@ -746,6 +792,9 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     };
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); tm = setTimeout(tick, 300 + Math.random() * 900); } }).observe(el);
   });
+
+  /* ---------- services: picking one fills the form ---------- */
+  $$('.svc').forEach(a => a.addEventListener('click', () => { const sel = document.getElementById('f-pack'); if (sel) sel.value = a.dataset.svc; }));
 
   /* ---------- section words ---------- */
   $$('.kicker[data-w]').forEach(k => {
