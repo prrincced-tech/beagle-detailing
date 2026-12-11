@@ -755,13 +755,13 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   /* ---------- hero: quiet background loop, plays by itself ---------- */
   const film = $('#top'), fv = $('#fVid'), ch0 = $('.f-ch');
   const fsrc = () => PORTRAIT.matches ? 'assets/hero/loop-m.mp4?v=5' : 'assets/hero/loop-d.mp4?v=5';
-  const fposter = () => PORTRAIT.matches ? 'assets/hero/poster-m.jpg' : 'assets/hero/poster-d.jpg';
+  const fposter = () => PORTRAIT.matches ? 'assets/hero/poster-m.jpg?v=2' : 'assets/hero/poster-d.jpg?v=2';
   let fImg = null;
   const toImg = () => {
     if (fImg) return;
     fImg = new Image(); fImg.className = 'f-img'; fImg.alt = ''; fImg.setAttribute('aria-hidden', 'true');
     fImg.onload = () => { fv.after(fImg); fv.pause(); fv.style.visibility = 'hidden'; };
-    fImg.src = PORTRAIT.matches ? 'assets/hero/loop-m.webp?v=3' : 'assets/hero/loop-d.webp?v=3';
+    fImg.src = PORTRAIT.matches ? 'assets/hero/loop-m.webp?v=4' : 'assets/hero/loop-d.webp?v=4';
   };
   const fplay = () => { if (fImg) return; const pr = fv.play(); if (pr && pr.catch) pr.catch(e => { if (e && e.name === 'NotAllowedError') toImg(); }); };
   fv.muted = true; fv.defaultMuted = true; fv.setAttribute('muted', '');
