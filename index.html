@@ -754,14 +754,14 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
 
   /* ---------- hero: quiet background loop, plays by itself ---------- */
   const film = $('#top'), fv = $('#fVid'), ch0 = $('.f-ch');
-  const fsrc = () => PORTRAIT.matches ? 'assets/hero/loop-m.mp4' : 'assets/hero/loop-d.mp4';
+  const fsrc = () => PORTRAIT.matches ? 'assets/hero/loop-m.mp4?v=3' : 'assets/hero/loop-d.mp4?v=3';
   const fposter = () => PORTRAIT.matches ? 'assets/hero/poster-m.jpg' : 'assets/hero/poster-d.jpg';
   let fImg = null;
   const toImg = () => {
     if (fImg) return;
     fImg = new Image(); fImg.className = 'f-img'; fImg.alt = ''; fImg.setAttribute('aria-hidden', 'true');
     fImg.onload = () => { fv.after(fImg); fv.pause(); fv.style.visibility = 'hidden'; };
-    fImg.src = PORTRAIT.matches ? 'assets/hero/loop-m.webp' : 'assets/hero/loop-d.webp';
+    fImg.src = PORTRAIT.matches ? 'assets/hero/loop-m.webp?v=3' : 'assets/hero/loop-d.webp?v=3';
   };
   const fplay = () => { if (fImg) return; const pr = fv.play(); if (pr && pr.catch) pr.catch(e => { if (e && e.name === 'NotAllowedError') toImg(); }); };
   fv.muted = true; fv.defaultMuted = true; fv.setAttribute('muted', '');
@@ -773,7 +773,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
   let heroIn = true;
   new IntersectionObserver(es => { heroIn = es[0].isIntersecting; heroIn ? fplay() : fv.pause(); }, { threshold: 0.1 }).observe(film);
   // the loop opens on the car: rewind the moment the logo curtain lifts, so the first shot is seen whole
-  const waitLift = () => document.body.classList.contains('lifted') ? (ch0.classList.add('on'), fv.currentTime = 0, fplay(), setTimeout(() => { if (heroIn && (fv.paused || fv.currentTime < 0.3)) toImg(); }, 2500)) : setTimeout(waitLift, 100);
+  const waitLift = () => document.body.classList.contains('lifted') ? (ch0.classList.add('on'), fv.currentTime = 0, fplay(), setTimeout(() => { if (heroIn && fv.paused && !fv.seeking) toImg(); }, 3000)) : setTimeout(waitLift, 100);
   waitLift();
 
   /* ---------- form: each field types its own example ---------- */
