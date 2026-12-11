@@ -278,12 +278,12 @@ section.s{padding:clamp(96px,12vw,168px) clamp(20px,5vw,72px);position:relative}
 section.s>.wrap{position:relative;z-index:1}
 /* steam: soft vapour drifting up at section edges */
 .steam{position:absolute;top:0;bottom:0;width:clamp(240px,26vw,420px);z-index:0;pointer-events:none;opacity:0;transition:opacity 2.4s var(--ease-out);-webkit-mask-image:linear-gradient(0deg,transparent,#000 25%,#000 70%,transparent);mask-image:linear-gradient(0deg,transparent,#000 25%,#000 70%,transparent)}
-.steam.l{left:-8%}.steam.r{right:-8%}
+.steam.l{left:-3%}.steam.r{right:-3%}
 .steam.in{opacity:1}
-.steam i{position:absolute;left:var(--x);bottom:var(--y);width:var(--w);aspect-ratio:5/8;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,1),rgba(255,255,255,.7) 34%,rgba(160,150,134,.09) 60%,rgba(160,150,134,.05) 76%,rgba(160,150,134,0));filter:blur(12px);opacity:0;animation:puff var(--t) cubic-bezier(.3,.1,.4,1) infinite;animation-delay:var(--dl);will-change:transform,opacity}
+.steam i{position:absolute;left:var(--x);bottom:var(--y);width:var(--w);aspect-ratio:5/8;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,.35) 30%,rgba(0,0,0,0) 46%),radial-gradient(closest-side,rgba(150,138,120,.5),rgba(150,138,120,.26) 50%,rgba(150,138,120,0));filter:blur(16px);opacity:0;animation:puff var(--t) cubic-bezier(.3,.1,.4,1) infinite;animation-delay:var(--dl);will-change:transform,opacity}
 .steam:not(.in) i,body.paused .steam i{animation-play-state:paused}
 @keyframes puff{0%{transform:translate(0,10%) scale(.6,.5);opacity:0}30%{opacity:1}65%{opacity:.75}100%{transform:translate(var(--dx),-150%) scale(1.6,1.9);opacity:0}}
-@media (max-width:720px){.steam{width:220px}.steam.l{left:-120px}.steam.r{right:-120px}.steam i{filter:blur(10px)}}
+@media (max-width:720px){.steam{width:240px}.steam.l{left:-110px}.steam.r{right:-110px}.steam i{filter:blur(12px)}}
 @media (prefers-reduced-motion:reduce){.steam i{animation:none;opacity:.6;transform:translateY(-60%)}}
 @media (max-width:720px){.secw{top:34px;font-size:30px}}
 
