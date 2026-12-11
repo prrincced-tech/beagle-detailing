@@ -804,6 +804,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
 
   /* ---------- services: picking one fills the form ---------- */
   $$('.svc').forEach(a => a.addEventListener('click', () => { const sel = document.getElementById('f-pack'); if (sel) sel.value = a.dataset.svc; }));
+  $$('[data-pack]').forEach(a => a.addEventListener('click', () => { const sel = document.getElementById('f-pack'); if (sel) sel.value = a.dataset.pack; }));
 
   /* ---------- section words ---------- */
   $$('.kicker[data-w]').forEach(k => {
