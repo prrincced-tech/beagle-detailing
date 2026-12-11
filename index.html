@@ -276,6 +276,17 @@ section.s{padding:clamp(96px,12vw,168px) clamp(20px,5vw,72px);position:relative}
 .secw{position:absolute;left:0;right:0;top:clamp(30px,4vw,60px);text-align:center;font:300 clamp(30px,3.4vw,48px)/1 var(--f-display);letter-spacing:-.04em;color:var(--ink-2);pointer-events:none;z-index:0;opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease-out),transform 1.1s var(--ease-out)}
 .secw.in{opacity:1;transform:none}
 section.s>.wrap{position:relative;z-index:1}
+/* steam: quiet decorative wisps at section edges */
+.steam{position:absolute;top:8%;height:84%;width:clamp(110px,15vw,240px);z-index:0;pointer-events:none;opacity:0;transition:opacity 2s var(--ease-out);-webkit-mask-image:linear-gradient(0deg,transparent,#000 22%,#000 55%,transparent);mask-image:linear-gradient(0deg,transparent,#000 22%,#000 55%,transparent)}
+.steam.l{left:0}.steam.r{right:0;transform:scaleX(-1)}
+.steam.in{opacity:1}
+.steam svg{width:100%;height:100%;overflow:visible;animation:stSway 15s ease-in-out infinite alternate}
+.steam path{fill:none;stroke:var(--line-strong);stroke-width:1.15;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:var(--o,.42);stroke-dasharray:140 60 70 90;animation:stRise var(--t,14s) linear infinite;animation-delay:var(--dl,0s)}
+.steam:not(.in) svg,.steam:not(.in) path,body.paused .steam svg,body.paused .steam path{animation-play-state:paused}
+@keyframes stRise{to{stroke-dashoffset:-360}}
+@keyframes stSway{from{transform:translateX(-6px) skewX(1.5deg)}to{transform:translateX(6px) skewX(-1.5deg)}}
+@media (max-width:720px){.steam{width:48px;top:14%;height:72%}.steam.l{left:-26px}.steam.r{right:-26px}.steam path{opacity:calc(var(--o,.42)*.7)}}
+@media (prefers-reduced-motion:reduce){.steam svg,.steam path{animation:none}}
 @media (max-width:720px){.secw{top:34px;font-size:30px}}
 
 /* tight display tracking everywhere */
@@ -491,7 +502,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <section class="s stats-sec" aria-labelledby="stats-title">
+  <section class="s stats-sec" data-steam="r" aria-labelledby="stats-title">
     <div class="wrap">
       <span class="mono kicker" id="stats-title" data-w="Цифры">В цифрах, с 2019 года</span>
       <div class="stats rv">
@@ -507,7 +518,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <section class="s" id="archive" aria-labelledby="arch-title">
+  <section class="s" id="archive" data-steam="l" aria-labelledby="arch-title">
     <div class="wrap">
       <div class="arch-head rv">
         <div>
@@ -581,7 +592,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <section class="s svc-sec" id="services" aria-labelledby="svc-title">
+  <section class="s svc-sec" data-steam="r" id="services" aria-labelledby="svc-title">
     <div class="wrap">
       <div class="svc-head rv">
         <div>
@@ -613,7 +624,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <section class="s faq-sec" id="faq" aria-labelledby="faq-title">
+  <section class="s faq-sec" data-steam="l" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-grid">
       <div class="rv">
         <span class="mono kicker" data-w="Вопросы">Короткие ответы</span>
@@ -630,7 +641,7 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <section class="s" id="book" aria-labelledby="book-title">
+  <section class="s" id="book" data-steam="r" aria-labelledby="book-title">
     <div class="wrap book">
       <div class="book-img wipe" id="bookImg"><img src="assets/hero-ending.jpg" alt="Чистое светлое кожаное сиденье в тёплом свете" width="1600" height="892" loading="lazy"></div>
       <div id="bookBox">
@@ -879,6 +890,25 @@ footer{padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
     setTimeout(() => e.target.classList.add('done'), 1600);
   }), { rootMargin: '0px 0px -14% 0px' });
   $$('.rv, .wipe, .secw').forEach(el => io.observe(el));
+
+  /* ---------- steam wisps ---------- */
+  const sio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { rootMargin: '-10% 0px' });
+  $$('[data-steam]').forEach((sec, k) => {
+    const H = 600, W = 160, NS = 'http://www.w3.org/2000/svg';
+    const box = document.createElement('div'); box.className = 'steam ' + sec.dataset.steam; box.setAttribute('aria-hidden', 'true');
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
+    [[34, 10, 26, 0], [62, 7, 34, 1.9], [92, 12, 22, 3.7], [118, 6, 30, 5.2]].forEach(([x0, a0, a1, ph], i) => {
+      let d = '';
+      for (let y = H; y >= 0; y -= 6) {
+        const t = (H - y) / H, x = x0 + (a0 + a1 * t) * Math.sin(y / (70 + i * 9) + ph + k) + 18 * t * Math.sin(ph + k);
+        d += (y === H ? 'M' : 'L') + x.toFixed(1) + ' ' + y;
+      }
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d);
+      p.style.cssText = `--t:${12 + i * 2.5}s;--dl:${-i * 3.1 - k}s;--o:${[.62, .45, .55, .36][i]}`;
+      svg.appendChild(p);
+    });
+    box.appendChild(svg); sec.prepend(box); sio.observe(box);
+  });
 
   /* ---------- form: demo, shows the thank-you and sends nothing ---------- */
   const form = $('#form'), err = $('#err');
